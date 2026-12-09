@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PROJECT: EGOIST — Pixel Blue Lock</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background: #050914;
+      color: #f8fafc;
+      font-family: 'Press Start 2P', monospace;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #game-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 177.78vh;
+      max-height: 56.25vw;
+      background: #091326;
+      border: 3px solid #1e3a8a;
+      box-shadow: 0 0 45px rgba(0, 180, 255, 0.28);
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* LOBBY OVERLAY */
+    #lobby-screen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 12, 28, 0.92) 0%, rgba(10, 22, 52, 0.96) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 22px;
+      z-index: 20;
+    }
+
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    .title-box h1 {
+      font-size: clamp(14px, 2.1vw, 24px);
+      color: #38bdf8;
+      text-shadow: 3px 3px 0 #0f172a, 0 0 14px rgba(56, 189, 248, 0.65);
+      letter-spacing: 2px;
+    }
+
+    .title-box p {
+      font-size: 8px;
+      color: #93c5fd;
+      margin-top: 5px;
+    }
+
+    .currencies {
+      display: flex;
+      gap: 10px;
+    }
+
+    .currency-badge {
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      padding: 7px 11px;
+      font-size: 9px;
+      color: #e2e8f0;
+      box-shadow: 3px 3px 0 #020617;
+    }
+
+    .currency-badge.lucky {
+      border-color: #facc15;
+      color: #fde047;
+    }
+
+    .lobby-main {
+      display: grid;
+      grid-template-columns: 1.08fr 1.12fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+      margin: 12px 0;
+      min-height: 0;
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.92);
+      border: 3px solid #2563eb;
+      box-shadow: 4px 4px 0 #020617;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .panel-title {
+      font-size: 10px;
+      color: #60a5fa;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    /* LOCKER PREVIEW */
+    .locker-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    #preview-canvas {
+      width: 156px;
+      height: 182px;
+      border: 3px solid #38bdf8;
+      background: #0b132b;
+      margin-bottom: 8px;
+    }
+
+    .rarity-tag {
+      font-size: 8px;
+      padding: 3px 8px;
+      margin-bottom: 5px;
+      border: 2px solid currentColor;
+    }
+
+    .style-name {
+      font-size: 11px;
+      color: #ffffff;
+      margin-bottom: 5px;
+      text-align: center;
+    }
+
+    .style-desc {
+      font-size: 7px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .unlocked-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 8px;
+      max-height: 44px;
+      overflow-y: auto;
+    }
+
+    .char-chip {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 6px;
+      padding: 4px 5px;
+      background: #091124;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+
+    .char-chip.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    /* SPIN & CODES */
+    .spin-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .spin-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: 'Press Start 2P', monospace;
+      border: 3px solid #020617;
+      padding: 10px 8px;
+      font-size: 8px;
+      cursor: pointer;
+      transition: transform 0.08s;
+      text-transform: uppercase;
+      box-shadow: 3px 3px 0 #020617;
+      line-height: 1.35;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #020617;
+    }
+
+    .btn-spin {
+      background: #38bdf8;
+      color: #082f49;
+    }
+
+    .btn-spin:hover { background: #7dd3fc; }
+
+    .btn-lucky {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #422006;
+      border-color: #fef08a;
+    }
+
+    .btn-lucky:hover { filter: brightness(1.08); }
+
+    .btn-play {
+      background: #22c55e;
+      color: #052e16;
+      font-size: 12px;
+      padding: 13px;
+    }
+
+    .btn-play:hover { background: #4ade80; }
+
+    .code-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .code-input {
+      flex: 1;
+      background: #020617;
+      border: 2px solid #3b82f6;
+      color: #fff;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 7px;
+      outline: none;
+    }
+
+    .btn-code {
+      background: #3b82f6;
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 8px;
+    }
+
+    #spin-feedback {
+      font-size: 8px;
+      color: #fde047;
+      text-align: center;
+      min-height: 22px;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .odds-box {
+      background: #091124;
+      border: 2px solid #1e3a8a;
+      padding: 7px;
+      font-size: 7px;
+      line-height: 1.55;
+      color: #94a3b8;
+    }
+
+    .pity-bar-wrap {
+      background: #020617;
+      border: 2px solid #eab308;
+      padding: 5px 7px;
+      font-size: 7px;
+      color: #fde047;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* CONTROLS LIST */
+    .controls-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 7px;
+      line-height: 1.45;
+    }
+
+    .controls-list li span {
+      color: #38bdf8;
+    }
+
+    /* IN-GAME HUD */
+    #hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 18px;
+      z-index: 10;
+    }
+
+    .scoreboard {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(6, 12, 28, 0.92);
+      border: 3px solid #2563eb;
+      padding: 8px 18px;
+      box-shadow: 0 4px 0 #020617;
+    }
+
+    .team-blue { color: #38bdf8; font-size: 11px; }
+    .team-red { color: #f87171; font-size: 11px; }
+    .score-num { font-size: 16px; color: #fff; }
+    .timer-box {
+      background: #1e293b;
+      padding: 4px 8px;
+      font-size: 10px;
+      color: #fde047;
+      border: 2px solid #475569;
+    }
+
+    .btn-lobby-back {
+      pointer-events: auto;
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 2px solid #475569;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    .bottom-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gauges-row {
+      display: flex;
+      gap: 16px;
+      width: 440px;
+      max-width: 90%;
+    }
+
+    .gauge-wrap {
+      flex: 1;
+      background: #020617;
+      border: 2px solid #334155;
+      padding: 4px;
+    }
+
+    .gauge-label {
+      font-size: 7px;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .gauge-bar {
+      height: 8px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .gauge-fill-awk {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .gauge-fill-flow {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7c3aed, #e879f9);
+    }
+
+    .hotbar {
+      display: flex;
+      gap: 6px;
+      background: rgba(6, 12, 28, 0.92);
+      border: 3px solid #1d4ed8;
+      padding: 6px;
+    }
+
+    .slot {
+      width: 68px;
+      height: 46px;
+      background: #0f172a;
+      border: 2px solid #3b82f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 7px;
+      text-align: center;
+      padding: 2px;
+    }
+
+    .slot .key {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      color: #fde047;
+      font-size: 7px;
+    }
+
+    .slot .name {
+      color: #e2e8f0;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .slot .cd-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      color: #f87171;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    #banner-msg {
+      position: absolute;
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(15px, 2.4vw, 26px);
+      color: #fde047;
+      text-shadow: 4px 4px 0 #020617, 0 0 20px #38bdf8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      text-align: center;
+      z-index: 15;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="game-canvas" width="800" height="450"></canvas>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud">
+      <div class="scoreboard">
+        <span class="team-blue">BLUE LOCK</span>
+        <span class="score-num" id="score-blue">0</span>
+        <div class="timer-box" id="match-timer">03:00</div>
+        <span class="score-num" id="score-red">0</span>
+        <span class="team-red">U-20 AI</span>
+      </div>
+      <button class="btn-lobby-back" id="btn-back-lobby">LOBBY</button>
+
+      <div id="banner-msg">GOAL!!</div>
+
+      <div class="bottom-hud">
+        <div class="gauges-row">
+          <div class="gauge-wrap">
+            <div class="gauge-label"><span style="color:#38bdf8">AWAKENING [G]</span><span id="awk-pct">0%</span></div>
+            <div class="gauge-bar"><div class="gauge-fill-awk" id="awk-bar"></div></div>
+          </div>
+          <div class="gauge-wrap">
+            <div class="gauge-label"><span style="color:#e879f9">FLOW [T]</span><span id="flow-pct">0%</span></div>
+            <div class="gauge-bar"><div class="gauge-fill-flow" id="flow-bar"></div></div>
+          </div>
+        </div>
+        <div class="hotbar">
+          <div class="slot"><span class="key">[1]</span><span class="name" id="slot1-name">DIRECT SHOT</span><div class="cd-overlay" id="cd-1"></div></div>
+          <div class="slot"><span class="key">[2]</span><span class="name" id="slot2-name">METAVISION</span><div class="cd-overlay" id="cd-2"></div></div>
+          <div class="slot"><span class="key">[Q]</span><span class="name">ANKLE BREAK</span><div class="cd-overlay" id="cd-q"></div></div>
+          <div class="slot"><span class="key">[SPC]</span><span class="name">FLICK UP</span><div class="cd-overlay" id="cd-spc"></div></div>
+          <div class="slot"><span class="key">[E]</span><span class="name">TACKLE</span><div class="cd-overlay" id="cd-e"></div></div>
+          <div class="slot"><span class="key">[M1]</span><span class="name">SHOOT/VOLLEY</span></div>
+          <div class="slot"><span class="key">[M2]</span><span class="name">PASS / CALL</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOBBY SCREEN -->
+    <div id="lobby-screen">
+      <div class="lobby-header">
+        <div class="title-box">
+          <h1>PROJECT: EGOIST</h1>
+          <p>PIXEL BLUE LOCK // LUCKY SPIN & 13 STRIKERS</p>
+        </div>
+        <div class="currencies">
+          <div class="currency-badge">SPINS: <span id="spin-count">5</span></div>
+          <div class="currency-badge lucky">★ LUCKY: <span id="lucky-count">3</span></div>
+        </div>
+      </div>
+
+      <div class="lobby-main">
+        <!-- LEFT: CHARACTER LOCKER -->
+        <div class="panel">
+          <div class="panel-title">BLUE LOCK LOCKER</div>
+          <div class="locker-box">
+            <canvas id="preview-canvas" width="108" height="126"></canvas>
+            <div class="rarity-tag" id="ui-rarity" style="color:#38bdf8">RARE</div>
+            <div class="style-name" id="ui-style-name">ISAGI YOICHI #11</div>
+            <div class="style-desc" id="ui-style-desc">Voleio Direto letal [1] e leitura espacial [2].</div>
+            <div class="unlocked-bar" id="unlocked-list"></div>
+          </div>
+        </div>
+
+        <!-- CENTER: SPIN & CODES -->
+        <div class="panel">
+          <div class="panel-title">EGOIST GACHA & LUCKY SPINS</div>
+          <div class="spin-area">
+            <div class="spin-buttons">
+              <button class="btn btn-spin" id="btn-spin">NORMAL SPIN<br>(1 SPIN)</button>
+              <button class="btn btn-lucky" id="btn-lucky-spin">★ LUCKY SPIN<br>(1 LUCKY)</button>
+            </div>
+            <div class="pity-bar-wrap">
+              <span>MYTHIC+ PITY</span>
+              <span id="pity-text">0 / 10</span>
+            </div>
+            <div id="spin-feedback">Use Lucky Spins para 4.5x mais chance de World Class!</div>
+            <div class="odds-box">
+              <div><span style="color:#94a3b8">RARE (N:55% | L:10%):</span> Isagi, Bachira, Niko</div>
+              <div><span style="color:#a855f7">EPIC (N:30% | L:45%):</span> Chigiri, Nagi, Kunigami, Reo</div>
+              <div><span style="color:#facc15">MYTHIC (N:12% | L:32%):</span> Barou, Shidou, Rin</div>
+              <div><span style="color:#f43f5e">WORLD CLASS (N:3% | L:13%):</span> Sae, Kaiser, Loki</div>
+            </div>
+            <div class="code-row">
+              <input type="text" id="code-input" class="code-input" placeholder="ENTER CODE..." />
+              <button class="btn btn-code" id="btn-redeem">OK</button>
+            </div>
+            <div style="font-size:6.5px;color:#93c5fd;text-align:center;">Códigos: LUCKYSPAWN, EGOIST2026, NIGHTMARE</div>
+          </div>
+          <button class="btn btn-play" id="btn-play">ENTER MATCH 3v3</button>
+        </div>
+
+        <!-- RIGHT: CONTROLS -->
+        <div class="panel">
+          <div class="panel-title">CONTROLES DE QUADRA</div>
+          <ul class="controls-list">
+            <li><span>WASD / SETAS:</span> Mover jogador</li>
+            <li><span>M1 (ESQ) / K:</span> Chutar (Segure p/ força). Com bola no ar: <span>VOLEIO DIRETO!</span></li>
+            <li><span>M2 (DIR) / R:</span> Passar bola (ou pedir passe)</li>
+            <li><span>ESPAÇO:</span> Flick (Levanta a bola para voleio)</li>
+            <li><span>Q:</span> Drible Ankle Breaker</li>
+            <li><span>E:</span> Carr
