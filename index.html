@@ -1379,12 +1379,16 @@
         ctx.translate(0, Math.sin(walkFrame * 0.52) * 1.5);
       }
 
-      // Ground Shadow (shrinks slightly when airborne in bicycle kick)
-      const airLift = pose === 'bicycle' ? Math.sin(posePhase * Math.PI) * 18 : 0;
+      // Isagi's Two-Gun and Shidou's bicycle both visibly leave the ground.
+      const airLift = (pose === 'bicycle' || pose === 'two_gun')
+        ? Math.sin(posePhase * Math.PI) * (pose === 'two_gun' ? 25 : 18) : 0;
+      ctx.save();
+      ctx.globalAlpha = 1 - Math.min(0.55, airLift / 55);
       ctx.fillStyle = 'rgba(2, 6, 23, 0.35)';
       ctx.fillRect(-13, 23, 26, 7);
       ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
       ctx.fillRect(-10, 24, 20, 5);
+      ctx.restore();
 
       ctx.translate(0, -airLift);
 
@@ -1408,7 +1412,7 @@
         ctx.rotate(dir * (0.4 + posePhase * 2.1));
       } else if (pose === 'two_gun') {
         // NEL Isagi's Two-Gun Volley: lean back slightly before the scissor kick.
-        ctx.rotate(-dir * (0.10 + Math.sin(posePhase * Math.PI) * 0.16));
+        ctx.rotate(-dir * (0.16 + Math.sin(posePhase * Math.PI) * 0.22));
       } else if (pose === 'dash') {
         ctx.rotate(dir * 0.38);
       } else if (pose === 'power_windup') {
@@ -1430,71 +1434,84 @@
 
       const legSwing = Math.sin(walkFrame * 0.26) * 3.2;
 
-      ctx.fillStyle = outline;
-      ctx.fillRect(-7 - legSwing, 11, 6, 15);
-      ctx.fillStyle = skinShade;
-      ctx.fillRect(-6 - legSwing, 11, 4, 2);
-      ctx.fillStyle = jerseyShade;
-      ctx.fillRect(-6 - legSwing, 13, 4, 9);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-6 - legSwing, 14, 4, 1);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(-6 - legSwing, 22, 6, 3);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(-4 - legSwing, 23, 3, 1);
-
       if (pose === 'two_gun') {
-        // Two-Gun: both legs visibly cycle into a crossed, alternating volley pose.
+        // Draw BOTH of Isagi's real kit-colored legs from the hip pivots.
+        // No leftover default/black leg is drawn underneath this action pose.
         const cycle = posePhase * Math.PI * 2;
-        const legA = -0.95 + Math.sin(cycle) * 0.72;
-        const legB = 0.88 - Math.sin(cycle) * 0.62;
-        ctx.save();
-        ctx.translate(-3, 12);
-        ctx.rotate(legA);
-        ctx.fillStyle = outline; ctx.fillRect(-1, -1, 17, 7);
-        ctx.fillStyle = jerseyMain; ctx.fillRect(1, 0, 9, 4);
-        ctx.fillStyle = skinShade; ctx.fillRect(9, 0, 4, 4);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(12, -1, 7, 7);
-        ctx.restore();
-        ctx.save();
-        ctx.translate(4, 12);
-        ctx.rotate(legB);
-        ctx.fillStyle = outline; ctx.fillRect(-1, -1, 16, 7);
-        ctx.fillStyle = jerseyShade; ctx.fillRect(0, 0, 9, 4);
-        ctx.fillStyle = skin; ctx.fillRect(8, 0, 4, 4);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(11, -1, 7, 7);
-        ctx.restore();
-      } else if (kicking || pose === 'bicycle' || pose === 'power_windup') {
-        // Animated kicking leg: wind-up, fast extension, then recovery.
-        const kickProgress = kicking ? Math.max(0, Math.min(1, 1 - kickTimer / 0.35)) : Math.max(0, Math.min(1, posePhase));
-        const kickPhase = kicking ? (-0.95 + Math.sin(kickProgress * Math.PI) * 1.25) : (pose === 'bicycle' ? -0.72 + Math.sin(posePhase * Math.PI) * 0.42 : -0.28);
-        ctx.save();
-        ctx.translate(5, 12);
-        ctx.rotate(kickPhase);
-        ctx.fillStyle = outline;
-        ctx.fillRect(-2, -1, 17, 7);
-        ctx.fillStyle = jerseyMain;
-        ctx.fillRect(0, 0, 9, 4);
-        ctx.fillStyle = skinShade;
-        ctx.fillRect(8, 0, 4, 4);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(12, -1, 7, 7);
-        ctx.fillStyle = '#fde047';
-        ctx.fillRect(15, 0, 3, 2);
-        ctx.restore();
+        const kickA = -2.05 + Math.sin(cycle) * 0.62;
+        const kickB =  2.05 - Math.sin(cycle) * 0.62;
+        const drawTwoGunLeg = (hipX, angle, primary) => {
+          ctx.save();
+          ctx.translate(hipX, 11);
+          ctx.rotate(angle);
+          // Outer silhouette is only a narrow outline around the uniform leg.
+          ctx.fillStyle = outline;
+          ctx.fillRect(-3, -1, 8, 17);
+          ctx.fillStyle = primary ? jerseyMain : jerseyShade;
+          ctx.fillRect(-2, 0, 6, 10);
+          ctx.fillStyle = jerseyLight;
+          ctx.fillRect(-1, 1, 2, 7);
+          ctx.fillStyle = skinShade;
+          ctx.fillRect(-2, 9, 6, 3);
+          ctx.fillStyle = skin;
+          ctx.fillRect(-1, 9, 4, 2);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(-3, 12, 9, 5);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(1, 13, 3, 2);
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(4, 13, 2, 2);
+          ctx.restore();
+        };
+        drawTwoGunLeg(-4, kickA, true);
+        drawTwoGunLeg(4, kickB, false);
       } else {
+        // Normal left leg; retained for running and all non-Two-Gun moves.
         ctx.fillStyle = outline;
-        ctx.fillRect(1 + legSwing, 11, 6, 15);
-        ctx.fillStyle = skin;
-        ctx.fillRect(2 + legSwing, 11, 4, 2);
-        ctx.fillStyle = jerseyMain;
-        ctx.fillRect(2 + legSwing, 13, 4, 9);
+        ctx.fillRect(-7 - legSwing, 11, 6, 15);
+        ctx.fillStyle = skinShade;
+        ctx.fillRect(-6 - legSwing, 11, 4, 2);
+        ctx.fillStyle = jerseyShade;
+        ctx.fillRect(-6 - legSwing, 13, 4, 9);
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(2 + legSwing, 14, 4, 1);
+        ctx.fillRect(-6 - legSwing, 14, 4, 1);
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(2 + legSwing, 22, 7, 3);
+        ctx.fillRect(-6 - legSwing, 22, 6, 3);
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(5 + legSwing, 23, 3, 1);
+        ctx.fillRect(-4 - legSwing, 23, 3, 1);
+
+        if (kicking || pose === 'bicycle' || pose === 'power_windup') {
+          // Existing single-leg kick animation remains unchanged for other styles.
+          const kickProgress = kicking ? Math.max(0, Math.min(1, 1 - kickTimer / 0.35)) : Math.max(0, Math.min(1, posePhase));
+          const kickPhase = kicking ? (-0.95 + Math.sin(kickProgress * Math.PI) * 1.25) : (pose === 'bicycle' ? -0.72 + Math.sin(posePhase * Math.PI) * 0.42 : -0.28);
+          ctx.save();
+          ctx.translate(5, 12);
+          ctx.rotate(kickPhase);
+          ctx.fillStyle = outline;
+          ctx.fillRect(-2, -1, 17, 7);
+          ctx.fillStyle = jerseyMain;
+          ctx.fillRect(0, 0, 9, 4);
+          ctx.fillStyle = skinShade;
+          ctx.fillRect(8, 0, 4, 4);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(12, -1, 7, 7);
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(15, 0, 3, 2);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = outline;
+          ctx.fillRect(1 + legSwing, 11, 6, 15);
+          ctx.fillStyle = skin;
+          ctx.fillRect(2 + legSwing, 11, 4, 2);
+          ctx.fillStyle = jerseyMain;
+          ctx.fillRect(2 + legSwing, 13, 4, 9);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(2 + legSwing, 14, 4, 1);
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(2 + legSwing, 22, 7, 3);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(5 + legSwing, 23, 3, 1);
+        }
       }
 
       ctx.fillStyle = outline;
