@@ -1645,6 +1645,8 @@
       cutInTitle: 'AWAKENING',
       cutInSub: 'SKILLS [3] & [4] UNLOCKED!',
       cutInSkillType: 'awakening', // 'awakening' | 'flow' | 'awk_skill'
+      awakeningPending: false,
+      awakeningDialogue: 'EU AINDA NÃO MOSTREI MEU VERDADEIRO EGO... AGORA, O DESPERTAR COMEÇA!',
       camX: 270,
       camY: 150,
       particles: [],
@@ -2331,31 +2333,18 @@
 
     function triggerAwakening() {
       const u = getUser();
-      if (state.mode === 'training') {
-        u.awk = 100;
-        u.awakened = true;
-        u.cd.s3 = 0;
-        u.cd.s4 = 0;
-        state.cutInDuration = 0.95;
-        state.cutInTimer = 0.95;
-        state.cutInColor = u.style.color;
-        state.cutInTitle = u.style.name + ' // INFINITE AWK';
-        state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
-        state.cutInSkillType = 'awakening';
-        SFX.awaken();
-        spawnParticles(u.x, u.y, u.style.color, 30);
-        return;
-      }
+      if (state.awakeningPending || u.awakened) return;
+      if (state.mode !== 'training' && u.awk < 100) return;
 
-      if (u.awk < 100 || u.awakened) return;
-      u.awakened = true;
+      // The awakening is prepared first; it only completes after the dialogue animation.
+      state.awakeningPending = true;
       u.awk = 100;
-      u.cd.s3 = 0;
-      u.cd.s4 = 0;
-      state.cutInDuration = 0.95;
-      state.cutInTimer = 0.95;
+      state.cutInDuration = 2.65;
+      state.cutInTimer = state.cutInDuration;
       state.cutInColor = u.style.color;
-      state.cutInTitle = u.style.name + ' // AWAKENED';
+      state.cutInTitle = state.mode === 'training'
+        ? u.style.name + ' // INFINITE AWK'
+        : u.style.name + ' // AWAKENING';
       state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
       state.cutInSkillType = 'awakening';
       SFX.awaken();
@@ -2399,7 +2388,15 @@
       if (!inMatch) return;
 
       if (state.cutInTimer > 0) {
-        state.cutInTimer -= dt;
+        state.cutInTimer = Math.max(0, state.cutInTimer - dt);
+        if (state.cutInTimer === 0 && state.awakeningPending) {
+          const awakeningPlayer = getUser();
+          awakeningPlayer.awakened = true;
+          awakeningPlayer.cd.s3 = 0;
+          awakeningPlayer.cd.s4 = 0;
+          state.awakeningPending = false;
+          spawnParticles(awakeningPlayer.x, awakeningPlayer.y, awakeningPlayer.style.color, 42);
+        }
         return;
       }
 
@@ -3363,6 +3360,52 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, panelY, canvas.width, 2);
       ctx.fillRect(0, panelY + panelH - 2, canvas.width, 2);
+
+      // Animated speech bubble: the line is typed while the awakening is still charging.
+      if (state.cutInSkillType === 'awakening') {
+        const bubbleX = 365;
+        const bubbleY = 392;
+        const bubbleW = 545;
+        const bubbleH = 92;
+        const speakProgress = Math.min(1, Math.max(0, progress / 0.78));
+        const dialogue = state.awakeningDialogue;
+        const visibleChars = Math.floor(dialogue.length * speakProgress);
+        const pulse = 1 + Math.sin(performance.now() * 0.018) * 0.035;
+
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, progress * 5 + 0.12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.strokeStyle = state.cutInColor;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(bubbleX, bubbleY, bubbleW, bubbleH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Speech-bubble tail points toward the character.
+        ctx.beginPath();
+        ctx.moveTo(bubbleX + 30, bubbleY + bubbleH - 5);
+        ctx.lineTo(bubbleX + 8, bubbleY + bubbleH + 17);
+        ctx.lineTo(bubbleX + 72, bubbleY + bubbleH - 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 9px "Press Start 2P"';
+        const line1 = dialogue.slice(0, Math.min(visibleChars, 48));
+        const line2 = visibleChars > 48 ? dialogue.slice(48, visibleChars) : '';
+        ctx.fillText(line1, bubbleX + 18, bubbleY + 34);
+        if (line2) ctx.fillText(line2, bubbleX + 18, bubbleY + 62);
+
+        // Three pulsing sound marks make the character visibly "speak".
+        ctx.fillStyle = state.cutInColor;
+        for (let i = 0; i < 3; i++) {
+          const markHeight = (7 + i * 3) * pulse;
+          ctx.fillRect(bubbleX + bubbleW - 38 + i * 9, bubbleY - 17 - markHeight, 4, markHeight);
+        }
+        ctx.restore();
+      }
     }
 
     // =========================================================================
