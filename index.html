@@ -795,16 +795,16 @@
 
           <div id="online-panel" style="display:none;margin:14px auto;padding:14px;max-width:420px;background:#071326;border:1px solid #38bdf8;border-radius:12px;text-align:center;color:#e0f2fe;">
             <div style="font-weight:900;letter-spacing:2px;margin-bottom:10px">⚡ PARTIDA ONLINE 1v1</div>
-            <button class="btn btn-play" id="online-create" style="margin:4px">CRIAR SALA</button>
+            <button type="button" class="btn btn-play" id="online-create" style="margin:4px">CRIAR SALA</button>
             <div style="margin:8px;color:#93c5fd">OU ENTRE COM O CÓDIGO</div>
             <input id="online-code" maxlength="6" placeholder="CÓDIGO DA SALA" style="width:160px;padding:10px;text-align:center;text-transform:uppercase;letter-spacing:4px">
-            <button class="btn btn-play" id="online-join" style="margin:4px">ENTRAR</button>
+            <button type="button" class="btn btn-play" id="online-join" style="margin:4px">ENTRAR</button>
             <div id="online-status" style="font-size:12px;margin-top:10px;color:#bae6fd">Crie uma sala ou digite o código do amigo.</div>
             <div id="online-room-code" style="font-size:24px;font-weight:900;letter-spacing:6px;margin-top:8px"></div>
-            <button class="btn" id="online-cancel" style="margin-top:8px">VOLTAR</button>
+            <button type="button" class="btn" id="online-cancel" style="margin-top:8px">VOLTAR</button>
           </div>
           <div class="match-mode-buttons">
-            <button class="btn btn-play" id="btn-play-1v1">PARTIDA 1v1</button>
+            <button type="button" class="btn btn-play" id="btn-play-1v1">PARTIDA 1v1</button>
             <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
             <button class="btn btn-training" id="btn-training">MODO TREINO</button>
           </div>
@@ -4331,10 +4331,19 @@
       showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
     }
 
-    document.getElementById('btn-play-1v1').addEventListener('click', () => {
-      document.getElementById('online-panel').style.display = 'block';
-      onlineStatus('Crie uma sala ou entre usando o código do amigo.');
-    });
+    // O botão 1v1 abre SEMPRE o painel de sala online; nunca inicia uma partida contra IA.
+    const btnOnline1v1 = document.getElementById('btn-play-1v1');
+    const onlinePanel = document.getElementById('online-panel');
+    if (btnOnline1v1 && onlinePanel) {
+      btnOnline1v1.type = 'button';
+      btnOnline1v1.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        onlinePanel.style.display = 'block';
+        onlinePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        onlineStatus('Painel online aberto. Clique em CRIAR SALA para gerar seu código.');
+      }, true);
+    }
     document.getElementById('online-create').addEventListener('click', onlineCreateRoom);
     document.getElementById('online-join').addEventListener('click', onlineJoinRoom);
     document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.display='none'; });
