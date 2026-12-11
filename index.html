@@ -947,7 +947,7 @@
         speed: 176, power: 1.30, s1: 'MAGIC TURN', s2: 'PERFECT PASS',
         awkS1: 'HEEL FLICK', awkType1: 'awk_omni_dribble',
         awkS2: "YOU'LL NEVER SURPASS ME", awkType2: 'awk_curve_bomb',
-        arch: 'dribble', desc: 'World Class: Controle técnico, passe perfeito, visão de campo e finalização especial no despertar.'
+        arch: 'dribble', desc: 'World Class: Magic Turn para superar marcadores, Perfect Pass para servir companheiros, Heel Flick e You’ll Never Surpass Me no despertar.'
       },
       lorenzo: {
         id: 'lorenzo', name: 'DON LORENZO', number: '02', rarity: 'WORLD CLASS',
@@ -3855,6 +3855,17 @@
     function updateHUD() {
       const u = getUser();
       const isTraining = state.mode === 'training';
+
+      // Keep the ability bar synchronized with the character actually loaded in the match.
+      // The lobby selection can change before the player object is recreated, so the HUD
+      // must read the active player's style rather than relying only on updateLobbyUI().
+      if (u && u.style) {
+        document.getElementById('slot1-name').textContent = u.style.s1 || 'SKILL 1';
+        document.getElementById('slot2-name').textContent = u.style.s2 || 'SKILL 2';
+        document.getElementById('slot3-name').textContent = u.style.awkS1 || 'AWAKENING 1';
+        document.getElementById('slot4-name').textContent = u.style.awkS2 || 'AWAKENING 2';
+      }
+
       document.getElementById('score-blue').textContent = state.scoreBlue;
       document.getElementById('score-red').textContent = state.scoreRed;
 
