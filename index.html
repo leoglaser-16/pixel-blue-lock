@@ -1595,7 +1595,7 @@
     const pCtx = previewCanvas.getContext('2d');
 
     // LOBBY STATE (STYLES + FLOWS)
-    let activeGachaTab = 'styles'; // 'styles' | 'flows'
+    let activeGachaTab = 'styles';
     let currentStyleKey = 'isagi';
     let currentFlowKey = 'puzzle_flow';
     const unlockedStyles = new Set(['isagi']);
@@ -1631,6 +1631,8 @@
       camY: 150,
       particles: [],
       afterimages: [],
+      skillVFX: [],     // Dedicated Awakening Skill Animations ([3] & [4])
+      skillFlash: null,  // Short manga skill-name banner on screen
       ball: {
         x: WORLD.centerX, y: WORLD.centerY, z: 0,
         vx: 0, vy: 0, vz: 0,
@@ -1884,6 +1886,29 @@
       }
     }
 
+    // SPAWN CUSTOM AWAKENING SKILL ANIMATIONS ([3] & [4])
+    function triggerAwakeningSkillVFX(type, startX, startY, endX, endY, ang, color, skillName, slotIndex) {
+      state.skillVFX.push({
+        type,
+        startX,
+        startY,
+        endX,
+        endY,
+        ang,
+        color,
+        life: 0.65,
+        maxLife: 0.65
+      });
+
+      state.skillFlash = {
+        slot: slotIndex,
+        name: skillName,
+        color,
+        life: 0.72,
+        maxLife: 0.72
+      };
+    }
+
     // =========================================================================
     // 6. USER ACTIONS, BASE SKILLS, FLOW BUFFS & AWAKENING SKILLS ([3] & [4])
     // =========================================================================
@@ -1909,7 +1934,7 @@
       return Math.atan2(dy, dx);
     }
 
-    function shootBall(powerMult = 1, customAngle = null, curve = 0, isVolley = false, label = 'DIRECT VOLLEY!!') {
+    function shootBall(powerMult = 1, customAngle = null, curve = 0, isVolley = false, label = 'DIRECT VOLLEY!!', silentBanner = false) {
       const u = getUser();
       const b = state.ball;
       const dist = Math.hypot(b.x - u.x, b.y - u.y);
@@ -1935,7 +1960,7 @@
         state.shake = 8;
         addUserAwk(u, 18);
         spawnParticles(b.x, b.y - b.z, u.flowActive ? u.flowStyle.aura : u.style.color, 18);
-        showBanner(label, u.style.color);
+        if (!silentBanner) showBanner(label, u.style.color);
       } else {
         SFX.kick();
         addUserAwk(u, 8);
@@ -2098,7 +2123,7 @@
       }
     }
 
-    // EXCLUSIVE AWAKENING-ONLY SKILLS ([3] and [4])
+    // EXCLUSIVE AWAKENING-ONLY SKILLS ([3] and [4]) WITH DEDICATED ANIMATIONS
     function executeAwakeningAbility(slotIndex) {
       const u = getUser();
       if (!u.awakened) {
@@ -2113,53 +2138,59 @@
       const skillType = slotIndex === 3 ? st.awkType1 : st.awkType2;
       const ang = aimAngleFromUser(u);
       const b = state.ball;
+      const startX = u.x;
+      const startY = u.y;
 
       u.cd[cdKey] = 5.5 * getCooldownMult(u);
       SFX.ultimate();
-      state.shake = 13;
+      state.shake = 14;
       state.hitstop = 0.06;
 
       if (skillType === 'awk_warp') {
-        for (let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 5; i++) {
           state.afterimages.push({
-            x: u.x + Math.cos(ang) * (i * 32),
-            y: u.y + Math.sin(ang) * (i * 32),
+            x: startX + Math.cos(ang) * (i * 28),
+            y: startY + Math.sin(ang) * (i * 28),
             dir: u.dir,
             color: st.color,
-            life: 0.35
+            life: 0.42
           });
         }
-        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, u.x + Math.cos(ang) * 145));
-        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, u.y + Math.sin(ang) * 145));
+        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, startX + Math.cos(ang) * 145));
+        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, startY + Math.sin(ang) * 145));
         u.dir = Math.cos(ang) >= 0 ? 1 : -1;
         if (Math.hypot(b.x - u.x, b.y - u.y) < 110) {
           b.owner = u;
         }
-        spawnParticles(u.x, u.y, st.color, 26);
-        showBanner('★ ' + skillName + '!! ★', st.color);
+        triggerAwakeningSkillVFX('awk_warp', startX, startY, u.x, u.y, ang, st.color, skillName, slotIndex);
+        spawnParticles(startX, startY, '#ffffff', 16);
+        spawnParticles(u.x, u.y, st.color, 28);
 
       } else if (skillType === 'awk_omni_dribble') {
-        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, u.x + Math.cos(ang) * 95));
-        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, u.y + Math.sin(ang) * 95));
+        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, startX + Math.cos(ang) * 95));
+        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, startY + Math.sin(ang) * 95));
         state.players.forEach(p => {
           if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 125) {
             p.stunTimer = 2.4;
           }
         });
         if (Math.hypot(b.x - u.x, b.y - u.y) < 90) b.owner = u;
-        spawnParticles(u.x, u.y, '#fde047', 28);
-        showBanner('★ ' + skillName + '!! ★', '#fde047');
+        triggerAwakeningSkillVFX('awk_omni_dribble', startX, startY, u.x, u.y, ang, st.color, skillName, slotIndex);
+        spawnParticles(u.x, u.y, '#fde047', 30);
 
       } else if (skillType === 'awk_magnet_steal') {
         if (Math.hypot(b.x - u.x, b.y - u.y) < 210) {
+          const ballOriginX = b.x;
+          const ballOriginY = b.y;
           if (b.owner && b.owner.team === 'red') {
             b.owner.stunTimer = 1.8;
           }
           b.owner = u;
           b.z = 12;
           b.vx = 0; b.vy = 0; b.vz = 0;
+          triggerAwakeningSkillVFX('awk_magnet_steal', ballOriginX, ballOriginY, u.x, u.y, ang, st.color, skillName, slotIndex);
+          spawnParticles(ballOriginX, ballOriginY, '#ffffff', 18);
           spawnParticles(u.x, u.y, st.color, 28);
-          showBanner('★ ' + skillName + '!! ★', st.color);
         } else {
           u.cd[cdKey] = 0.8;
           showBanner('BOLA MUITO LONGE!', '#f87171');
@@ -2168,8 +2199,9 @@
       } else if (skillType === 'awk_air_volley') {
         if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
           b.owner = u;
-          b.z = 24;
-          shootBall(1.58, ang, 0, true, '★ ' + skillName + '!! ★');
+          b.z = 26;
+          triggerAwakeningSkillVFX('awk_air_volley', u.x, u.y, u.x + Math.cos(ang) * 240, u.y + Math.sin(ang) * 240, ang, st.color, skillName, slotIndex);
+          shootBall(1.58, ang, 0, true, skillName, true);
         } else {
           u.cd[cdKey] = 0.8;
           showBanner('APROXIME-SE DA BOLA!', '#f87171');
@@ -2179,7 +2211,9 @@
         if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
           b.owner = u;
           const curveDir = u.y > WORLD.centerY ? -440 : 440;
-          shootBall(1.52, ang + (curveDir > 0 ? -0.28 : 0.28), curveDir, true, '★ ' + skillName + '!! ★');
+          const shotAng = ang + (curveDir > 0 ? -0.28 : 0.28);
+          triggerAwakeningSkillVFX('awk_curve_bomb', u.x, u.y, u.x + Math.cos(shotAng) * 320, u.y + Math.sin(shotAng) * 320, shotAng, st.color, skillName, slotIndex);
+          shootBall(1.52, shotAng, curveDir, true, skillName, true);
         } else {
           u.cd[cdKey] = 0.8;
           showBanner('APROXIME-SE DA BOLA!', '#f87171');
@@ -2188,7 +2222,8 @@
       } else {
         if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
           b.owner = u;
-          shootBall(1.75, ang, 0, true, '★ ' + skillName + '!! ★');
+          triggerAwakeningSkillVFX('awk_mega_shot', u.x, u.y, u.x + Math.cos(ang) * 360, u.y + Math.sin(ang) * 360, ang, st.color, skillName, slotIndex);
+          shootBall(1.75, ang, 0, true, skillName, true);
           state.shake = 16;
         } else {
           u.cd[cdKey] = 0.8;
@@ -2273,6 +2308,14 @@
       }
 
       if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 35);
+
+      if (state.skillFlash) {
+        state.skillFlash.life -= dt;
+        if (state.skillFlash.life <= 0) state.skillFlash = null;
+      }
+
+      state.skillVFX.forEach(v => { v.life -= dt; });
+      state.skillVFX = state.skillVFX.filter(v => v.life > 0);
 
       if (state.mode === 'match') {
         state.timeLeft -= dt;
@@ -2633,7 +2676,7 @@
     }
 
     // =========================================================================
-    // 8. RENDERING (EXPANDED STADIUM + CAMERA + MANGA AWAKENING CUT-IN)
+    // 8. RENDERING (STADIUM + AWAKENING SKILL VFX + MANGA CUT-IN)
     // =========================================================================
     function render() {
       ctx.save();
@@ -2698,6 +2741,9 @@
       drawGoal(WORLD.pitchL - 42, WORLD.goalTop, 42, WORLD.goalBot - WORLD.goalTop);
       drawGoal(WORLD.pitchR, WORLD.goalTop, 42, WORLD.goalBot - WORLD.goalTop);
 
+      // GROUND LAYER OF AWAKENING SKILL ANIMATIONS ([3] & [4])
+      drawSkillVFXWorld(false);
+
       state.afterimages.forEach(af => {
         ctx.fillStyle = af.color;
         ctx.globalAlpha = af.life * 1.5;
@@ -2753,6 +2799,9 @@
         }
       });
 
+      // FOREGROUND LAYER OF AWAKENING SKILL ANIMATIONS ([3] & [4])
+      drawSkillVFXWorld(true);
+
       state.particles.forEach(pt => {
         ctx.fillStyle = pt.color;
         ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
@@ -2764,9 +2813,256 @@
         drawMinimap();
       }
 
+      if (state.skillFlash && state.cutInTimer <= 0) {
+        drawSkillFlashOverlay();
+      }
+
       if (state.cutInTimer > 0) {
         drawCutIn();
       }
+
+      ctx.restore();
+    }
+
+    // RENDER CUSTOM IN-WORLD ANIMATIONS FOR AWAKENING SKILLS [3] AND [4]
+    function drawSkillVFXWorld(foreground) {
+      state.skillVFX.forEach(v => {
+        const progress = 1 - (v.life / v.maxLife);
+        const alpha = Math.max(0, 1 - progress);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (v.type === 'awk_warp') {
+          if (!foreground) {
+            // Lightning/Spatial Warp Beam between start and end
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = (1 - progress) * 14 + 2;
+            ctx.beginPath();
+            ctx.moveTo(v.startX, v.startY);
+            const midX = (v.startX + v.endX) / 2 + Math.sin(progress * 25) * 18;
+            const midY = (v.startY + v.endY) / 2 + Math.cos(progress * 25) * 18;
+            ctx.lineTo(midX, midY);
+            ctx.lineTo(v.endX, v.endY);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = (1 - progress) * 5 + 1;
+            ctx.stroke();
+          } else {
+            // Sonic boom ring at destination
+            const r = 12 + progress * 75;
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(v.endX, v.endY, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(v.endX, v.endY, r * 0.65, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (v.type === 'awk_omni_dribble') {
+          if (!foreground) {
+            // Expanding golden shockwave & slash arcs that stun defenders
+            const radius = 24 + progress * 115;
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(v.endX, v.endY, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(v.endX, v.endY, radius * 0.72, progress * 6, progress * 6 + Math.PI * 1.4);
+            ctx.stroke();
+          } else {
+            // Cross-slash aura burst
+            const len = 35 + progress * 55;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(v.endX - len, v.endY - len * 0.5);
+            ctx.lineTo(v.endX + len, v.endY + len * 0.5);
+            ctx.moveTo(v.endX + len, v.endY - len * 0.5);
+            ctx.lineTo(v.endX - len, v.endY + len * 0.5);
+            ctx.stroke();
+          }
+        } else if (v.type === 'awk_magnet_steal') {
+          if (!foreground) {
+            // Black-hole / Serpent / Tactician pull tether from ball origin to player
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 6 * (1 - progress) + 2;
+            ctx.setLineDash([10, 6]);
+            ctx.beginPath();
+            ctx.moveTo(v.startX, v.startY);
+            ctx.lineTo(v.endX, v.endY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Imploding rings around player
+            const implodingR = Math.max(8, 125 * (1 - progress));
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(v.endX, v.endY, implodingR, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            // Hexagon lock-on emblem
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 3;
+            const r = 20 + progress * 35;
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+              const a = (i * Math.PI) / 3 + progress * 3;
+              const px = v.endX + Math.cos(a) * r;
+              const py = v.endY + Math.sin(a) * r;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+        } else if (v.type === 'awk_air_volley') {
+          if (!foreground) {
+            // Rising golden pedestal & shockwave ring under player
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.ellipse(v.startX, v.startY + 12, 18 + progress * 65, 9 + progress * 32, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            // Dramatic overhead crescent slash & energy beam
+            ctx.save();
+            ctx.translate(v.startX, v.startY - 12);
+            ctx.rotate(v.ang);
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(0, 0, 34 + progress * 22, -Math.PI * 0.65, Math.PI * 0.65);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(4, 0, 38 + progress * 26, -Math.PI * 0.55, Math.PI * 0.55);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else if (v.type === 'awk_curve_bomb') {
+          if (!foreground) {
+            // Spiral vortex & curved energy ribbon
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(v.startX, v.startY, 16 + progress * 60, progress * 10, progress * 10 + Math.PI * 1.6);
+            ctx.stroke();
+          } else {
+            // Sweeping curved wind/spin arc following shot
+            ctx.save();
+            ctx.translate(v.startX, v.startY);
+            ctx.rotate(v.ang);
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.quadraticCurveTo(95, -55 * Math.sin(progress * Math.PI), 180 + progress * 120, 0);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(10, 0);
+            ctx.quadraticCurveTo(95, 55 * Math.sin(progress * Math.PI), 180 + progress * 120, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+        } else {
+          // awk_mega_shot (Kaiser Impact / Big Bang Drive / Demon King Goal)
+          if (!foreground) {
+            // Ground crater shockwave rings
+            const r1 = 15 + progress * 95;
+            ctx.strokeStyle = v.color;
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.arc(v.startX, v.startY, r1, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(v.startX, v.startY, r1 * 0.6, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            // Massive Blue Lock railgun laser beam & muzzle shock rings
+            ctx.save();
+            ctx.translate(v.startX, v.startY);
+            ctx.rotate(v.ang);
+
+            const beamLen = 180 + progress * 240;
+            const beamW = (1 - progress) * 28 + 4;
+
+            ctx.fillStyle = v.color;
+            ctx.fillRect(14, -beamW / 2, beamLen, beamW);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(14, -beamW / 5, beamLen * 0.9, beamW / 2.5);
+
+            // Mach cones along the beam
+            for (let c = 1; c <= 3; c++) {
+              const cx = c * 52 + progress * 40;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.ellipse(cx, 0, 6, 16 + c * 6, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        ctx.restore();
+      });
+    }
+
+    // SLEEK ACTION CALLOUT BAR WHEN FIRING AWAKENING SKILL [3] OR [4]
+    function drawSkillFlashOverlay() {
+      const f = state.skillFlash;
+      const progress = 1 - (f.life / f.maxLife);
+      const alpha = progress < 0.75 ? 1 : (1 - progress) / 0.25;
+      const slide = progress < 0.15 ? (1 - progress / 0.15) * 90 : 0;
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+
+      const boxW = 360;
+      const boxH = 38;
+      const bx = (canvas.width - boxW) / 2 - slide;
+      const by = 108;
+
+      ctx.fillStyle = 'rgba(4, 9, 26, 0.92)';
+      ctx.beginPath();
+      ctx.moveTo(bx + 14, by);
+      ctx.lineTo(bx + boxW, by);
+      ctx.lineTo(bx + boxW - 14, by + boxH);
+      ctx.lineTo(bx, by + boxH);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = f.color;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.fillStyle = f.color;
+      ctx.font = '7px "Press Start 2P"';
+      ctx.fillText(`★ AWAKENING SKILL [${f.slot}] ★`, bx + 24, by + 14);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '10px "Press Start 2P"';
+      ctx.fillText(f.name, bx + 20, by + 30);
 
       ctx.restore();
     }
