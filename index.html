@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PROJECT: EGOIST — Blue Lock Rivals Pixel</title>
+  <title>PROJECT: EGOIST — Blue Lock Rivals 5v5</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
@@ -140,11 +140,11 @@
     }
 
     #preview-canvas {
-      width: 152px;
-      height: 184px;
+      width: 144px;
+      height: 172px;
       border: 3px solid #38bdf8;
       background: #091124;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
     }
 
@@ -157,16 +157,28 @@
     }
 
     .style-name {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #ffffff;
       margin-bottom: 4px;
       text-align: center;
     }
 
     .style-desc {
-      font-size: 7px;
-      line-height: 1.45;
+      font-size: 6.5px;
+      line-height: 1.4;
       color: #cbd5e1;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .awk-skills-preview {
+      width: 100%;
+      background: #091124;
+      border: 2px solid #f59e0b;
+      padding: 5px;
+      font-size: 6px;
+      line-height: 1.45;
+      color: #fde047;
       text-align: center;
     }
 
@@ -326,7 +338,7 @@
       border-top: 2px solid #1e3a8a;
       padding-top: 6px;
       margin-top: 6px;
-      font-size: 6.3px;
+      font-size: 6.2px;
       line-height: 1.45;
       color: #93c5fd;
     }
@@ -383,14 +395,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .gauges-row {
       display: flex;
       gap: 16px;
-      width: 440px;
-      max-width: 90%;
+      width: 460px;
+      max-width: 92%;
     }
 
     .gauge-wrap {
@@ -427,14 +439,14 @@
 
     .hotbar {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       background: rgba(6, 12, 28, 0.92);
       border: 3px solid #1d4ed8;
-      padding: 6px;
+      padding: 5px;
     }
 
     .slot {
-      width: 68px;
+      width: 64px;
       height: 46px;
       background: #0f172a;
       border: 2px solid #3b82f6;
@@ -443,22 +455,45 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      font-size: 7px;
+      font-size: 6.2px;
       text-align: center;
       padding: 2px;
+    }
+
+    .slot.awk-slot {
+      border-color: #f59e0b;
+      background: #1c1306;
+    }
+
+    .slot.awk-slot.unlocked {
+      border-color: #fde047;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.55);
+      background: #2e1d05;
     }
 
     .slot .key {
       position: absolute;
       top: 2px;
-      left: 4px;
+      left: 3px;
       color: #fde047;
-      font-size: 7px;
+      font-size: 6.5px;
     }
 
     .slot .name {
       color: #e2e8f0;
       margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    .slot .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6px;
       line-height: 1.2;
     }
 
@@ -491,16 +526,16 @@
 </head>
 <body>
   <div id="game-wrapper">
-    <canvas id="game-canvas" width="800" height="450"></canvas>
+    <canvas id="game-canvas" width="960" height="540"></canvas>
 
     <!-- IN-GAME HUD -->
     <div id="hud">
       <div class="scoreboard">
-        <span class="team-blue">BLUE LOCK</span>
+        <span class="team-blue">BLUE LOCK (5)</span>
         <span class="score-num" id="score-blue">0</span>
         <div class="timer-box" id="match-timer">03:00</div>
         <span class="score-num" id="score-red">0</span>
-        <span class="team-red">U-20 AI</span>
+        <span class="team-red">U-20 / NEL (5)</span>
       </div>
       <button class="btn-lobby-back" id="btn-back-lobby">LOBBY</button>
 
@@ -520,11 +555,12 @@
         <div class="hotbar">
           <div class="slot"><span class="key">[1]</span><span class="name" id="slot1-name">DIRECT SHOT</span><div class="cd-overlay" id="cd-1"></div></div>
           <div class="slot"><span class="key">[2]</span><span class="name" id="slot2-name">METAVISION</span><div class="cd-overlay" id="cd-2"></div></div>
+          <div class="slot awk-slot" id="slot-box-3"><span class="key">[3]</span><span class="name" id="slot3-name">AWK SKILL 1</span><div class="lock-overlay" id="lock-3">🔒 AWK</div><div class="cd-overlay" id="cd-3"></div></div>
+          <div class="slot awk-slot" id="slot-box-4"><span class="key">[4]</span><span class="name" id="slot4-name">AWK SKILL 2</span><div class="lock-overlay" id="lock-4">🔒 AWK</div><div class="cd-overlay" id="cd-4"></div></div>
           <div class="slot"><span class="key">[Q]</span><span class="name">ANKLE BREAK</span><div class="cd-overlay" id="cd-q"></div></div>
           <div class="slot"><span class="key">[SPC]</span><span class="name">FLICK UP</span><div class="cd-overlay" id="cd-spc"></div></div>
           <div class="slot"><span class="key">[E]</span><span class="name">TACKLE</span><div class="cd-overlay" id="cd-e"></div></div>
-          <div class="slot"><span class="key">[M1]</span><span class="name">SHOOT/VOLLEY</span></div>
-          <div class="slot"><span class="key">[M2]</span><span class="name">PASS / CALL</span></div>
+          <div class="slot"><span class="key">[M1/M2]</span><span class="name">SHOOT/PASS</span></div>
         </div>
       </div>
     </div>
@@ -534,7 +570,7 @@
       <div class="lobby-header">
         <div class="title-box">
           <h1>PROJECT: EGOIST</h1>
-          <p>BLUE LOCK RIVALS // MASTER, WORLD CLASS & NEL EDITION</p>
+          <p>BLUE LOCK RIVALS // 5v5 BIG STADIUM & AWAKENING SKILLS</p>
         </div>
         <div class="currencies">
           <div class="currency-badge">SPINS: <span id="spin-count">5</span></div>
@@ -548,9 +584,12 @@
           <div class="panel-title">BLUE LOCK LOCKER</div>
           <div class="locker-box">
             <canvas id="preview-canvas" width="96" height="116"></canvas>
-            <div class="rarity-tag" id="ui-rarity" style="color:#38bdf8">RARE</div>
+            <div class="rarity-tag" id="ui-rarity" style="color:#94a3b8">RARE</div>
             <div class="style-name" id="ui-style-name">ISAGI YOICHI</div>
-            <div class="style-desc" id="ui-style-desc">Voleio Direto letal [1] e leitura espacial que acelera reflexos [2].</div>
+            <div class="style-desc" id="ui-style-desc">Voleio Direto letal [1] e leitura espacial de campo [2].</div>
+            <div class="awk-skills-preview" id="ui-awk-skills">
+              ★ DESPERTAR [G]:<br>[3] FLOW DIRECT | [4] EGOIST STRIKE
+            </div>
           </div>
         </div>
 
@@ -587,7 +626,7 @@
             </div>
             <div style="font-size:6.2px;color:#93c5fd;text-align:center;">Códigos: LUCKY2026, MASTERLOKI, NELUPDATE</div>
           </div>
-          <button class="btn btn-play" id="btn-play">ENTER MATCH 3v3</button>
+          <button class="btn btn-play" id="btn-play">ENTER MATCH 5v5</button>
         </div>
 
         <!-- RIGHT: ALL RIVALS STYLES ROSTER -->
@@ -595,8 +634,8 @@
           <div class="panel-title">ESTILOS RIVALS (<span id="unlocked-count">1</span>/35)</div>
           <div class="roster-grid" id="roster-grid"></div>
           <div class="mini-controls">
-            <strong>WASD:</strong> Mover | <strong>M1:</strong> Chutar/Voleio | <strong>M2:</strong> Passe<br>
-            <strong>SPC:</strong> Flick | <strong>Q:</strong> Drible | <strong>E:</strong> Roubar | <strong>1/2:</strong> Skills | <strong>G/T:</strong> Awk/Flow
+            <strong>WASD:</strong> Mover | <strong>M1/M2:</strong> Chutar/Passe | <strong>1/2:</strong> Base<br>
+            <strong>G:</strong> Despertar | <strong>3/4:</strong> Skills Exclusivas do Despertar!
           </div>
         </div>
       </div>
@@ -639,6 +678,11 @@
           playTone(280, 'sawtooth', 0.18, 0.25, 70);
           playTone(620, 'square', 0.12, 0.15, 180);
         },
+        ultimate: () => {
+          playTone(190, 'sawtooth', 0.25, 0.28, 55);
+          playTone(740, 'square', 0.22, 0.2, 220);
+          setTimeout(() => playTone(980, 'triangle', 0.18, 0.2, 340), 70);
+        },
         pass: () => playTone(240, 'triangle', 0.09, 0.14, 140),
         flick: () => playTone(320, 'sine', 0.12, 0.14, 540),
         dribble: () => playTone(440, 'square', 0.14, 0.15, 880),
@@ -666,304 +710,373 @@
     })();
 
     // =========================================================================
-    // 2. COMPLETE BLUE LOCK RIVALS STYLES DATABASE (NO NOEL NOA)
+    // 2. COMPLETE BLUE LOCK RIVALS STYLES DATABASE (35 CHARACTERS + AWK SKILLS)
     // =========================================================================
     const STYLES = {
-      // --- MASTER CLASS ---
       loki: {
         id: 'loki', name: 'JULIAN LOKI', number: '17', rarity: 'MASTER CLASS',
         color: '#fbbf24', aura: '#38bdf8', hairBase: '#18181b', hairMid: '#27272a', hairLight: '#52525b',
         hairStyle: 'short', eyeColor: '#18181b', skin: '#8d5524', skinShade: '#6b3e19',
-        speed: 198, power: 1.38, s1: 'GODSPEED SPRINT', s2: 'DISTORTION SHOT',
+        speed: 205, power: 1.38, s1: 'GODSPEED SPRINT', s2: 'DISTORTION SHOT',
+        awkS1: 'GODSPEED WARP', awkType1: 'awk_warp',
+        awkS2: 'LIGHTSPEED IMPACT', awkType2: 'awk_mega_shot',
         arch: 'speed', desc: 'Master Class: Velocidade absurda em campo [1] e finalização supersônica [2].'
       },
       lavinho: {
         id: 'lavinho', name: 'LAVINHO', number: '08', rarity: 'MASTER CLASS',
         color: '#fbbf24', aura: '#facc15', hairBase: '#18181b', hairMid: '#ca8a04', hairLight: '#fde047',
         hairStyle: 'dreads', eyeColor: '#eab308', skin: '#c68642', skinShade: '#a1662f',
-        speed: 184, power: 1.35, s1: 'GINGA BUTTERFLY', s2: 'RISING DANCE',
+        speed: 190, power: 1.35, s1: 'GINGA BUTTERFLY', s2: 'RISING DANCE',
+        awkS1: 'BUTTERFLY PHANTOM', awkType1: 'awk_omni_dribble',
+        awkS2: 'BARCHA SAMBA VOLLEY', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Master Class: Ginga brasileira imparável [1] e voleio acrobático [2].'
       },
       snuffy: {
         id: 'snuffy', name: 'MARC SNUFFY', number: '01', rarity: 'MASTER CLASS',
         color: '#fbbf24', aura: '#a855f7', hairBase: '#fde047', hairMid: '#eab308', hairLight: '#fef08a',
         hairStyle: 'slick', eyeColor: '#0284c7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 178, power: 1.40, s1: 'JUDO COUNTER', s2: 'CROWN PLAYMAKER',
+        speed: 184, power: 1.40, s1: 'JUDO COUNTER', s2: 'CROWN PLAYMAKER',
+        awkS1: 'TACTICAL MAGNET', awkType1: 'awk_magnet_steal',
+        awkS2: 'EMPEROR CHECKMATE', awkType2: 'awk_mega_shot',
         arch: 'vision', desc: 'Master Class: Roubo tático perfeito [1] e domínio total de campo [2].'
       },
-
-      // --- WORLD CLASS ---
       kaiser: {
         id: 'kaiser', name: 'MICHAEL KAISER', number: '10', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#3b82f6', hairBase: '#fde047', hairMid: '#eab308', hairLight: '#2563eb',
         hairStyle: 'kaiser', eyeColor: '#2563eb', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 168, power: 1.42, s1: 'KAISER IMPACT', s2: 'PREDATOR EYE',
+        speed: 174, power: 1.42, s1: 'KAISER IMPACT', s2: 'PREDATOR EYE',
+        awkS1: 'KAISER MAGNUS', awkType1: 'awk_curve_bomb',
+        awkS2: 'BEINEN EXECUTION', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'World Class: O chute mais rápido do mundo [1] e precisão mortal [2].'
       },
       sae: {
         id: 'sae', name: 'SAE ITOSHI', number: '10', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#fb7185', hairBase: '#881337', hairMid: '#be123c', hairLight: '#fda4af',
         hairStyle: 'sae', eyeColor: '#0d9488', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 170, power: 1.34, s1: 'MAGIC TURN', s2: 'BEAUTIFUL SHOT',
+        speed: 176, power: 1.34, s1: 'MAGIC TURN', s2: 'BEAUTIFUL SHOT',
+        awkS1: 'FIBONACCI NUTMEG', awkType1: 'awk_omni_dribble',
+        awkS2: 'ZERO ANGLE CURVE', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'World Class: Drible cirúrgico [1] e trivela perfeita no ângulo [2].'
       },
       lorenzo: {
         id: 'lorenzo', name: 'DON LORENZO', number: '02', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#a855f7', hairBase: '#18181b', hairMid: '#581c87', hairLight: '#c084fc',
         hairStyle: 'lorenzo', eyeColor: '#9333ea', skin: '#f1f5f9', skinShade: '#cbd5e1',
-        speed: 172, power: 1.28, s1: 'ZOMBIE DRIBBLE', s2: 'ACE EATER',
+        speed: 178, power: 1.28, s1: 'ZOMBIE DRIBBLE', s2: 'ACE EATER',
+        awkS1: 'ACE LOCKDOWN', awkType1: 'awk_magnet_steal',
+        awkS2: 'ZOMBIE COUNTER', awkType2: 'awk_omni_dribble',
         arch: 'dribble', desc: 'World Class: Drible imprevisível de zumbi [1] e bloqueio total [2].'
       },
       bunny: {
         id: 'bunny', name: 'BUNNY IGLESIAS', number: '19', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#fb923c', hairBase: '#f8fafc', hairMid: '#cbd5e1', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#ea580c', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 174, power: 1.36, s1: 'RABBIT LEAP', s2: 'BARÇA VOLLEY',
+        speed: 180, power: 1.36, s1: 'RABBIT LEAP', s2: 'BARÇA VOLLEY',
+        awkS1: 'SKY RABBIT WARP', awkType1: 'awk_warp',
+        awkS2: 'METEOR OVERHEAD', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'World Class: Salto explosivo [1] e finalização aérea de primeira [2].'
       },
       nel_isagi: {
         id: 'nel_isagi', name: 'NEL ISAGI', number: '11', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#38bdf8', hairBase: '#172554', hairMid: '#1d4ed8', hairLight: '#60a5fa',
         hairStyle: 'isagi', eyeColor: '#38bdf8', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 168, power: 1.36, s1: 'TWO-GUN VOLLEY', s2: 'WORLD METAVISION',
+        speed: 174, power: 1.36, s1: 'TWO-GUN VOLLEY', s2: 'WORLD METAVISION',
+        awkS1: 'TWO-GUN PHANTOM', awkType1: 'awk_air_volley',
+        awkS2: 'DEMON KING GOAL', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'World Class: Voleio duplo imparável [1] e visão suprema de campo [2].'
       },
       nel_rin: {
         id: 'nel_rin', name: 'NEL RIN', number: '10', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#14b8a6', hairBase: '#0f292e', hairMid: '#0f766e', hairLight: '#2dd4bf',
         hairStyle: 'rin', eyeColor: '#14b8a6', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 170, power: 1.40, s1: 'DESTROYER CURVE', s2: 'CRASH SHOT',
+        speed: 176, power: 1.40, s1: 'DESTROYER CURVE', s2: 'CRASH SHOT',
+        awkS1: 'BERSERK RAMPAGE', awkType1: 'awk_omni_dribble',
+        awkS2: 'DESTROYER TRIVELA', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'World Class: Curva destrutiva extrema [1] e chute de impacto [2].'
       },
       nel_nagi: {
         id: 'nel_nagi', name: 'NEL NAGI', number: '07', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#e2e8f0', hairBase: '#cbd5e1', hairMid: '#e2e8f0', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#38bdf8', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 162, power: 1.38, s1: '5-STAGE REVOLVER', s2: 'DEATH TRAP',
+        speed: 168, power: 1.38, s1: '5-STAGE REVOLVER', s2: 'DEATH TRAP',
+        awkS1: 'BLACK HOLE TRAP', awkType1: 'awk_magnet_steal',
+        awkS2: '5-STAGE FAKE VOLLEY', awkType2: 'awk_air_volley',
         arch: 'trap', desc: 'World Class: Domínio morto supremo [1] e voleio giratório [2].'
       },
       nel_shidou: {
         id: 'nel_shidou', name: 'NEL SHIDOU', number: '99', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#ec4899', hairBase: '#fdf08a', hairMid: '#f472b6', hairLight: '#ec4899',
         hairStyle: 'shidou', eyeColor: '#ec4899', skin: '#d99b78', skinShade: '#b87a58',
-        speed: 174, power: 1.40, s1: 'DRAGON HEADER', s2: 'SUPER BIG BANG',
+        speed: 180, power: 1.40, s1: 'DRAGON HEADER', s2: 'SUPER BIG BANG',
+        awkS1: 'DRAGON DRIVE', awkType1: 'awk_air_volley',
+        awkS2: 'BIG BANG DRIVE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'World Class: Cabeceio meteoro [1] e explosão aérea PXG [2].'
       },
       nel_king: {
         id: 'nel_king', name: 'NEL KING (BAROU)', number: '13', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#ef4444', hairBase: '#111827', hairMid: '#991b1b', hairLight: '#ef4444',
         hairStyle: 'barou', eyeColor: '#ef4444', skin: '#e5b899', skinShade: '#c69372',
-        speed: 168, power: 1.42, s1: 'PREDATOR STEALTH', s2: 'DOUBLE NUTMEG SHOT',
+        speed: 174, power: 1.42, s1: 'PREDATOR STEALTH', s2: 'DOUBLE NUTMEG SHOT',
+        awkS1: 'LION KING CHARGE', awkType1: 'awk_omni_dribble',
+        awkS2: 'DARKNESS METEOR', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'World Class: Arrancada predadora Ubers [1] e canhão imparável [2].'
       },
       nel_aiku: {
         id: 'nel_aiku', name: 'NEL AIKU', number: '03', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#22c55e', hairBase: '#14532d', hairMid: '#15803d', hairLight: '#4ade80',
         hairStyle: 'aiku', eyeColor: '#22c55e', skin: '#e5b899', skinShade: '#c69372',
-        speed: 168, power: 1.30, s1: 'SNAKE INTERCEPT', s2: 'UBERS FORTRESS',
+        speed: 174, power: 1.30, s1: 'SNAKE INTERCEPT', s2: 'UBERS FORTRESS',
+        awkS1: 'VIPER DOMAIN', awkType1: 'awk_magnet_steal',
+        awkS2: 'APEX COUNTER CANNON', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'World Class: Interceptação de serpente [1] e contra-ataque letal [2].'
       },
       nel_bachira: {
         id: 'nel_bachira', name: 'NEL BACHIRA', number: '08', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#facc15', hairBase: '#18181b', hairMid: '#ca8a04', hairLight: '#fde047',
         hairStyle: 'bachira', eyeColor: '#facc15', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 176, power: 1.30, s1: 'MONSTER X GINGA', s2: 'BEE SHOT',
+        speed: 182, power: 1.30, s1: 'MONSTER X GINGA', s2: 'BEE SHOT',
+        awkS1: 'MONSTER TRANCE', awkType1: 'awk_omni_dribble',
+        awkS2: 'GINGA RABONA', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'World Class: Fusão Monstro + Ginga FC Barcha [1] e chute rápido [2].'
       },
       nel_chigiri: {
         id: 'nel_chigiri', name: 'NEL CHIGIRI', number: '44', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#fb7185', hairBase: '#9f1239', hairMid: '#e11d48', hairLight: '#fda4af',
         hairStyle: 'chigiri', eyeColor: '#f43f5e', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 192, power: 1.32, s1: 'MACH CUT-IN', s2: '44° GOLDEN ZONE',
+        speed: 198, power: 1.32, s1: 'MACH CUT-IN', s2: '44° GOLDEN ZONE',
+        awkS1: 'RED PANTHER BLITZ', awkType1: 'awk_warp',
+        awkS2: '44° SNIPE CURVE', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'World Class: Corte supersônico Manshine [1] e tiro na zona dourada [2].'
       },
       nel_reo: {
         id: 'nel_reo', name: 'NEL REO', number: '14', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#a855f7', hairBase: '#581c87', hairMid: '#7e22ce', hairLight: '#c084fc',
         hairStyle: 'reo', eyeColor: '#a855f7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 170, power: 1.32, s1: 'CHAMELEON COPY', s2: 'GYRO SHOT',
+        speed: 176, power: 1.32, s1: 'CHAMELEON COPY', s2: 'GYRO SHOT',
+        awkS1: 'SAE X RIN COPY', awkType1: 'awk_omni_dribble',
+        awkS2: '99% KAISER IMPACT', awkType2: 'awk_mega_shot',
         arch: 'curve', desc: 'World Class: Copia técnicas perfeitas [1] e chute com efeito giro [2].'
       },
-
-      // --- MYTHIC ---
       rin: {
         id: 'rin', name: 'RIN ITOSHI', number: '10', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#14b8a6', hairBase: '#0f292e', hairMid: '#115e59', hairLight: '#2dd4bf',
         hairStyle: 'rin', eyeColor: '#0d9488', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 158, power: 1.24, s1: 'CURVE TRIVELA', s2: 'PUPPETEER',
+        speed: 164, power: 1.24, s1: 'CURVE TRIVELA', s2: 'PUPPETEER',
+        awkS1: 'FLOW PUPPET DRIBBLE', awkType1: 'awk_omni_dribble',
+        awkS2: 'OUTSIDE SPIN GOAL', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'Mythic: Chute colocado com curva extrema [1] e leitura de jogo [2].'
       },
       shidou: {
         id: 'shidou', name: 'RYUSEI SHIDOU', number: '99', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#ec4899', hairBase: '#fdf08a', hairMid: '#f472b6', hairLight: '#ec4899',
         hairStyle: 'shidou', eyeColor: '#db2777', skin: '#d99b78', skinShade: '#b87a58',
-        speed: 164, power: 1.28, s1: 'DRAGON DRIVE', s2: 'BIG BANG VOLLEY',
+        speed: 170, power: 1.28, s1: 'DRAGON DRIVE', s2: 'BIG BANG VOLLEY',
+        awkS1: 'REFLEX BICYCLE', awkType1: 'awk_air_volley',
+        awkS2: 'DEMON WINGS SHOT', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Mythic: Voleio acrobático de costas [1] e explosão na área [2].'
       },
       charles: {
         id: 'charles', name: 'CHARLES CHEVALIER', number: '11', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#fde047', hairBase: '#fef08a', hairMid: '#facc15', hairLight: '#ffffff',
         hairStyle: 'isagi', eyeColor: '#eab308', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 162, power: 1.18, s1: 'CONTRARIAN PASS', s2: 'RABONA TRICK',
+        speed: 168, power: 1.18, s1: 'CONTRARIAN PASS', s2: 'RABONA TRICK',
+        awkS1: 'IMP MIRACLE SPIN', awkType1: 'awk_omni_dribble',
+        awkS2: 'DEMON RABONA', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Mythic: Passe contrariano inesperado [1] e drible de letra [2].'
       },
       ness: {
         id: 'ness', name: 'ALEXIS NESS', number: '08', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#e879f9', hairBase: '#9d174d', hairMid: '#db2777', hairLight: '#f472b6',
         hairStyle: 'sae', eyeColor: '#db2777', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 160, power: 1.18, s1: 'MAGICIAN DRIBBLE', s2: 'FLEXIBLE PASS',
+        speed: 166, power: 1.18, s1: 'MAGICIAN DRIBBLE', s2: 'FLEXIBLE PASS',
+        awkS1: 'ILLUSION WALTZ', awkType1: 'awk_omni_dribble',
+        awkS2: 'HEART OF MAGIC', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Mythic: Drible mágico Bastard München [1] e passe cirúrgico [2].'
       },
       yukimiya: {
         id: 'yukimiya', name: 'KENYU YUKIMIYA', number: '05', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#fb923c', hairBase: '#451a03', hairMid: '#78350f', hairLight: '#b45309',
         hairStyle: 'rin', eyeColor: '#d97706', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 165, power: 1.24, s1: 'STREET EMPEROR', s2: 'SWORD SCREW',
+        speed: 171, power: 1.24, s1: 'STREET EMPEROR', s2: 'SWORD SCREW',
+        awkS1: '1v1 EMPEROR RUSH', awkType1: 'awk_omni_dribble',
+        awkS2: 'GYRO SWORD SCREW', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'Mythic: Drible 1v1 imperador [1] e chute parafuso descendente [2].'
       },
       reo: {
         id: 'reo', name: 'REO MIKAGE', number: '14', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#a855f7', hairBase: '#581c87', hairMid: '#7e22ce', hairLight: '#c084fc',
         hairStyle: 'reo', eyeColor: '#9333ea', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 158, power: 1.18, s1: 'COPY DRIBBLE', s2: 'COPY SHOT',
+        speed: 164, power: 1.18, s1: 'COPY DRIBBLE', s2: 'COPY SHOT',
+        awkS1: 'CHAMELEON STEAL', awkType1: 'awk_magnet_steal',
+        awkS2: 'COPY GYRO VOLLEY', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Mythic: Versatilidade camaleão [1] e finalização copiada [2].'
       },
       niko: {
         id: 'niko', name: 'IKKI NIKO', number: '25', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#38bdf8', hairBase: '#1e1b4b', hairMid: '#312e81', hairLight: '#6366f1',
         hairStyle: 'rin', eyeColor: '#38bdf8', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 156, power: 1.14, s1: 'WATCHTOWER STEAL', s2: 'VISION COUNTER',
+        speed: 162, power: 1.14, s1: 'WATCHTOWER STEAL', s2: 'VISION COUNTER',
+        awkS1: 'ALL-SEEING SNATCH', awkType1: 'awk_magnet_steal',
+        awkS2: 'STRATEGIC LAUNCH', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Mythic: Torre de vigilância que rouba bolas [1] e arma o ataque [2].'
       },
       karasu: {
         id: 'karasu', name: 'TABITO KARASU', number: '06', rarity: 'MYTHIC',
         color: '#c084fc', aura: '#64748b', hairBase: '#0f172a', hairMid: '#1e293b', hairLight: '#475569',
         hairStyle: 'isagi', eyeColor: '#475569', skin: '#e5b899', skinShade: '#c69372',
-        speed: 160, power: 1.20, s1: 'HAND FEINT', s2: 'CROW ASSASSIN',
+        speed: 166, power: 1.20, s1: 'HAND FEINT', s2: 'CROW ASSASSIN',
+        awkS1: 'WEAKPOINT LOCK', awkType1: 'awk_omni_dribble',
+        awkS2: 'BLACK FEATHER SHOT', awkType2: 'awk_mega_shot',
         arch: 'dribble', desc: 'Mythic: Finta de braço que trava marcadores [1] e tiro preciso [2].'
       },
-
-      // --- LEGENDARY ---
       king: {
         id: 'king', name: 'KING (BAROU)', number: '13', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#ef4444', hairBase: '#111827', hairMid: '#374151', hairLight: '#ef4444',
         hairStyle: 'barou', eyeColor: '#dc2626', skin: '#e5b899', skinShade: '#c69372',
-        speed: 152, power: 1.26, s1: 'KING CHOP DRIBBLE', s2: 'KINGS IMPACT',
+        speed: 158, power: 1.26, s1: 'KING CHOP DRIBBLE', s2: 'KINGS IMPACT',
+        awkS1: 'VILLAIN RUSH', awkType1: 'awk_omni_dribble',
+        awkS2: 'DEVOURER CANNON', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'Legendary: Corte brusco do Rei [1] e chute canhão poderoso [2].'
       },
       nagi: {
         id: 'nagi', name: 'SEISHIRO NAGI', number: '07', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#94a3b8', hairBase: '#cbd5e1', hairMid: '#e2e8f0', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#64748b', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 146, power: 1.18, s1: 'ZERO-RESET TRAP', s2: 'FAKE VOLLEY',
+        speed: 152, power: 1.18, s1: 'ZERO-RESET TRAP', s2: 'FAKE VOLLEY',
+        awkS1: 'VOID BALL CONTROL', awkType1: 'awk_magnet_steal',
+        awkS2: 'TWO-STAGE VOLLEY', awkType2: 'awk_air_volley',
         arch: 'trap', desc: 'Legendary: Domínio morto no ar [1] e voleio acrobático [2].'
       },
       aiku: {
         id: 'aiku', name: 'OLIVER AIKU', number: '03', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#22c55e', hairBase: '#14532d', hairMid: '#15803d', hairLight: '#4ade80',
         hairStyle: 'aiku', eyeColor: '#16a34a', skin: '#e5b899', skinShade: '#c69372',
-        speed: 154, power: 1.16, s1: 'FORCED DEFENSE', s2: 'SERPENT CLEAR',
+        speed: 160, power: 1.16, s1: 'FORCED DEFENSE', s2: 'SERPENT CLEAR',
+        awkS1: 'FLOW SERPENT BITE', awkType1: 'awk_magnet_steal',
+        awkS2: 'CAPTAIN CLEARANCE', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Legendary: Capitão da U-20 que intercepta qualquer jogada [1].'
       },
       kunigami: {
         id: 'kunigami', name: 'RENSUKE KUNIGAMI', number: '50', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#f97316', hairBase: '#ea580c', hairMid: '#f97316', hairLight: '#fdba74',
         hairStyle: 'barou', eyeColor: '#ea580c', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 152, power: 1.30, s1: 'WILDCARD BODY', s2: '40M KNUCKLE SHOT',
+        speed: 158, power: 1.30, s1: 'WILDCARD BODY', s2: '40M KNUCKLE SHOT',
+        awkS1: 'HERO BODY SLAM', awkType1: 'awk_magnet_steal',
+        awkS2: 'BANKAI KNUCKLE', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'Legendary: Força física Wildcard [1] e bomba de esquerda [2].'
       },
       zantetsu: {
         id: 'zantetsu', name: 'ZANTETSU TSURUGI', number: '29', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#38bdf8', hairBase: '#1e293b', hairMid: '#334155', hairLight: '#94a3b8',
         hairStyle: 'slick', eyeColor: '#0284c7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 182, power: 1.16, s1: 'EXPLOSIVE ACCEL', s2: 'GOLDEN LEFT CURVE',
+        speed: 188, power: 1.16, s1: 'EXPLOSIVE ACCEL', s2: 'GOLDEN LEFT CURVE',
+        awkS1: 'NITRO TURBO DASH', awkType1: 'awk_warp',
+        awkS2: 'SHINKANSEN CURVE', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'Legendary: Aceleração inicial explosiva [1] e chute colocado [2].'
       },
       kiyora: {
         id: 'kiyora', name: 'JIN KIYORA', number: '21', rarity: 'LEGENDARY',
         color: '#facc15', aura: '#a855f7', hairBase: '#090d16', hairMid: '#1e293b', hairLight: '#64748b',
         hairStyle: 'rin', eyeColor: '#7c3aed', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 156, power: 1.18, s1: 'BORDERLINE SPIN', s2: 'BACKSPIN PASS',
+        speed: 162, power: 1.18, s1: 'BORDERLINE SPIN', s2: 'BACKSPIN PASS',
+        awkS1: 'BREAKDANCE EVADE', awkType1: 'awk_omni_dribble',
+        awkS2: 'EDGE BACKSPIN SHOT', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Legendary: Breakdance no limite da linha [1] e passe com efeito [2].'
       },
-
-      // --- EPIC ---
       bachira: {
         id: 'bachira', name: 'MEGURU BACHIRA', number: '08', rarity: 'EPIC',
         color: '#38bdf8', aura: '#eab308', hairBase: '#18181b', hairMid: '#27272a', hairLight: '#facc15',
         hairStyle: 'bachira', eyeColor: '#eab308', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 158, power: 1.04, s1: 'MONSTER ELASTIC', s2: 'BEE PASS',
+        speed: 164, power: 1.04, s1: 'MONSTER ELASTIC', s2: 'BEE PASS',
+        awkS1: 'MONSTER AWAKENED', awkType1: 'awk_omni_dribble',
+        awkS2: 'NO-LOOK BEE SHOT', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Epic: Drible elástico monstruoso [1] e passes rápidos [2].'
       },
       otoya: {
         id: 'otoya', name: 'EITA OTOYA', number: '09', rarity: 'EPIC',
         color: '#38bdf8', aura: '#22c55e', hairBase: '#f8fafc', hairMid: '#cbd5e1', hairLight: '#22c55e',
         hairStyle: 'kaiser', eyeColor: '#16a34a', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 166, power: 1.08, s1: 'NINJA SHADOW', s2: 'STEALTH VOLLEY',
+        speed: 172, power: 1.08, s1: 'NINJA SHADOW', s2: 'STEALTH VOLLEY',
+        awkS1: 'SHADOW TELEPORT', awkType1: 'awk_warp',
+        awkS2: 'SHINOBI VOLLEY', awkType2: 'awk_air_volley',
         arch: 'speed', desc: 'Epic: Passo ninja invisível pelas costas [1] e toque rápido [2].'
       },
       hiori: {
         id: 'hiori', name: 'YO HIORI', number: '23', rarity: 'EPIC',
         color: '#38bdf8', aura: '#38bdf8', hairBase: '#0284c7', hairMid: '#38bdf8', hairLight: '#bae6fd',
         hairStyle: 'rin', eyeColor: '#0284c7', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 154, power: 1.10, s1: 'ULTRA SADIST PASS', s2: 'REFLEX DRIBBLE',
+        speed: 160, power: 1.10, s1: 'ULTRA SADIST PASS', s2: 'REFLEX DRIBBLE',
+        awkS1: 'CYBER REFLEX TURN', awkType1: 'awk_omni_dribble',
+        awkS2: 'FROST CURVE SHOT', awkType2: 'awk_curve_bomb',
         arch: 'vision', desc: 'Epic: Passe milimétrico nível Sae [1] e visão reflexiva [2].'
       },
       sendou: {
         id: 'sendou', name: 'SHUTO SENDOU', number: '11', rarity: 'EPIC',
         color: '#38bdf8', aura: '#f43f5e', hairBase: '#fda4af', hairMid: '#fb7185', hairLight: '#ffe4e6',
         hairStyle: 'isagi', eyeColor: '#e11d48', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 154, power: 1.12, s1: 'ACE SAVE', s2: 'HOLLYWOOD SHOT',
+        speed: 160, power: 1.12, s1: 'ACE SAVE', s2: 'HOLLYWOOD SHOT',
+        awkS1: 'CLUTCH SLIDE', awkType1: 'awk_magnet_steal',
+        awkS2: 'SUPERSTAR VOLLEY', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Epic: Salvamento heroico [1] e voleio oportunista na área [2].'
       },
-
-      // --- RARE ---
       isagi: {
         id: 'isagi', name: 'ISAGI YOICHI', number: '11', rarity: 'RARE',
         color: '#94a3b8', aura: '#0ea5e9', hairBase: '#172554', hairMid: '#1e40af', hairLight: '#3b82f6',
         hairStyle: 'isagi', eyeColor: '#2563eb', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 148, power: 1.06, s1: 'DIRECT SHOT', s2: 'METAVISION',
+        speed: 156, power: 1.06, s1: 'DIRECT SHOT', s2: 'METAVISION',
+        awkS1: 'FLOW DIRECT VOLLEY', awkType1: 'awk_air_volley',
+        awkS2: 'EGOIST STRIKE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Rare: Voleio Direto letal [1] e leitura espacial de campo [2].'
       },
       chigiri: {
         id: 'chigiri', name: 'HYOMA CHIGIRI', number: '44', rarity: 'RARE',
         color: '#94a3b8', aura: '#fb7185', hairBase: '#9f1239', hairMid: '#e11d48', hairLight: '#fda4af',
         hairStyle: 'chigiri', eyeColor: '#e11d48', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 176, power: 1.03, s1: 'ACCELERATE', s2: '44° PANTHER',
+        speed: 182, power: 1.03, s1: 'ACCELERATE', s2: '44° PANTHER',
+        awkS1: 'CHAIN BREAKER DASH', awkType1: 'awk_warp',
+        awkS2: 'CRIMSON CURVE', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'Rare: Arrancada veloz pela ponta [1] e chute cruzado [2].'
       },
       kurona: {
         id: 'kurona', name: 'RANZE KURONA', number: '16', rarity: 'RARE',
         color: '#94a3b8', aura: '#f43f5e', hairBase: '#be185d', hairMid: '#ec4899', hairLight: '#f9a8d4',
         hairStyle: 'bachira', eyeColor: '#db2777', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 164, power: 1.02, s1: 'PLANET HOTLINE', s2: 'SHARK TURN',
+        speed: 170, power: 1.02, s1: 'PLANET HOTLINE', s2: 'SHARK TURN',
+        awkS1: 'ORBIT DASH', awkType1: 'awk_warp',
+        awkS2: 'SHARK BITE VOLLEY', awkType2: 'awk_air_volley',
         arch: 'speed', desc: 'Rare: Tabelinha supersônica Planet Hotline [1] e giro rápido [2].'
       },
       raichi: {
         id: 'raichi', name: 'JINGO RAICHI', number: '22', rarity: 'RARE',
         color: '#94a3b8', aura: '#facc15', hairBase: '#eab308', hairMid: '#facc15', hairLight: '#fef08a',
         hairStyle: 'barou', eyeColor: '#ca8a04', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 152, power: 1.08, s1: 'SEXY FOOTBALL', s2: 'MAN-MARK PRESS',
+        speed: 158, power: 1.08, s1: 'SEXY FOOTBALL', s2: 'MAN-MARK PRESS',
+        awkS1: 'SEXY BULLDOZER', awkType1: 'awk_magnet_steal',
+        awkS2: 'STAMINA CANNON', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Rare: Marcação implacável [1] e roubada de bola agressiva [2].'
       },
       gagamaru: {
         id: 'gagamaru', name: 'GIN GAGAMARU', number: '99', rarity: 'RARE',
         color: '#94a3b8', aura: '#38bdf8', hairBase: '#18181b', hairMid: '#3f3f46', hairLight: '#e2e8f0',
         hairStyle: 'nagi', eyeColor: '#475569', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 150, power: 1.12, s1: 'SCORPION KICK', s2: 'DIVING HEADER',
+        speed: 156, power: 1.12, s1: 'SCORPION KICK', s2: 'DIVING HEADER',
+        awkS1: 'BEAR CLAW SAVE', awkType1: 'awk_magnet_steal',
+        awkS2: 'WILD SCORPION', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Rare: Chute escorpião acrobático [1] e peixinho aéreo [2].'
       },
       igaguri: {
         id: 'igaguri', name: 'GURIMU IGAGURI', number: '04', rarity: 'RARE',
         color: '#94a3b8', aura: '#fde047', hairBase: '#fde6d2', hairMid: '#eab89b', hairLight: '#ffffff',
         hairStyle: 'bald', eyeColor: '#18181b', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 146, power: 1.00, s1: 'MALICIA DIVE', s2: 'NAMUSAN BLOCK',
+        speed: 152, power: 1.00, s1: 'MALICIA DIVE', s2: 'NAMUSAN BLOCK',
+        awkS1: 'BUDDHA FLOP STUN', awkType1: 'awk_omni_dribble',
+        awkS2: 'NAMUSAN MIRACLE', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Rare: Malícia que derruba o marcador [1] e bloqueio na raça [2].'
       }
     };
 
     // =========================================================================
-    // 3. HIGH-DETAIL CHIBI ANIME PIXEL ART RENDERER
+    // 3. CHIBI ANIME PIXEL ART RENDERER
     // =========================================================================
     function drawChibiPlayer(ctx, x, y, opts) {
       const {
@@ -981,13 +1094,11 @@
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
 
-      // Ground shadow
       ctx.fillStyle = 'rgba(2, 6, 23, 0.35)';
       ctx.fillRect(-13, 23, 26, 7);
       ctx.fillStyle = 'rgba(2, 6, 23, 0.55)';
       ctx.fillRect(-10, 24, 20, 5);
 
-      // Awakening / Flow Aura
       if (awakened || flow) {
         const t = performance.now() * 0.015;
         const pulse = Math.sin(t) * 2.5;
@@ -998,10 +1109,7 @@
         ctx.fillRect(-15, -35, 30, 60);
       }
 
-      if (stunned) {
-        ctx.rotate(dir * 0.35);
-      }
-
+      if (stunned) ctx.rotate(dir * 0.35);
       ctx.scale(dir, 1);
 
       const outline = '#090d16';
@@ -1014,7 +1122,6 @@
 
       const legSwing = Math.sin(walkFrame * 0.26) * 3.2;
 
-      // Legs, socks & cleats
       ctx.fillStyle = outline;
       ctx.fillRect(-7 - legSwing, 11, 6, 15);
       ctx.fillStyle = skinShade;
@@ -1052,7 +1159,6 @@
         ctx.fillRect(5 + legSwing, 23, 3, 1);
       }
 
-      // Shorts
       ctx.fillStyle = outline;
       ctx.fillRect(-9, 5, 18, 8);
       ctx.fillStyle = jerseyShade;
@@ -1063,7 +1169,6 @@
       ctx.fillStyle = jerseyLight;
       ctx.fillRect(-8, 6, 1, 5);
 
-      // Torso
       ctx.fillStyle = outline;
       ctx.fillRect(-10, -7, 20, 13);
       ctx.fillStyle = jerseyMain;
@@ -1080,7 +1185,6 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(4, -2, 1, 1);
 
-      // Arms
       ctx.fillStyle = outline;
       ctx.fillRect(-13, -5, 4, 11);
       ctx.fillStyle = underShirt;
@@ -1097,7 +1201,6 @@
       ctx.fillStyle = skin;
       ctx.fillRect(10, 4, 2, 2);
 
-      // Neck & Head
       ctx.fillStyle = skinShade;
       ctx.fillRect(-3, -9, 6, 3);
 
@@ -1114,7 +1217,6 @@
       ctx.fillRect(-9, -15, 3, 1);
       ctx.fillRect(7, -15, 3, 1);
 
-      // Anime Eyes
       const eyeCol = (awakened || flow) ? '#38bdf8' : style.eyeColor;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(-8, -19, 6, 5);
@@ -1140,17 +1242,14 @@
       ctx.fillRect(4, -19, 1, 1);
       ctx.fillRect(6, -16, 1, 1);
 
-      // Mouth
       ctx.fillStyle = '#a16256';
       ctx.fillRect(-2, -11, 4, 1);
 
-      // Hair
       const hb = isGK ? '#0284c7' : style.hairBase;
       const hm = isGK ? '#38bdf8' : style.hairMid;
       const hl = isGK ? '#bae6fd' : style.hairLight;
 
       if (style.hairStyle === 'bald' && !isGK) {
-        // Monk shine for Igaguri
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(-6, -26, 3, 2);
         ctx.restore();
@@ -1249,8 +1348,21 @@
     }
 
     // =========================================================================
-    // 4. GAME STATE & ENGINE
+    // 4. BIG STADIUM DIMENSIONS (1500x840 WORLD + 960x540 CAMERA VIEWPORT)
     // =========================================================================
+    const WORLD = {
+      w: 1500,
+      h: 840,
+      pitchL: 90,
+      pitchR: 1410,
+      pitchT: 80,
+      pitchB: 760,
+      centerX: 750,
+      centerY: 420,
+      goalTop: 345,
+      goalBot: 495
+    };
+
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
     const previewCanvas = document.getElementById('preview-canvas');
@@ -1265,7 +1377,7 @@
     let inMatch = false;
 
     const keys = {};
-    const mouse = { x: 400, y: 225, downL: false, charge: 0 };
+    const mouse = { screenX: 480, screenY: 270, x: 750, y: 420, downL: false, charge: 0 };
 
     const state = {
       scoreBlue: 0,
@@ -1274,12 +1386,16 @@
       hitstop: 0,
       shake: 0,
       cutInTimer: 0,
+      cutInDuration: 0.9,
       cutInColor: '#38bdf8',
       cutInTitle: 'AWAKENING',
+      cutInSub: 'SKILLS [3] & [4] UNLOCKED!',
+      camX: 270,
+      camY: 150,
       particles: [],
       afterimages: [],
       ball: {
-        x: 400, y: 225, z: 0,
+        x: WORLD.centerX, y: WORLD.centerY, z: 0,
         vx: 0, vy: 0, vz: 0,
         owner: null,
         curve: 0,
@@ -1288,50 +1404,76 @@
       players: []
     };
 
+    // =========================================================================
+    // 5. 5v5 ROSTER CREATION (5 BLUE LOCK vs 5 U-20 / NEL)
+    // =========================================================================
     function createPlayers() {
       const st = STYLES[currentStyleKey];
       state.players = [
+        // --- BLUE TEAM (5 PLAYERS) ---
         {
           id: 'user', isUser: true, team: 'blue', role: 'striker',
-          style: st, x: 310, y: 225, vx: 0, vy: 0, dir: 1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0,
+          style: st, x: 640, y: 420, vx: 0, vy: 0, dir: 1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           awk: 0, flow: 0, awakened: false, flowActive: false,
-          cd: { s1: 0, s2: 0, q: 0, spc: 0, e: 0 }
+          homeX: 780, homeY: 420,
+          cd: { s1: 0, s2: 0, s3: 0, s4: 0, q: 0, spc: 0, e: 0 }
         },
         {
-          id: 'b2', isUser: false, team: 'blue', role: 'wing',
-          style: STYLES.nel_bachira, x: 260, y: 120, vx: 0, vy: 0, dir: 1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 280, homeY: 115
+          id: 'b_lw', isUser: false, team: 'blue', role: 'leftWing',
+          style: STYLES.nel_chigiri, x: 560, y: 200, vx: 0, vy: 0, dir: 1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 840, homeY: 190
         },
         {
-          id: 'b3', isUser: false, team: 'blue', role: 'wing',
-          style: STYLES.nel_chigiri, x: 260, y: 330, vx: 0, vy: 0, dir: 1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 280, homeY: 335
+          id: 'b_rw', isUser: false, team: 'blue', role: 'rightWing',
+          style: STYLES.nel_bachira, x: 560, y: 640, vx: 0, vy: 0, dir: 1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 840, homeY: 650
         },
         {
-          id: 'bgk', isUser: false, isGK: true, team: 'blue', role: 'gk',
-          style: STYLES.gagamaru, x: 74, y: 225, vx: 0, vy: 0, dir: 1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 74, homeY: 225
+          id: 'b_def', isUser: false, team: 'blue', role: 'defender',
+          style: STYLES.nel_aiku, x: 380, y: 420, vx: 0, vy: 0, dir: 1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 420, homeY: 420
         },
         {
-          id: 'r1', isUser: false, team: 'red', role: 'striker',
-          style: STYLES.nel_rin, x: 490, y: 225, vx: 0, vy: 0, dir: -1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 480, homeY: 225
+          id: 'b_gk', isUser: false, isGK: true, team: 'blue', role: 'gk',
+          style: STYLES.gagamaru, x: 112, y: 420, vx: 0, vy: 0, dir: 1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 112, homeY: 420
+        },
+
+        // --- RED TEAM (5 PLAYERS) ---
+        {
+          id: 'r_st', isUser: false, team: 'red', role: 'striker',
+          style: STYLES.nel_rin, x: 860, y: 420, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 720, homeY: 420
         },
         {
-          id: 'r2', isUser: false, team: 'red', role: 'wing',
-          style: STYLES.loki, x: 540, y: 125, vx: 0, vy: 0, dir: -1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 520, homeY: 125
+          id: 'r_lw', isUser: false, team: 'red', role: 'leftWing',
+          style: STYLES.loki, x: 940, y: 200, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 660, homeY: 190
         },
         {
-          id: 'r3', isUser: false, team: 'red', role: 'wing',
-          style: STYLES.kaiser, x: 540, y: 325, vx: 0, vy: 0, dir: -1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 520, homeY: 325
+          id: 'r_rw', isUser: false, team: 'red', role: 'rightWing',
+          style: STYLES.kaiser, x: 940, y: 640, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 660, homeY: 650
         },
         {
-          id: 'rgk', isUser: false, isGK: true, team: 'red', role: 'gk',
-          style: STYLES.gagamaru, x: 726, y: 225, vx: 0, vy: 0, dir: -1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, homeX: 726, homeY: 225
+          id: 'r_def', isUser: false, team: 'red', role: 'defender',
+          style: STYLES.lorenzo, x: 1120, y: 420, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 1080, homeY: 420
+        },
+        {
+          id: 'r_gk', isUser: false, isGK: true, team: 'red', role: 'gk',
+          style: STYLES.gagamaru, x: 1388, y: 420, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 1388, homeY: 420
         }
       ];
     }
@@ -1339,11 +1481,13 @@
     function resetPositions(kickoffTeam = 'blue') {
       createPlayers();
       const b = state.ball;
-      b.x = 400; b.y = 225; b.z = 0;
+      b.x = WORLD.centerX;
+      b.y = WORLD.centerY;
+      b.z = 0;
       b.vx = 0; b.vy = 0; b.vz = 0;
       b.curve = 0;
       b.trail = [];
-      b.owner = kickoffTeam === 'blue' ? state.players[0] : state.players[4];
+      b.owner = kickoffTeam === 'blue' ? state.players[0] : state.players[5];
     }
 
     function showBanner(text, color = '#fde047') {
@@ -1351,7 +1495,7 @@
       el.textContent = text;
       el.style.color = color;
       el.style.opacity = '1';
-      setTimeout(() => { el.style.opacity = '0'; }, 1300);
+      setTimeout(() => { el.style.opacity = '0'; }, 1350);
     }
 
     function spawnParticles(x, y, color, count = 12) {
@@ -1370,7 +1514,7 @@
     }
 
     // =========================================================================
-    // 5. ACTIONS & SKILLS (ARCHETYPE SYSTEM FOR ALL 35 RIVALS CHARACTERS)
+    // 6. USER ACTIONS, BASE SKILLS & AWAKENING-ONLY SKILLS ([3] & [4])
     // =========================================================================
     function getUser() {
       return state.players[0];
@@ -1387,17 +1531,17 @@
       const u = getUser();
       const b = state.ball;
       const dist = Math.hypot(b.x - u.x, b.y - u.y);
-      if (b.owner !== u && dist > 42) return;
+      if (b.owner !== u && dist > 48) return;
 
       const airborne = b.z > 6 && b.owner !== u;
       const ang = customAngle !== null ? customAngle : aimAngleFromUser(u);
       const mult = (u.awakened ? 1.2 : 1) * (u.flowActive ? 1.15 : 1) * u.style.power * powerMult;
-      const spd = (airborne || isVolley) ? 545 * mult : 430 * mult;
+      const spd = (airborne || isVolley) ? 590 * mult : 465 * mult;
 
       b.owner = null;
       b.vx = Math.cos(ang) * spd;
       b.vy = Math.sin(ang) * spd;
-      b.vz = (airborne || isVolley) ? 75 : 130;
+      b.vz = (airborne || isVolley) ? 80 : 135;
       b.curve = curve;
       u.kickTimer = 0.25;
       u.dir = Math.cos(ang) >= 0 ? 1 : -1;
@@ -1422,9 +1566,9 @@
       if (b.owner === u) {
         const ang = aimAngleFromUser(u);
         b.owner = null;
-        b.vx = Math.cos(ang) * 370;
-        b.vy = Math.sin(ang) * 370;
-        b.vz = 55;
+        b.vx = Math.cos(ang) * 410;
+        b.vy = Math.sin(ang) * 410;
+        b.vz = 65;
         b.curve = 0;
         u.kickTimer = 0.2;
         SFX.pass();
@@ -1433,9 +1577,10 @@
         if (mate) {
           const ang = Math.atan2(u.y - mate.y, u.x - mate.x);
           b.owner = null;
-          b.vx = Math.cos(ang) * 380;
-          b.vy = Math.sin(ang) * 380;
-          b.vz = 95;
+          b.vx = Math.cos(ang) * 420;
+          b.vy = Math.sin(ang) * 420;
+          b.vz = 105;
+          mate.kickTimer = 0.25;
           SFX.pass();
           showBanner('PASS!', '#93c5fd');
         }
@@ -1448,9 +1593,9 @@
       if (u.cd.spc > 0 || b.owner !== u) return;
       u.cd.spc = 2.8;
       b.owner = null;
-      b.vx = u.dir * 95;
+      b.vx = u.dir * 105;
       b.vy = (Math.random() - 0.5) * 30;
-      b.vz = 230;
+      b.vz = 235;
       SFX.flick();
       spawnParticles(b.x, b.y, '#fde047', 10);
     }
@@ -1461,13 +1606,13 @@
       if (u.cd.q > 0 || b.owner !== u) return;
       u.cd.q = 4.2;
       const ang = aimAngleFromUser(u);
-      u.x += Math.cos(ang) * 50;
-      u.y += Math.sin(ang) * 50;
+      u.x += Math.cos(ang) * 54;
+      u.y += Math.sin(ang) * 54;
       SFX.dribble();
       spawnParticles(u.x, u.y, u.style.color, 14);
 
       state.players.forEach(p => {
-        if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 64) {
+        if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 68) {
           p.stunTimer = 1.6;
           u.awk = Math.min(100, u.awk + 15);
           showBanner('ANKLE BREAKER!', '#facc15');
@@ -1481,12 +1626,12 @@
       if (u.cd.e > 0 || b.owner === u) return;
       u.cd.e = 3.2;
       const ang = aimAngleFromUser(u);
-      u.vx = Math.cos(ang) * 350;
-      u.vy = Math.sin(ang) * 350;
+      u.vx = Math.cos(ang) * 380;
+      u.vy = Math.sin(ang) * 380;
       SFX.tackle();
       spawnParticles(u.x, u.y, '#94a3b8', 10);
 
-      if (b.owner && b.owner.team === 'red' && Math.hypot(b.owner.x - u.x, b.owner.y - u.y) < 48) {
+      if (b.owner && b.owner.team === 'red' && Math.hypot(b.owner.x - u.x, b.owner.y - u.y) < 52) {
         b.owner.stunTimer = 1.1;
         b.owner = u;
         u.awk = Math.min(100, u.awk + 14);
@@ -1503,31 +1648,31 @@
       const ang = aimAngleFromUser(u);
 
       if (st.arch === 'volley') {
-        shootBall(1.30, ang, 0, true, st.s1 + '!!');
+        shootBall(1.32, ang, 0, true, st.s1 + '!!');
       } else if (st.arch === 'power') {
-        shootBall(1.48, ang, 0, true, st.s1 + '!!');
+        shootBall(1.50, ang, 0, true, st.s1 + '!!');
         state.shake = 11;
       } else if (st.arch === 'curve') {
-        shootBall(1.25, ang - 0.22, 340, true, st.s1 + '!');
+        shootBall(1.26, ang - 0.22, 350, true, st.s1 + '!');
       } else if (st.arch === 'dribble') {
         if (b.owner === u) {
-          u.x += Math.cos(ang) * 70;
-          u.y += Math.sin(ang) * 70;
+          u.x += Math.cos(ang) * 75;
+          u.y += Math.sin(ang) * 75;
           state.players.forEach(p => {
-            if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 75) p.stunTimer = 1.9;
+            if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 78) p.stunTimer = 1.9;
           });
           SFX.dribble();
           spawnParticles(u.x, u.y, st.color, 18);
           showBanner(st.s1 + '!', st.color);
         }
       } else if (st.arch === 'speed') {
-        u.vx = Math.cos(ang) * 470;
-        u.vy = Math.sin(ang) * 470;
+        u.vx = Math.cos(ang) * 510;
+        u.vy = Math.sin(ang) * 510;
         SFX.dribble();
         spawnParticles(u.x, u.y, st.color, 18);
         showBanner(st.s1 + '!', st.color);
       } else if (st.arch === 'trap') {
-        if (Math.hypot(b.x - u.x, b.y - u.y) < 95) {
+        if (Math.hypot(b.x - u.x, b.y - u.y) < 105) {
           b.owner = u;
           b.z = 26;
           b.vx = 0; b.vy = 0; b.vz = 30;
@@ -1536,9 +1681,9 @@
           showBanner(st.s1 + '!', st.color);
         }
       } else if (st.arch === 'defense' || st.arch === 'vision') {
-        u.vx = Math.cos(ang) * 390;
-        u.vy = Math.sin(ang) * 390;
-        if (Math.hypot(b.x - u.x, b.y - u.y) < 85) {
+        u.vx = Math.cos(ang) * 420;
+        u.vy = Math.sin(ang) * 420;
+        if (Math.hypot(b.x - u.x, b.y - u.y) < 95) {
           if (b.owner) b.owner.stunTimer = 1.3;
           b.owner = u;
           SFX.tackle();
@@ -1562,11 +1707,110 @@
         spawnParticles(u.x, u.y, st.color, 18);
         showBanner(st.s2 + '!', st.color);
       } else if (st.arch === 'speed') {
-        shootBall(1.26, Math.atan2(225 - u.y, 735 - u.x), -160, true, st.s2 + '!');
+        shootBall(1.28, Math.atan2(WORLD.centerY - u.y, WORLD.pitchR - 15 - u.x), -160, true, st.s2 + '!');
       } else if (st.arch === 'curve') {
-        shootBall(1.36, ang + 0.2, -320, true, st.s2 + '!!');
+        shootBall(1.38, ang + 0.2, -320, true, st.s2 + '!!');
       } else {
-        shootBall(1.34, ang, 110, true, st.s2 + '!!');
+        shootBall(1.35, ang, 110, true, st.s2 + '!!');
+      }
+    }
+
+    // EXCLUSIVE AWAKENING-ONLY SKILLS ([3] and [4])
+    function executeAwakeningAbility(slotIndex) {
+      const u = getUser();
+      if (!u.awakened) {
+        showBanner('ATIVE O DESPERTAR [G] PRIMEIRO!', '#f59e0b');
+        return;
+      }
+      const cdKey = slotIndex === 3 ? 's3' : 's4';
+      if (u.cd[cdKey] > 0) return;
+
+      const st = u.style;
+      const skillName = slotIndex === 3 ? st.awkS1 : st.awkS2;
+      const skillType = slotIndex === 3 ? st.awkType1 : st.awkType2;
+      const ang = aimAngleFromUser(u);
+      const b = state.ball;
+
+      u.cd[cdKey] = 5.5;
+      SFX.ultimate();
+      state.shake = 13;
+      state.hitstop = 0.06;
+
+      if (skillType === 'awk_warp') {
+        for (let i = 1; i <= 4; i++) {
+          state.afterimages.push({
+            x: u.x + Math.cos(ang) * (i * 32),
+            y: u.y + Math.sin(ang) * (i * 32),
+            dir: u.dir,
+            color: st.color,
+            life: 0.35
+          });
+        }
+        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, u.x + Math.cos(ang) * 145));
+        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, u.y + Math.sin(ang) * 145));
+        u.dir = Math.cos(ang) >= 0 ? 1 : -1;
+        if (Math.hypot(b.x - u.x, b.y - u.y) < 110) {
+          b.owner = u;
+        }
+        spawnParticles(u.x, u.y, st.color, 26);
+        showBanner('★ ' + skillName + '!! ★', st.color);
+
+      } else if (skillType === 'awk_omni_dribble') {
+        u.x = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, u.x + Math.cos(ang) * 95));
+        u.y = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, u.y + Math.sin(ang) * 95));
+        state.players.forEach(p => {
+          if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 125) {
+            p.stunTimer = 2.4;
+          }
+        });
+        if (Math.hypot(b.x - u.x, b.y - u.y) < 90) b.owner = u;
+        spawnParticles(u.x, u.y, '#fde047', 28);
+        showBanner('★ ' + skillName + '!! ★', '#fde047');
+
+      } else if (skillType === 'awk_magnet_steal') {
+        if (Math.hypot(b.x - u.x, b.y - u.y) < 210) {
+          if (b.owner && b.owner.team === 'red') {
+            b.owner.stunTimer = 1.8;
+          }
+          b.owner = u;
+          b.z = 12;
+          b.vx = 0; b.vy = 0; b.vz = 0;
+          spawnParticles(u.x, u.y, st.color, 28);
+          showBanner('★ ' + skillName + '!! ★', st.color);
+        } else {
+          u.cd[cdKey] = 1.5;
+          showBanner('BOLA MUITO LONGE!', '#f87171');
+        }
+
+      } else if (skillType === 'awk_air_volley') {
+        if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
+          b.owner = u;
+          b.z = 24;
+          shootBall(1.58, ang, 0, true, '★ ' + skillName + '!! ★');
+        } else {
+          u.cd[cdKey] = 1.5;
+          showBanner('APROXIME-SE DA BOLA!', '#f87171');
+        }
+
+      } else if (skillType === 'awk_curve_bomb') {
+        if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
+          b.owner = u;
+          const curveDir = u.y > WORLD.centerY ? -440 : 440;
+          shootBall(1.52, ang + (curveDir > 0 ? -0.28 : 0.28), curveDir, true, '★ ' + skillName + '!! ★');
+        } else {
+          u.cd[cdKey] = 1.5;
+          showBanner('APROXIME-SE DA BOLA!', '#f87171');
+        }
+
+      } else {
+        if (b.owner === u || Math.hypot(b.x - u.x, b.y - u.y) < 85) {
+          b.owner = u;
+          shootBall(1.75, ang, 0, true, '★ ' + skillName + '!! ★');
+          state.shake = 16;
+        } else {
+          u.cd[cdKey] = 1.5;
+          showBanner('APROXIME-SE DA BOLA!', '#f87171');
+        }
       }
     }
 
@@ -1575,11 +1819,15 @@
       if (u.awk < 100 || u.awakened) return;
       u.awakened = true;
       u.awk = 100;
-      state.cutInTimer = 0.85;
+      u.cd.s3 = 0;
+      u.cd.s4 = 0;
+      state.cutInDuration = 0.95;
+      state.cutInTimer = 0.95;
       state.cutInColor = u.style.color;
       state.cutInTitle = u.style.name + ' // AWAKENED';
+      state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
       SFX.awaken();
-      spawnParticles(u.x, u.y, u.style.color, 26);
+      spawnParticles(u.x, u.y, u.style.color, 30);
     }
 
     function triggerFlow() {
@@ -1587,15 +1835,17 @@
       if (u.flow < 100 || u.flowActive) return;
       u.flowActive = true;
       u.flow = 100;
-      state.cutInTimer = 0.75;
+      state.cutInDuration = 0.85;
+      state.cutInTimer = 0.85;
       state.cutInColor = '#e879f9';
-      state.cutInTitle = 'FLOW STATE ACTIVATED';
+      state.cutInTitle = u.style.name + ' // FLOW STATE';
+      state.cutInSub = 'MAXIMUM EGO & REFLEX OVERDRIVE';
       SFX.awaken();
       spawnParticles(u.x, u.y, '#e879f9', 26);
     }
 
     // =========================================================================
-    // 6. UPDATE LOOP (PHYSICS & AI)
+    // 7. UPDATE LOOP, CAMERA & SMART 5v5 TEAM AI
     // =========================================================================
     function update(dt) {
       if (!inMatch) return;
@@ -1632,8 +1882,12 @@
       });
       u.flow = Math.min(100, u.flow + dt * 3.2);
       if (u.awakened) {
-        u.awk -= dt * 6.5;
-        if (u.awk <= 0) { u.awk = 0; u.awakened = false; }
+        u.awk -= dt * 5.2;
+        if (u.awk <= 0) {
+          u.awk = 0;
+          u.awakened = false;
+          showBanner('AWAKENING ENDED', '#94a3b8');
+        }
       }
       if (u.flowActive) {
         u.flow -= dt * 8.5;
@@ -1665,20 +1919,33 @@
       const b = state.ball;
       state.players.forEach(p => {
         if (p.kickTimer > 0) p.kickTimer -= dt;
+        if (p.aiActionTimer > 0) p.aiActionTimer -= dt;
         if (p.stunTimer > 0) {
           p.stunTimer -= dt;
           return;
         }
 
         if (!p.isUser) {
-          updateAI(p, dt);
+          updateSmartAI(p, dt);
         }
+
+        state.players.forEach(other => {
+          if (other !== p && !other.isGK && !p.isGK) {
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 0 && d < 26) {
+              p.x += (dx / d) * 45 * dt;
+              p.y += (dy / d) * 45 * dt;
+            }
+          }
+        });
 
         p.x += p.vx * dt;
         p.y += p.vy * dt;
 
-        p.x = Math.max(58, Math.min(742, p.x));
-        p.y = Math.max(58, Math.min(395, p.y));
+        p.x = Math.max(WORLD.pitchL + 8, Math.min(WORLD.pitchR - 8, p.x));
+        p.y = Math.max(WORLD.pitchT + 8, Math.min(WORLD.pitchB - 8, p.y));
 
         if (Math.hypot(p.vx, p.vy) > 18) {
           p.walkFrame += dt * 36;
@@ -1687,9 +1954,10 @@
           }
         }
 
-        if (!b.owner && b.z < 18 && Math.hypot(b.x - p.x, b.y - p.y) < 18 && p.kickTimer <= 0) {
+        if (!b.owner && b.z < 20 && Math.hypot(b.x - p.x, b.y - p.y) < 20 && p.kickTimer <= 0) {
           b.owner = p;
           b.vx = 0; b.vy = 0; b.vz = 0; b.curve = 0;
+          if (!p.isUser) p.aiActionTimer = 0.55;
         }
       });
 
@@ -1721,38 +1989,48 @@
           } else {
             b.vz = 0;
           }
-          b.vx *= Math.pow(0.32, dt);
-          b.vy *= Math.pow(0.32, dt);
+          b.vx *= Math.pow(0.35, dt);
+          b.vy *= Math.pow(0.35, dt);
           b.curve *= 0.85;
         } else {
-          b.vx *= Math.pow(0.75, dt);
-          b.vy *= Math.pow(0.75, dt);
+          b.vx *= Math.pow(0.78, dt);
+          b.vy *= Math.pow(0.78, dt);
         }
 
-        if (b.y < 55) { b.y = 55; b.vy = Math.abs(b.vy) * 0.7; }
-        if (b.y > 398) { b.y = 398; b.vy = -Math.abs(b.vy) * 0.7; }
+        if (b.y < WORLD.pitchT + 4) { b.y = WORLD.pitchT + 4; b.vy = Math.abs(b.vy) * 0.7; }
+        if (b.y > WORLD.pitchB - 4) { b.y = WORLD.pitchB - 4; b.vy = -Math.abs(b.vy) * 0.7; }
 
-        const inGoalY = b.y > 175 && b.y < 275;
-        if (b.x > 744 && inGoalY) {
+        const inGoalY = b.y > WORLD.goalTop && b.y < WORLD.goalBot;
+        if (b.x > WORLD.pitchR - 4 && inGoalY) {
           state.scoreBlue++;
           u.awk = Math.min(100, u.awk + 25);
           SFX.goal();
           state.shake = 12;
-          spawnParticles(750, b.y, '#38bdf8', 32);
+          spawnParticles(WORLD.pitchR, b.y, '#38bdf8', 36);
           showBanner('BLUE LOCK GOAL!!', '#38bdf8');
           resetPositions('red');
-        } else if (b.x < 56 && inGoalY) {
+        } else if (b.x < WORLD.pitchL + 4 && inGoalY) {
           state.scoreRed++;
           SFX.goal();
           state.shake = 12;
-          spawnParticles(50, b.y, '#f87171', 32);
+          spawnParticles(WORLD.pitchL, b.y, '#f87171', 36);
           showBanner('U-20 SCORED!', '#f87171');
           resetPositions('blue');
         } else {
-          if (b.x < 56) { b.x = 56; b.vx = Math.abs(b.vx) * 0.7; }
-          if (b.x > 744) { b.x = 744; b.vx = -Math.abs(b.vx) * 0.7; }
+          if (b.x < WORLD.pitchL + 4) { b.x = WORLD.pitchL + 4; b.vx = Math.abs(b.vx) * 0.7; }
+          if (b.x > WORLD.pitchR - 4) { b.x = WORLD.pitchR - 4; b.vx = -Math.abs(b.vx) * 0.7; }
         }
       }
+
+      const focusX = u.x * 0.62 + b.x * 0.38;
+      const focusY = u.y * 0.62 + b.y * 0.38;
+      const targetCamX = Math.max(0, Math.min(WORLD.w - canvas.width, focusX - canvas.width / 2));
+      const targetCamY = Math.max(0, Math.min(WORLD.h - canvas.height, focusY - canvas.height / 2));
+      state.camX += (targetCamX - state.camX) * 7.5 * dt;
+      state.camY += (targetCamY - state.camY) * 7.5 * dt;
+
+      mouse.x = mouse.screenX + state.camX;
+      mouse.y = mouse.screenY + state.camY;
 
       b.trail.push({ x: b.x, y: b.y - b.z });
       if (b.trail.length > 10) b.trail.shift();
@@ -1770,63 +2048,157 @@
       updateHUD();
     }
 
-    function updateAI(p, dt) {
+    // =========================================================================
+    // SMART MULTI-AGENT 5v5 AI
+    // =========================================================================
+    function updateSmartAI(p, dt) {
       const b = state.ball;
+      const isBlue = p.team === 'blue';
+      const ownGoalX = isBlue ? WORLD.pitchL + 22 : WORLD.pitchR - 22;
+      const enemyGoalX = isBlue ? WORLD.pitchR - 10 : WORLD.pitchL + 10;
+      const forwardDir = isBlue ? 1 : -1;
+
       if (p.isGK) {
-        const targetY = Math.max(182, Math.min(268, b.y));
-        p.vy = (targetY - p.y) * 5;
-        p.vx = (p.homeX - p.x) * 4;
-        if (b.owner === p) {
-          const mate = state.players.find(m => m.team === p.team && !m.isGK);
-          const ang = mate ? Math.atan2(mate.y - p.y, mate.x - p.x) : (p.team === 'blue' ? 0 : Math.PI);
+        const targetY = Math.max(WORLD.goalTop + 8, Math.min(WORLD.goalBot - 8, b.y));
+        p.vy = (targetY - p.y) * 6.5;
+        p.vx = (ownGoalX - p.x) * 5;
+        p.dir = forwardDir;
+
+        if (b.owner === p && p.aiActionTimer <= 0) {
+          const mates = state.players.filter(m => m.team === p.team && !m.isGK);
+          mates.sort((a, c) => Math.abs(c.y - WORLD.centerY) - Math.abs(a.y - WORLD.centerY));
+          const target = mates[0] || { x: WORLD.centerX, y: 220 };
+          const ang = Math.atan2(target.y - p.y, target.x - p.x);
           b.owner = null;
-          b.vx = Math.cos(ang) * 340;
-          b.vy = Math.sin(ang) * 340;
-          b.vz = 110;
-          p.kickTimer = 0.3;
+          b.vx = Math.cos(ang) * 430;
+          b.vy = Math.sin(ang) * 430;
+          b.vz = 135;
+          p.kickTimer = 0.35;
           SFX.kick();
         }
         return;
       }
 
-      const goalX = p.team === 'blue' ? 740 : 60;
-      const spd = p.style.speed * 0.78;
+      const spd = p.style.speed * 0.86;
+      const teammates = state.players.filter(m => m.team === p.team && !m.isGK);
+      const enemies = state.players.filter(m => m.team !== p.team && !m.isGK);
 
       if (b.owner === p) {
-        const dx = goalX - p.x;
-        const dy = 225 - p.y;
-        const dist = Math.hypot(dx, dy);
-        p.vx = (dx / dist) * spd;
-        p.vy = (dy / dist) * spd;
-        p.dir = p.vx >= 0 ? 1 : -1;
+        const distToGoal = Math.hypot(enemyGoalX - p.x, WORLD.centerY - p.y);
+        const closeDefender = enemies.find(e => Math.hypot(e.x - p.x, e.y - p.y) < 88);
 
-        if (dist < 175) {
-          const ang = Math.atan2((195 + Math.random() * 60) - p.y, goalX - p.x);
+        if (distToGoal < 245 && p.aiActionTimer <= 0) {
+          const aimY = WORLD.goalTop + 20 + Math.random() * (WORLD.goalBot - WORLD.goalTop - 40);
+          const ang = Math.atan2(aimY - p.y, enemyGoalX - p.x);
           b.owner = null;
-          b.vx = Math.cos(ang) * 390;
-          b.vy = Math.sin(ang) * 390;
-          b.vz = 75;
+          b.vx = Math.cos(ang) * 470 * p.style.power;
+          b.vy = Math.sin(ang) * 470 * p.style.power;
+          b.vz = 85;
+          b.curve = (p.style.arch === 'curve') ? 220 : 0;
           p.kickTimer = 0.35;
+          p.dir = Math.cos(ang) >= 0 ? 1 : -1;
           SFX.kick();
+          return;
+        }
+
+        if ((closeDefender || Math.random() < 0.015) && p.aiActionTimer <= 0) {
+          const betterMate = teammates.find(m =>
+            m !== p &&
+            (m.x - p.x) * forwardDir > 40 &&
+            Math.hypot(m.x - p.x, m.y - p.y) < 360
+          );
+          if (betterMate) {
+            const leadX = betterMate.x + forwardDir * 35;
+            const ang = Math.atan2(betterMate.y - p.y, leadX - p.x);
+            b.owner = null;
+            b.vx = Math.cos(ang) * 410;
+            b.vy = Math.sin(ang) * 410;
+            b.vz = 65;
+            p.kickTimer = 0.3;
+            p.dir = Math.cos(ang) >= 0 ? 1 : -1;
+            SFX.pass();
+            return;
+          }
+        }
+
+        const weaveY = Math.sin(performance.now() * 0.004 + p.homeY) * 45;
+        const dx = enemyGoalX - p.x;
+        const dy = (WORLD.centerY + weaveY) - p.y;
+        const d = Math.hypot(dx, dy) || 1;
+        p.vx = (dx / d) * spd;
+        p.vy = (dy / d) * spd;
+        p.dir = p.vx >= 0 ? 1 : -1;
+        return;
+      }
+
+      const ballTeam = b.owner ? b.owner.team : null;
+      const sortedByBall = [...teammates].sort(
+        (a, c) => Math.hypot(b.x - a.x, b.y - a.y) - Math.hypot(b.x - c.x, b.y - c.y)
+      );
+      const isPrimaryChaser = sortedByBall[0] === p;
+      const isSecondaryChaser = sortedByBall[1] === p && ballTeam !== p.team;
+
+      let tx = p.homeX;
+      let ty = p.homeY;
+
+      if (ballTeam === p.team) {
+        const shiftX = (b.x - WORLD.centerX) * 0.55;
+        if (p.role === 'striker') {
+          tx = Math.max(WORLD.pitchL + 120, Math.min(WORLD.pitchR - 120, b.x + forwardDir * 170));
+          ty = WORLD.centerY + (b.y > WORLD.centerY ? -75 : 75);
+        } else if (p.role === 'leftWing') {
+          tx = Math.max(WORLD.pitchL + 120, Math.min(WORLD.pitchR - 120, b.x + forwardDir * 150));
+          ty = WORLD.pitchT + 95;
+        } else if (p.role === 'rightWing') {
+          tx = Math.max(WORLD.pitchL + 120, Math.min(WORLD.pitchR - 120, b.x + forwardDir * 150));
+          ty = WORLD.pitchB - 95;
+        } else if (p.role === 'defender') {
+          tx = WORLD.centerX - forwardDir * 140 + shiftX * 0.4;
+          ty = WORLD.centerY + (b.y - WORLD.centerY) * 0.4;
         }
       } else {
-        const teammates = state.players.filter(m => m.team === p.team && !m.isGK);
-        teammates.sort((a, c) => Math.hypot(b.x - a.x, b.y - a.y) - Math.hypot(b.x - c.x, b.y - c.y));
-        const tx = teammates[0] === p ? b.x : p.homeX + (b.x - 400) * 0.35;
-        const ty = teammates[0] === p ? b.y : p.homeY;
-        const dx = tx - p.x;
-        const dy = ty - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 6) {
-          p.vx = (dx / dist) * spd;
-          p.vy = (dy / dist) * spd;
-          p.dir = p.vx >= 0 ? 1 : -1;
+        if (isPrimaryChaser) {
+          tx = b.x;
+          ty = b.y;
+          if (b.owner && b.owner.team !== p.team && Math.hypot(b.owner.x - p.x, b.owner.y - p.y) < 34 && p.aiActionTimer <= 0) {
+            p.aiActionTimer = 2.2;
+            if (Math.random() < 0.45) {
+              b.owner.stunTimer = 0.9;
+              b.owner = p;
+              SFX.tackle();
+            }
+          }
+        } else if (isSecondaryChaser) {
+          tx = b.x + forwardDir * -45;
+          ty = b.y + (p.homeY > WORLD.centerY ? 55 : -55);
+        } else {
+          const dangerEnemy = enemies.find(e => e !== b.owner && Math.abs(e.y - p.homeY) < 220);
+          if (dangerEnemy) {
+            tx = (dangerEnemy.x + ownGoalX) * 0.5;
+            ty = dangerEnemy.y;
+          } else {
+            tx = (p.homeX + ownGoalX) * 0.55;
+            ty = p.homeY * 0.7 + b.y * 0.3;
+          }
         }
+      }
+
+      const dx = tx - p.x;
+      const dy = ty - p.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 8) {
+        p.vx = (dx / dist) * spd;
+        p.vy = (dy / dist) * spd;
+        p.dir = Math.abs(p.vx) > 8 ? (p.vx >= 0 ? 1 : -1) : forwardDir;
+      } else {
+        p.vx *= 0.8;
+        p.vy *= 0.8;
+        p.dir = forwardDir;
       }
     }
 
     // =========================================================================
-    // 7. RENDERING
+    // 8. RENDERING (EXPANDED STADIUM + CAMERA + MANGA AWAKENING CUT-IN)
     // =========================================================================
     function render() {
       ctx.save();
@@ -1834,45 +2206,59 @@
         ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
       }
 
+      ctx.save();
+      ctx.translate(-Math.round(state.camX), -Math.round(state.camY));
+
       ctx.fillStyle = '#070d1f';
-      ctx.fillRect(0, 0, 800, 450);
+      ctx.fillRect(0, 0, WORLD.w, WORLD.h);
 
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(36, 16, 728, 28);
+      ctx.fillRect(60, 26, WORLD.w - 120, 38);
       ctx.strokeStyle = '#2563eb';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 16, 728, 28);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(60, 26, WORLD.w - 120, 38);
 
       ctx.fillStyle = '#38bdf8';
-      ctx.font = '8px "Press Start 2P"';
-      ctx.fillText('BLUE LOCK RIVALS // NEO EGOIST LEAGUE // ARENA', 145, 34);
+      ctx.font = '11px "Press Start 2P"';
+      ctx.fillText('BLUE LOCK FACILITY // 5v5 NEO EGOIST ARENA // SECOND SELECTION', 340, 50);
 
+      const pw = WORLD.pitchR - WORLD.pitchL;
+      const ph = WORLD.pitchB - WORLD.pitchT;
       ctx.fillStyle = '#15803d';
-      ctx.fillRect(50, 50, 700, 355);
+      ctx.fillRect(WORLD.pitchL, WORLD.pitchT, pw, ph);
 
       ctx.fillStyle = '#16a34a';
-      for (let i = 0; i < 10; i += 2) {
-        ctx.fillRect(50 + i * 70, 50, 70, 355);
+      const stripeW = pw / 16;
+      for (let i = 0; i < 16; i += 2) {
+        ctx.fillRect(WORLD.pitchL + i * stripeW, WORLD.pitchT, stripeW, ph);
       }
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(52, 52, 696, 351);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(WORLD.pitchL, WORLD.pitchT, pw, ph);
 
       ctx.beginPath();
-      ctx.moveTo(400, 52);
-      ctx.lineTo(400, 403);
+      ctx.moveTo(WORLD.centerX, WORLD.pitchT);
+      ctx.lineTo(WORLD.centerX, WORLD.pitchB);
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(400, 227, 46, 0, Math.PI * 2);
+      ctx.arc(WORLD.centerX, WORLD.centerY, 82, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeRect(52, 130, 92, 195);
-      ctx.strokeRect(656, 130, 92, 195);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(WORLD.centerX, WORLD.centerY, 5, 0, Math.PI * 2);
+      ctx.fill();
 
-      drawGoal(24, 175, 28, 100);
-      drawGoal(748, 175, 28, 100);
+      ctx.strokeRect(WORLD.pitchL, WORLD.centerY - 150, 175, 300);
+      ctx.strokeRect(WORLD.pitchR - 175, WORLD.centerY - 150, 175, 300);
+
+      ctx.strokeRect(WORLD.pitchL, WORLD.centerY - 85, 65, 170);
+      ctx.strokeRect(WORLD.pitchR - 65, WORLD.centerY - 85, 65, 170);
+
+      drawGoal(WORLD.pitchL - 42, WORLD.goalTop, 42, WORLD.goalBot - WORLD.goalTop);
+      drawGoal(WORLD.pitchR, WORLD.goalTop, 42, WORLD.goalBot - WORLD.goalTop);
 
       state.afterimages.forEach(af => {
         ctx.fillStyle = af.color;
@@ -1884,19 +2270,19 @@
       const u = getUser();
       if (u && inMatch) {
         const ang = aimAngleFromUser(u);
-        const ax = u.x + Math.cos(ang) * 34;
-        const ay = u.y + Math.sin(ang) * 34;
-        ctx.strokeStyle = mouse.downL ? '#fde047' : 'rgba(56, 189, 248, 0.7)';
+        const ax = u.x + Math.cos(ang) * 38;
+        const ay = u.y + Math.sin(ang) * 38;
+        ctx.strokeStyle = mouse.downL ? '#fde047' : 'rgba(56, 189, 248, 0.8)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+        ctx.arc(ax, ay, 6, 0, Math.PI * 2);
         ctx.stroke();
 
         if (mouse.downL) {
           ctx.fillStyle = '#020617';
-          ctx.fillRect(u.x - 18, u.y - 42, 36, 5);
+          ctx.fillRect(u.x - 18, u.y - 44, 36, 5);
           ctx.fillStyle = '#facc15';
-          ctx.fillRect(u.x - 17, u.y - 41, Math.min(34, mouse.charge * 25), 3);
+          ctx.fillRect(u.x - 17, u.y - 43, Math.min(34, mouse.charge * 25), 3);
         }
       }
 
@@ -1919,7 +2305,7 @@
             isGK: p.isGK
           });
 
-          ctx.fillStyle = p.isUser ? '#fde047' : '#ffffff';
+          ctx.fillStyle = p.isUser ? '#fde047' : (p.team === 'blue' ? '#93c5fd' : '#fca5a5');
           ctx.font = '6px "Press Start 2P"';
           const tag = p.isUser ? 'YOU' : (p.isGK ? 'GK' : p.style.number);
           ctx.fillText(tag, p.x - (tag.length * 3), p.y - 38);
@@ -1933,11 +2319,47 @@
         ctx.fillRect(pt.x, pt.y, pt.size, pt.size);
       });
 
+      ctx.restore();
+
+      if (inMatch) {
+        drawMinimap();
+      }
+
       if (state.cutInTimer > 0) {
         drawCutIn();
       }
 
       ctx.restore();
+    }
+
+    function drawMinimap() {
+      const mx = 18, my = 12, mw = 156, mh = 86;
+      ctx.fillStyle = 'rgba(6, 12, 28, 0.86)';
+      ctx.fillRect(mx, my, mw, mh);
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(mx, my, mw, mh);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath();
+      ctx.moveTo(mx + mw / 2, my);
+      ctx.lineTo(mx + mw / 2, my + mh);
+      ctx.stroke();
+
+      const scaleX = mw / (WORLD.pitchR - WORLD.pitchL);
+      const scaleY = mh / (WORLD.pitchB - WORLD.pitchT);
+
+      state.players.forEach(p => {
+        const px = mx + (p.x - WORLD.pitchL) * scaleX;
+        const py = my + (p.y - WORLD.pitchT) * scaleY;
+        ctx.fillStyle = p.isUser ? '#fde047' : (p.team === 'blue' ? '#38bdf8' : '#f87171');
+        ctx.fillRect(px - 2.5, py - 2.5, 5, 5);
+      });
+
+      const bx = mx + (state.ball.x - WORLD.pitchL) * scaleX;
+      const by = my + (state.ball.y - WORLD.pitchT) * scaleY;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx - 2, by - 2, 4, 4);
     }
 
     function drawGoal(x, y, w, h) {
@@ -1977,45 +2399,132 @@
       ctx.fillRect(b.x + 3, by + 3, 2, 2);
     }
 
+    // SLEEK BLUE LOCK MANGA-PANEL AWAKENING CUT-IN
     function drawCutIn() {
-      ctx.fillStyle = '#020617';
-      ctx.fillRect(0, 145, 800, 160);
-      ctx.strokeStyle = state.cutInColor;
-      ctx.lineWidth = 4;
-      ctx.strokeRect(0, 145, 800, 160);
+      const u = getUser();
+      const st = u ? u.style : STYLES[currentStyleKey];
+      const progress = 1 - (state.cutInTimer / state.cutInDuration);
+      const slideOffset = progress < 0.2 ? (1 - progress / 0.2) * 140 : 0;
+      const t = performance.now() * 0.04;
 
-      ctx.fillStyle = '#ffffff';
+      // Darken entire stadium backdrop slightly for dramatic focus
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const panelY = 175;
+      const panelH = 190;
+
+      ctx.save();
+      // Main Manga Panel Banner
+      ctx.fillStyle = '#04091a';
+      ctx.fillRect(0, panelY, canvas.width, panelH);
+
+      // Vibrant Aura Glow Gradient across panel
+      const grad = ctx.createLinearGradient(0, panelY, canvas.width, panelY);
+      grad.addColorStop(0, 'rgba(2, 6, 23, 0.95)');
+      grad.addColorStop(0.28, state.cutInColor);
+      grad.addColorStop(0.65, 'rgba(15, 23, 42, 0.92)');
+      grad.addColorStop(1, 'rgba(2, 6, 23, 0.98)');
+      ctx.globalAlpha = 0.35;
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, panelY, canvas.width, panelH);
+      ctx.globalAlpha = 1;
+
+      // Clip inside manga panel for speed lines & character close-up
       ctx.beginPath();
-      ctx.ellipse(400, 225, 110, 38, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.rect(0, panelY, canvas.width, panelH);
+      ctx.clip();
 
-      ctx.fillStyle = state.cutInColor;
-      ctx.beginPath();
-      ctx.arc(400, 225, 32, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#020617';
-      ctx.beginPath();
-      ctx.arc(400, 225, 14, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = state.cutInColor;
-      ctx.lineWidth = 3;
-      for (let i = 0; i < 12; i++) {
-        const ang = (i / 12) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(400 + Math.cos(ang) * 34, 225 + Math.sin(ang) * 34);
-        ctx.lineTo(400 + Math.cos(ang) * 75, 225 + Math.sin(ang) * 75);
-        ctx.stroke();
+      // Animated Manga Speed Lines
+      for (let i = 0; i < 26; i++) {
+        const ly = panelY + ((i * 19 + t * 18) % panelH);
+        const lx = ((i * 137 + t * 55) % (canvas.width + 260)) - 130;
+        const lw = 70 + (i % 5) * 45;
+        ctx.fillStyle = i % 3 === 0 ? state.cutInColor : 'rgba(255, 255, 255, 0.28)';
+        ctx.fillRect(lx, ly, lw, i % 4 === 0 ? 3 : 1.5);
       }
 
+      // Diagonal Slash Frame Behind Character Portrait
+      const charBoxX = 210 - slideOffset;
+      ctx.fillStyle = state.cutInColor;
+      ctx.beginPath();
+      ctx.moveTo(charBoxX - 95, panelY);
+      ctx.lineTo(charBoxX + 125, panelY);
+      ctx.lineTo(charBoxX + 75, panelY + panelH);
+      ctx.lineTo(charBoxX - 145, panelY + panelH);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#091126';
+      ctx.beginPath();
+      ctx.moveTo(charBoxX - 86, panelY);
+      ctx.lineTo(charBoxX + 114, panelY);
+      ctx.lineTo(charBoxX + 64, panelY + panelH);
+      ctx.lineTo(charBoxX - 136, panelY + panelH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Big Close-Up Portrait of Equipped Character
+      ctx.save();
+      ctx.translate(charBoxX - 8, panelY + 135);
+      ctx.scale(3.6, 3.6);
+      drawChibiPlayer(ctx, 0, 0, {
+        style: st,
+        team: 'blue',
+        dir: 1,
+        walkFrame: 0,
+        awakened: true,
+        flow: u ? u.flowActive : false
+      });
+      ctx.restore();
+
+      // Glowing Anime Eye Flare Spark on the Portrait
+      const flareX = charBoxX + 12;
+      const flareY = panelY + 72;
       ctx.fillStyle = '#ffffff';
-      ctx.font = '13px "Press Start 2P"';
-      ctx.fillText(state.cutInTitle, 200, 292);
+      ctx.fillRect(flareX - 18, flareY - 1, 36, 2);
+      ctx.fillRect(flareX - 1, flareY - 14, 2, 28);
+      ctx.fillStyle = state.cutInColor;
+      ctx.fillRect(flareX - 10, flareY - 2, 20, 4);
+
+      // Right Side Typography & Awakened Skill Callout
+      const textX = 365 + slideOffset * 0.5;
+      ctx.fillStyle = state.cutInColor;
+      ctx.font = '10px "Press Start 2P"';
+      ctx.fillText(`★ ${st.rarity} EGO AWAKENING ★`, textX, panelY + 48);
+
+      ctx.fillStyle = '#020617';
+      ctx.font = '18px "Press Start 2P"';
+      ctx.fillText(state.cutInTitle, textX + 3, panelY + 86);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(state.cutInTitle, textX, panelY + 83);
+
+      // Decorative Accent Bar
+      ctx.fillStyle = state.cutInColor;
+      ctx.fillRect(textX, panelY + 98, 490, 4);
+
+      // Unlocked Awakening Skills Banner
+      ctx.fillStyle = '#fde047';
+      ctx.font = '10px "Press Start 2P"';
+      ctx.fillText(state.cutInSub, textX, panelY + 130);
+
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '8px "Press Start 2P"';
+      ctx.fillText('SPEED UP // SHOT POWER UP // AURA OVERDRIVE', textX, panelY + 158);
+
+      ctx.restore();
+
+      // Crisp Top & Bottom Panel Borders
+      ctx.fillStyle = state.cutInColor;
+      ctx.fillRect(0, panelY - 4, canvas.width, 4);
+      ctx.fillRect(0, panelY + panelH, canvas.width, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, panelY, canvas.width, 2);
+      ctx.fillRect(0, panelY + panelH - 2, canvas.width, 2);
     }
 
     // =========================================================================
-    // 8. LOCKER ROOM PREVIEW, GACHA & ROSTER UI
+    // 9. LOCKER ROOM PREVIEW, GACHA & ROSTER UI
     // =========================================================================
     let previewFrame = 0;
     function renderLockerPreview() {
@@ -2102,8 +2611,13 @@
       rarEl.style.color = st.color;
       document.getElementById('ui-style-name').textContent = st.name;
       document.getElementById('ui-style-desc').textContent = st.desc;
+      document.getElementById('ui-awk-skills').innerHTML =
+        `★ DESPERTAR [G]:<br>[3] ${st.awkS1}<br>[4] ${st.awkS2}`;
+
       document.getElementById('slot1-name').textContent = st.s1;
       document.getElementById('slot2-name').textContent = st.s2;
+      document.getElementById('slot3-name').textContent = st.awkS1;
+      document.getElementById('slot4-name').textContent = st.awkS2;
       renderRosterGrid();
     }
 
@@ -2119,13 +2633,11 @@
       if (guaranteedHigh) {
         pool = roll < 25 ? byRarity('MASTER CLASS') : byRarity('WORLD CLASS');
       } else if (isLucky) {
-        // LUCKY SPIN ODDS: 12% Master Class, 33% World Class, 35% Mythic, 20% Legendary (0% Rare/Epic!)
         if (roll < 12) pool = byRarity('MASTER CLASS');
         else if (roll < 45) pool = byRarity('WORLD CLASS');
         else if (roll < 80) pool = byRarity('MYTHIC');
         else pool = byRarity('LEGENDARY');
       } else {
-        // NORMAL SPIN ODDS: 1% Master, 5% World Class, 14% Mythic, 20% Legendary, 25% Epic, 35% Rare
         if (roll < 1) pool = byRarity('MASTER CLASS');
         else if (roll < 6) pool = byRarity('WORLD CLASS');
         else if (roll < 20) pool = byRarity('MYTHIC');
@@ -2167,6 +2679,23 @@
       document.getElementById('flow-pct').textContent = `${Math.floor(u.flow)}%`;
       document.getElementById('flow-bar').style.width = `${u.flow}%`;
 
+      const lock3 = document.getElementById('lock-3');
+      const lock4 = document.getElementById('lock-4');
+      const box3 = document.getElementById('slot-box-3');
+      const box4 = document.getElementById('slot-box-4');
+
+      if (u.awakened) {
+        lock3.style.display = 'none';
+        lock4.style.display = 'none';
+        box3.classList.add('unlocked');
+        box4.classList.add('unlocked');
+      } else {
+        lock3.style.display = 'flex';
+        lock4.style.display = 'flex';
+        box3.classList.remove('unlocked');
+        box4.classList.remove('unlocked');
+      }
+
       const setCD = (id, val) => {
         const el = document.getElementById(id);
         if (val > 0) {
@@ -2178,6 +2707,8 @@
       };
       setCD('cd-1', u.cd.s1);
       setCD('cd-2', u.cd.s2);
+      setCD('cd-3', u.awakened ? u.cd.s3 : 0);
+      setCD('cd-4', u.awakened ? u.cd.s4 : 0);
       setCD('cd-q', u.cd.q);
       setCD('cd-spc', u.cd.spc);
       setCD('cd-e', u.cd.e);
@@ -2191,7 +2722,7 @@
     }
 
     // =========================================================================
-    // 9. EVENTS & MAIN LOOP
+    // 10. EVENTS & MAIN LOOP
     // =========================================================================
     document.getElementById('btn-spin').addEventListener('click', () => {
       if (spins <= 0) {
@@ -2249,7 +2780,7 @@
       resetPositions('blue');
       inMatch = true;
       SFX.whistle();
-      showBanner('KICK OFF!!', '#38bdf8');
+      showBanner('5v5 KICK OFF!!', '#38bdf8');
     });
 
     document.getElementById('btn-back-lobby').addEventListener('click', exitToLobby);
@@ -2262,6 +2793,8 @@
       if (e.code === 'KeyE') useTackle();
       if (e.code === 'Digit1') useSkill1();
       if (e.code === 'Digit2') useSkill2();
+      if (e.code === 'Digit3') executeAwakeningAbility(3);
+      if (e.code === 'Digit4') executeAwakeningAbility(4);
       if (e.code === 'KeyG') triggerAwakening();
       if (e.code === 'KeyT') triggerFlow();
       if (e.code === 'KeyK') shootBall(1.1);
@@ -2274,8 +2807,10 @@
 
     canvas.addEventListener('mousemove', e => {
       const rect = canvas.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 800;
-      mouse.y = ((e.clientY - rect.top) / rect.height) * 450;
+      mouse.screenX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      mouse.screenY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      mouse.x = mouse.screenX + state.camX;
+      mouse.y = mouse.screenY + state.camY;
     });
 
     canvas.addEventListener('mousedown', e => {
