@@ -1,8 +1,3 @@
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2386,9 +2381,18 @@
     }
 
     function triggerAwakening() {
+      if (!inMatch || !state.players || !state.players.length) return;
       const u = getUser();
-      if (state.awakeningPending || u.awakened) return;
-      if (state.mode !== 'training' && u.awk < 100) return;
+      if (!u) return;
+      if (state.awakeningPending || state.cutInTimer > 0) return;
+      if (u.awakened) {
+        showBanner('DESPERTAR JÁ ESTÁ ATIVO!', '#38bdf8');
+        return;
+      }
+      if (state.mode !== 'training' && u.awk < 100) {
+        showBanner('DESPERTAR PRECISA DE 100% — ATUAL: ' + Math.floor(u.awk) + '%', '#f59e0b');
+        return;
+      }
 
       // The awakening is prepared first; it only completes after the dialogue animation.
       state.awakeningPending = true;
@@ -3966,8 +3970,11 @@
       if (e.code === 'Digit2') useSkill2();
       if (e.code === 'Digit3') executeAwakeningAbility(3);
       if (e.code === 'Digit4') executeAwakeningAbility(4);
-      if (e.code === 'KeyG') triggerAwakening();
-      if (e.code === 'KeyT') triggerFlow();
+      if (e.code === 'KeyG' || (typeof e.key === 'string' && e.key.toLowerCase() === 'g')) {
+        e.preventDefault();
+        triggerAwakening();
+      }
+      if (e.code === 'KeyT' || (typeof e.key === 'string' && e.key.toLowerCase() === 't')) triggerFlow();
       if (e.code === 'KeyK') shootBall(1.1);
       if (e.code === 'KeyR') passBall();
       if (e.code === 'KeyB' && state.mode === 'training') recallBallToUser();
