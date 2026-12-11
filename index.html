@@ -857,25 +857,45 @@
       };
       const musicLoop = () => {
         if (!musicEnabled || !ctx) return;
-        const bpm = 112, beat = 60 / bpm, now = ctx.currentTime + 0.04;
-        const melody = [440, 523.25, 659.25, 587.33, 493.88, 587.33, 698.46, 659.25,
-                        392, 493.88, 587.33, 659.25, 440, 523.25, 659.25, 783.99];
-        const bass = [110, 110, 130.81, 130.81, 98, 98, 146.83, 146.83];
-        const step = musicStep % 16;
-        musicNote(melody[step], now, beat * 0.82, 'sawtooth', 0.022);
-        if (step % 2 === 0) musicNote(bass[(step / 2) % bass.length], now, beat * 1.65, 'triangle', 0.045);
-        // Camada harmônica e batida para dar sensação de trilha esportiva contínua.
+        // Trilha original de futebol/anime: eletrônica, rápida e intensa.
+        // Não utiliza áudio extraído de Blue Lock Rivals.
+        const bpm = 138, beat = 60 / bpm, now = ctx.currentTime + 0.035;
+        const lead = [659.25, 783.99, 987.77, 783.99, 698.46, 880, 1046.5, 880,
+                      587.33, 698.46, 880, 1046.5, 659.25, 783.99, 987.77, 1174.66];
+        const bass = [82.41, 82.41, 110, 110, 73.42, 73.42, 98, 98];
         const chords = [
-          [220, 261.63, 329.63], [196, 246.94, 293.66],
-          [174.61, 220, 261.63], [196, 246.94, 293.66]
+          [164.81, 207.65, 246.94], [146.83, 185, 220],
+          [130.81, 164.81, 196], [146.83, 185, 220]
         ];
+        const step = musicStep % 16;
+        // Melodia principal em staccato e baixo pulsante.
+        musicNote(lead[step], now, beat * 0.48, 'sawtooth', 0.018);
+        if (step % 2 === 0) {
+          musicNote(bass[(step / 2) % bass.length], now, beat * 1.7, 'triangle', 0.052);
+        }
+        // Acordes de fundo a cada compasso.
         if (step % 4 === 0) {
           const chord = chords[Math.floor(step / 4) % chords.length];
-          chord.forEach((f, i) => musicNote(f, now, beat * 3.7, 'triangle', 0.012 - i * 0.002));
-          musicNote(65.4, now, 0.12, 'sine', 0.055);
-          musicNote(180, now + 0.01, 0.08, 'square', 0.012);
+          chord.forEach((f, i) => musicNote(f, now, beat * 3.6, 'sawtooth', 0.008 - i * 0.001));
         }
-        if (step % 2 === 1) musicNote(92.5, now, 0.055, 'square', 0.009);
+        // Batida eletrônica sintetizada: kick, caixa e chimbal.
+        if (step % 4 === 0) {
+          musicNote(58, now, 0.13, 'sine', 0.075);
+          musicNote(115, now + 0.012, 0.075, 'triangle', 0.025);
+        }
+        if (step % 4 === 2) {
+          musicNote(185, now, 0.075, 'square', 0.018);
+          musicNote(92, now + 0.012, 0.06, 'triangle', 0.025);
+        }
+        if (step % 2 === 1) {
+          musicNote(1250, now, 0.035, 'square', 0.006);
+          musicNote(1650, now + 0.025, 0.025, 'square', 0.004);
+        }
+        // Pequena virada para marcar o fim de cada sequência.
+        if (step === 15) {
+          musicNote(523.25, now, beat * 0.28, 'triangle', 0.025);
+          musicNote(783.99, now + beat * 0.18, beat * 0.28, 'triangle', 0.022);
+        }
         musicStep++;
         musicTimer = setTimeout(musicLoop, beat * 1000);
       };
@@ -892,6 +912,73 @@
         musicEnabled = false;
         if (musicTimer) clearTimeout(musicTimer);
         musicTimer = null;
+      };
+
+      // Tema de despertar original: riff de guitarra elétrica + bateria rock.
+      // É acionado somente durante a animação de despertar, sem copiar a faixa de BLR.
+      const playAwakeningTheme = () => {
+        try {
+          init();
+          const bpm = 116;
+          const beat = 60 / bpm;
+          const start = ctx.currentTime + 0.08;
+          const riff = [220, 293.66, 349.23, 293.66, 196, 261.63, 329.63, 392, 220, 293.66, 349.23, 440, 392, 349.23, 293.66, 440];
+
+          // Guitarra: duas camadas levemente desafinadas, ataque rápido e sustain curto.
+          riff.forEach((freq, i) => {
+            const t = start + i * beat * 0.5;
+            [1, 2].forEach((layer) => {
+              const osc = ctx.createOscillator();
+              const filter = ctx.createBiquadFilter();
+              const gain = ctx.createGain();
+              osc.type = layer === 1 ? 'sawtooth' : 'triangle';
+              osc.frequency.setValueAtTime(freq * (layer === 1 ? 1 : 2), t);
+              if (layer === 1) osc.detune.setValueAtTime(-7, t);
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(layer === 1 ? 2200 : 3200, t);
+              gain.gain.setValueAtTime(0.0001, t);
+              gain.gain.linearRampToValueAtTime(layer === 1 ? 0.055 : 0.022, t + 0.012);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t + beat * 0.43);
+              osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+              osc.start(t); osc.stop(t + beat * 0.46);
+            });
+          });
+
+          // Bateria sintetizada: bumbo grave, caixa ruidosa e chimbal em contratempo.
+          const kick = (t) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(125, t);
+            osc.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+            gain.gain.setValueAtTime(0.22, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.2);
+          };
+          const noiseHit = (t, duration, volume, highpass) => {
+            const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
+            const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let j = 0; j < length; j++) data[j] = Math.random() * 2 - 1;
+            const src = ctx.createBufferSource();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            src.buffer = buffer;
+            filter.type = 'highpass'; filter.frequency.setValueAtTime(highpass, t);
+            gain.gain.setValueAtTime(volume, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+            src.start(t); src.stop(t + duration);
+          };
+          for (let bar = 0; bar < 2; bar++) {
+            const base = start + bar * beat * 4;
+            kick(base); kick(base + beat * 2);
+            noiseHit(base + beat, 0.19, 0.095, 1400);
+            noiseHit(base + beat * 3, 0.19, 0.095, 1400);
+            for (let h = 0; h < 8; h++) noiseHit(base + h * beat * 0.5, 0.035, 0.018, 7000);
+          }
+        } catch (e) {}
       };
 
       const playTone = (freq, type, duration, vol = 0.15, slideTo = null) => {
@@ -947,12 +1034,17 @@
           playTone(180, 'sawtooth', 0.45, 0.22, 760);
           setTimeout(() => playTone(980, 'square', 0.35, 0.18, 490), 150);
         },
+        playAwakeningTheme,
         spin: () => playTone(520, 'square', 0.06, 0.1, 780),
         startMusic,
         stopMusic,
         isMusicPlaying: () => musicEnabled
       };
     })();
+
+    // A música começa no primeiro toque/clique do usuário (regra de autoplay do navegador).
+    document.addEventListener('pointerdown', () => SFX.startMusic(), { once: true, passive: true });
+    document.addEventListener('keydown', () => SFX.startMusic(), { once: true });
 
     // =========================================================================
     // 2. COMPLETE BLUE LOCK RIVALS STYLES DATABASE (35 CHARACTERS + AWK SKILLS)
@@ -2711,6 +2803,7 @@
       state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
       state.cutInSkillType = 'awakening';
       SFX.awaken();
+      SFX.playAwakeningTheme();
       spawnParticles(u.x, u.y, u.style.color, 30);
     }
 
