@@ -793,6 +793,16 @@
             </select>
           </div>
 
+          <div id="online-panel" style="display:none;margin:14px auto;padding:14px;max-width:420px;background:#071326;border:1px solid #38bdf8;border-radius:12px;text-align:center;color:#e0f2fe;">
+            <div style="font-weight:900;letter-spacing:2px;margin-bottom:10px">⚡ PARTIDA ONLINE 1v1</div>
+            <button class="btn btn-play" id="online-create" style="margin:4px">CRIAR SALA</button>
+            <div style="margin:8px;color:#93c5fd">OU ENTRE COM O CÓDIGO</div>
+            <input id="online-code" maxlength="6" placeholder="CÓDIGO DA SALA" style="width:160px;padding:10px;text-align:center;text-transform:uppercase;letter-spacing:4px">
+            <button class="btn btn-play" id="online-join" style="margin:4px">ENTRAR</button>
+            <div id="online-status" style="font-size:12px;margin-top:10px;color:#bae6fd">Crie uma sala ou digite o código do amigo.</div>
+            <div id="online-room-code" style="font-size:24px;font-weight:900;letter-spacing:6px;margin-top:8px"></div>
+            <button class="btn" id="online-cancel" style="margin-top:8px">VOLTAR</button>
+          </div>
           <div class="match-mode-buttons">
             <button class="btn btn-play" id="btn-play-1v1">PARTIDA 1v1</button>
             <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
@@ -813,6 +823,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     // =========================================================================
     // 1. AUDIO SYNTHESIZER (WEB AUDIO API)
@@ -2132,8 +2143,105 @@
     // =========================================================================
     // 6. USER ACTIONS, BASE SKILLS, FLOW BUFFS & BLUE LOCK RIVALS AWK CINEMATICS
     // =========================================================================
+    // ONLINE 1v1: host autoritativo; o convidado envia controles e recebe snapshots.
+    const online = { role: 'offline', peer: null, conn: null, room: '', remoteKeys: {}, actionPlayer: null, lastSnapshot: 0, sendTimer: 0 };
+    function onlineStatus(message, color = '#bae6fd') {
+      const el = document.getElementById('online-status');
+      if (el) { el.textContent = message; el.style.color = color; }
+    }
+    function onlineDisconnect() {
+      try { if (online.conn) online.conn.close(); } catch (_) {}
+      try { if (online.peer) online.peer.destroy(); } catch (_) {}
+      online.peer = null; online.conn = null; online.role = 'offline'; online.room = ''; online.remoteKeys = {};
+    }
+    function onlineStartMatch() {
+      state.mode = 'match'; state.matchFormat = '1v1';
+      document.getElementById('lobby-screen').style.display = 'none';
+      document.getElementById('hud').style.display = 'flex';
+      document.getElementById('training-controls').style.display = 'none';
+      state.scoreBlue = 0; state.scoreRed = 0; state.timeLeft = 180;
+      createPlayers(); resetPositions('blue'); inMatch = true;
+      SFX.startMusic(); SFX.whistle();
+      showBanner(online.role === 'host' ? 'SALA ONLINE // VOCÊ É AZUL' : 'CONECTADO // VOCÊ É VERMELHO', '#38bdf8');
+    }
+    function onlineSend(data) { if (online.conn && online.conn.open) online.conn.send(data); }
+    function onlineRunRemoteAction(action, payload = {}) {
+      const player = state.players.find(p => p.id === 'r_duel');
+      if (!player) return;
+      online.actionPlayer = player;
+      const oldMouse = { x: mouse.x, y: mouse.y };
+      if (Number.isFinite(payload.x)) mouse.x = payload.x;
+      if (Number.isFinite(payload.y)) mouse.y = payload.y;
+      try {
+        if (action === 'shoot') shootBall(payload.power || 1);
+        else if (action === 'pass') passBall();
+        else if (action === 'flick') useFlick();
+        else if (action === 'skill1') useSkill1();
+        else if (action === 'skill2') useSkill2();
+        else if (action === 'skill3') executeAwakeningAbility(3);
+        else if (action === 'skill4') executeAwakeningAbility(4);
+        else if (action === 'awakening') triggerAwakening();
+        else if (action === 'flow') triggerFlow();
+        else if (action === 'tackle') useTackle();
+        else if (action === 'ankle') useAnkleBreaker();
+      } finally { online.actionPlayer = null; mouse.x = oldMouse.x; mouse.y = oldMouse.y; }
+    }
+    function onlineApplySnapshot(data) {
+      if (!data || online.role !== 'guest') return;
+      const byId = new Map(state.players.map(p => [p.id, p]));
+      for (const snap of data.players || []) {
+        const p = byId.get(snap.id); if (!p) continue;
+        for (const k of ['x','y','vx','vy','dir','walkFrame','kickTimer','stunTimer','awk','flow','awakened','flowActive']) if (snap[k] !== undefined) p[k] = snap[k];
+      }
+      const b = state.ball;
+      for (const k of ['x','y','z','vx','vy','vz','curve']) if (data.ball && data.ball[k] !== undefined) b[k] = data.ball[k];
+      b.owner = data.ball && data.ball.owner ? byId.get(data.ball.owner) || null : null;
+      state.scoreBlue = data.scoreBlue; state.scoreRed = data.scoreRed; state.timeLeft = data.timeLeft;
+      const localRed = byId.get('r_duel'); if (localRed) { state.camX = Math.max(0, Math.min(WORLD.w - canvas.width, localRed.x - canvas.width / 2)); state.camY = Math.max(0, Math.min(WORLD.h - canvas.height, localRed.y - canvas.height / 2)); }
+      updateHUD();
+    }
+    function onlineMakeSnapshot() {
+      return { type: 'snapshot', players: state.players.map(p => ({ id:p.id,x:p.x,y:p.y,vx:p.vx,vy:p.vy,dir:p.dir,walkFrame:p.walkFrame,kickTimer:p.kickTimer,stunTimer:p.stunTimer,awk:p.awk,flow:p.flow,awakened:p.awakened,flowActive:p.flowActive })), ball: { x:state.ball.x,y:state.ball.y,z:state.ball.z,vx:state.ball.vx,vy:state.ball.vy,vz:state.ball.vz,curve:state.ball.curve,owner:state.ball.owner ? state.ball.owner.id : null }, scoreBlue:state.scoreBlue,scoreRed:state.scoreRed,timeLeft:state.timeLeft };
+    }
+    function onlineBindConnection(conn, role) {
+      online.conn = conn; online.role = role;
+      conn.on('open', () => {
+        onlineStatus('Conectado! Iniciando partida...', '#4ade80');
+        onlineStartMatch();
+        if (role === 'host') onlineSend({ type:'ready' });
+      });
+      conn.on('data', data => {
+        if (!data || typeof data !== 'object') return;
+        if (role === 'host' && data.type === 'input') online.remoteKeys = data.keys || {};
+        if (role === 'host' && data.type === 'action') onlineRunRemoteAction(data.action, data.payload || {});
+        if (role === 'guest' && data.type === 'snapshot') onlineApplySnapshot(data);
+        if (data.type === 'leave') { onlineStatus('O outro jogador saiu da sala.', '#fca5a5'); onlineDisconnect(); }
+      });
+      conn.on('close', () => { onlineStatus('Conexão encerrada.', '#fca5a5'); onlineDisconnect(); });
+      conn.on('error', err => onlineStatus('Erro de conexão: ' + (err.type || 'rede'), '#fca5a5'));
+    }
+    function onlineCreateRoom() {
+      onlineDisconnect();
+      if (typeof Peer === 'undefined') { onlineStatus('Não foi possível carregar a biblioteca online. Verifique sua internet.', '#fca5a5'); return; }
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      online.room = code; online.role = 'host';
+      onlineStatus('Criando sala...'); document.getElementById('online-room-code').textContent = code;
+      online.peer = new Peer('egoist-' + code);
+      online.peer.on('open', () => onlineStatus('Sala criada. Envie o código ao seu amigo e aguarde...', '#4ade80'));
+      online.peer.on('connection', conn => { if (online.conn) { conn.close(); return; } onlineBindConnection(conn, 'host'); });
+      online.peer.on('error', err => onlineStatus(err.type === 'unavailable-id' ? 'Código ocupado. Crie outra sala.' : 'Falha ao criar sala: ' + err.type, '#fca5a5'));
+    }
+    function onlineJoinRoom() {
+      onlineDisconnect();
+      const code = (document.getElementById('online-code').value || '').replace(/\D/g,'');
+      if (code.length !== 6) { onlineStatus('Digite um código de 6 números.', '#fca5a5'); return; }
+      if (typeof Peer === 'undefined') { onlineStatus('Não foi possível carregar a biblioteca online. Verifique sua internet.', '#fca5a5'); return; }
+      online.room = code; online.peer = new Peer(); onlineStatus('Conectando à sala ' + code + '...');
+      online.peer.on('open', () => { const conn = online.peer.connect('egoist-' + code, { reliable:true }); onlineBindConnection(conn, 'guest'); });
+      online.peer.on('error', err => onlineStatus('Falha ao entrar: ' + err.type + '. Confira o código e tente novamente.', '#fca5a5'));
+    }
     function getUser() {
-      return state.players[0];
+      return online.actionPlayer || state.players[0];
     }
 
     function getCooldownMult(u) {
@@ -2741,6 +2849,31 @@
         }
       }
 
+      if (online.role === 'guest') {
+        // O convidado apenas apresenta o estado oficial recebido do anfitrião.
+        online.sendTimer += dt;
+        if (online.sendTimer >= 0.045) {
+          online.sendTimer = 0;
+          onlineSend({ type:'input', keys: Object.assign({}, keys) });
+        }
+        return;
+      }
+      if (online.role === 'host') {
+        const rp = state.players.find(p => p.id === 'r_duel');
+        if (rp) {
+          Object.keys(rp.cd || {}).forEach(k => { if (rp.cd[k] > 0) rp.cd[k] = Math.max(0, rp.cd[k] - dt); });
+          rp.flow = Math.min(100, (rp.flow || 0) + simDt * 3.2);
+          if (rp.awakened) { rp.awk = Math.max(0, rp.awk - simDt * 5.2); if (rp.awk === 0) rp.awakened = false; }
+          if (rp.flowActive) { rp.flow = Math.max(0, rp.flow - simDt * 8); if (rp.flow === 0) rp.flowActive = false; }
+          const rk = online.remoteKeys || {}; let rx=0, ry=0;
+          if (rk.KeyW || rk.ArrowUp) ry -= 1; if (rk.KeyS || rk.ArrowDown) ry += 1;
+          if (rk.KeyA || rk.ArrowLeft) rx -= 1; if (rk.KeyD || rk.ArrowRight) rx += 1;
+          if (rx || ry) { const len=Math.hypot(rx,ry); rx/=len; ry/=len; const speed=rp.style.speed*(rp.awakened?1.18:1)*(rp.flowActive?rp.flowStyle.speedMult:1); rp.vx+=(rx*speed-rp.vx)*12*simDt; rp.vy+=(ry*speed-rp.vy)*12*simDt; if(rx)rp.dir=rx>0?1:-1; }
+          else { rp.vx*=Math.pow(0.05,simDt); rp.vy*=Math.pow(0.05,simDt); }
+        }
+        online.sendTimer += dt;
+        if (online.sendTimer >= 0.05) { online.sendTimer=0; onlineSend(onlineMakeSnapshot()); }
+      }
       if (mouse.downL) {
         mouse.charge = Math.min(1.35, mouse.charge + dt * 1.1);
       }
@@ -2754,7 +2887,7 @@
           return;
         }
 
-        if (!p.isUser) {
+        if (!p.isUser && !(online.role === 'host' && p.id === 'r_duel')) {
           updateSmartAI(p, simDt);
         }
 
@@ -4198,7 +4331,13 @@
       showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
     }
 
-    document.getElementById('btn-play-1v1').addEventListener('click', () => startMatch('1v1'));
+    document.getElementById('btn-play-1v1').addEventListener('click', () => {
+      document.getElementById('online-panel').style.display = 'block';
+      onlineStatus('Crie uma sala ou entre usando o código do amigo.');
+    });
+    document.getElementById('online-create').addEventListener('click', onlineCreateRoom);
+    document.getElementById('online-join').addEventListener('click', onlineJoinRoom);
+    document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.display='none'; });
     document.getElementById('btn-play').addEventListener('click', () => startMatch('5v5'));
 
     document.getElementById('btn-training').addEventListener('click', () => {
@@ -4222,7 +4361,7 @@
     document.getElementById('btn-tr-clear').addEventListener('click', clearTrainingBots);
     document.getElementById('btn-tr-ball').addEventListener('click', recallBallToUser);
 
-    document.getElementById('btn-back-lobby').addEventListener('click', exitToLobby);
+    document.getElementById('btn-back-lobby').addEventListener('click', () => { onlineSend({type:'leave'}); onlineDisconnect(); exitToLobby(); });
 
     window.addEventListener('keydown', e => {
       keys[e.code] = true;
@@ -4230,20 +4369,20 @@
         if (SFX.isMusicPlaying()) SFX.stopMusic(); else SFX.startMusic();
       }
       if (!inMatch) return;
-      if (e.code === 'Space') { e.preventDefault(); useFlick(); }
-      if (e.code === 'KeyQ') useAnkleBreaker();
-      if (e.code === 'KeyE') useTackle();
-      if (e.code === 'Digit1') useSkill1();
-      if (e.code === 'Digit2') useSkill2();
-      if (e.code === 'Digit3') executeAwakeningAbility(3);
-      if (e.code === 'Digit4') executeAwakeningAbility(4);
+      if (e.code === 'Space') { e.preventDefault(); if(online.role==='guest') onlineSend({type:'action',action:'flick'}); else useFlick(); }
+      if (e.code === 'KeyQ') { if(online.role==='guest') onlineSend({type:'action',action:'ankle'}); else useAnkleBreaker(); }
+      if (e.code === 'KeyE') { if(online.role==='guest') onlineSend({type:'action',action:'tackle'}); else useTackle(); }
+      if (e.code === 'Digit1') { if(online.role==='guest') onlineSend({type:'action',action:'skill1'}); else useSkill1(); }
+      if (e.code === 'Digit2') { if(online.role==='guest') onlineSend({type:'action',action:'skill2'}); else useSkill2(); }
+      if (e.code === 'Digit3') { if(online.role==='guest') onlineSend({type:'action',action:'skill3'}); else executeAwakeningAbility(3); }
+      if (e.code === 'Digit4') { if(online.role==='guest') onlineSend({type:'action',action:'skill4'}); else executeAwakeningAbility(4); }
       if (e.code === 'KeyG' || (typeof e.key === 'string' && e.key.toLowerCase() === 'g')) {
         e.preventDefault();
-        triggerAwakening();
+        if(online.role==='guest') onlineSend({type:'action',action:'awakening'}); else triggerAwakening();
       }
-      if (e.code === 'KeyT' || (typeof e.key === 'string' && e.key.toLowerCase() === 't')) triggerFlow();
-      if (e.code === 'KeyK') shootBall(1.1);
-      if (e.code === 'KeyR') passBall();
+      if (e.code === 'KeyT' || (typeof e.key === 'string' && e.key.toLowerCase() === 't')) { if(online.role==='guest') onlineSend({type:'action',action:'flow'}); else triggerFlow(); }
+      if (e.code === 'KeyK') { if(online.role==='guest') onlineSend({type:'action',action:'shoot',payload:{power:1.1,x:mouse.x,y:mouse.y}}); else shootBall(1.1); }
+      if (e.code === 'KeyR') { if(online.role==='guest') onlineSend({type:'action',action:'pass'}); else passBall(); }
       if (e.code === 'KeyB' && state.mode === 'training') recallBallToUser();
     });
 
@@ -4265,14 +4404,14 @@
         mouse.downL = true;
         mouse.charge = 0.75;
       } else if (e.button === 2) {
-        passBall();
+        if(online.role==='guest') onlineSend({type:'action',action:'pass'}); else passBall();
       }
     });
 
     window.addEventListener('mouseup', e => {
       if (e.button === 0 && mouse.downL) {
         mouse.downL = false;
-        if (inMatch) shootBall(mouse.charge);
+        if (inMatch) { if(online.role==='guest') onlineSend({type:'action',action:'shoot',payload:{power:mouse.charge,x:mouse.x,y:mouse.y}}); else shootBall(mouse.charge); }
         mouse.charge = 0;
       }
     });
