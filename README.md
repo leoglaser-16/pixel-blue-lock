@@ -1,49 +1,35 @@
-# ⚽ PROJECT: EGOIST — Pixel Blue Lock Rivals
+# ⚽ PROJECT: EGOIST — Blue Lock Rivals (2D Pixel Art)
 
-Jogo de futebol 2D em **Pixel Art** inspirado em **Blue Lock Rivals**, com partidas 3v3 dinâmicas, sistema de **Normal & Lucky Spins** com Pity garantido, 35 estilos jogáveis (incluindo **Master Class**, **World Class** e **NEL**), cutscenes de **Awakening** e áudio chiptune procedural.
+Jogo de futebol 5v5 inspirado em **Blue Lock Rivals** feito em HTML5 Canvas e JavaScript puro (sem dependências externas).
 
----
+## 🚀 Funcionalidades
+- **35 Estilos Jogáveis:** De *Rare* até *Master Class* (Loki, Lavinho, Snuffy) e *World Class* (Kaiser, Sae, Don Lorenzo, Bunny e versões NEL).
+- **Gacha de Estilos & Gacha de Flows:** Abas separadas no Lobby para girar **Estilos (35)** e **Flows (16)** com sistema de *Pity* garantido.
+- **Despertar (`[G]`) & Skills Exclusivas (`[3]` / `[4]`):** Cada personagem desbloqueia duas habilidades únicas ao ativar o Despertar, com painel estilo mangá.
+- **Modo Treinamento (`∞ AWK / FLOW`):** Campo livre com Despertar e Flow infinitos, botão para puxar a bola (`[B]`) e painel para adicionar/remover bots aliados, inimigos ou goleiro.
 
-## 🎮 Controles de Quadra
-
+## 🎮 Controles
 | Tecla / Botão | Ação |
 | :--- | :--- |
-| **`W` `A` `S` `D`** ou **Setas** | Movimentar o jogador pelo campo |
-| **`M1` (Clique Esquerdo)** ou **`K`** | Carregar e chutar (se a bola estiver no ar, executa **Voleio Direto!**) |
-| **`M2` (Clique Direito)** ou **`R`** | Passar a bola (ou pedir passe aos aliados) |
-| **`Espaço`** | **Flick Up** (levanta a bola para armar voleios) |
-| **`Q`** | **Ankle Breaker** (drible que atordoa marcadores próximos) |
-| **`E`** | **Tackle** (carrinho para roubar a bola) |
-| **`1`** e **`2`** | Habilidades exclusivas do personagem equipado |
-| **`G`** | Ativar **Awakening** (com cutscene estilo mangá ao atingir 100%) |
-| **`T`** | Ativar **Flow State** (ao atingir 100%) |
+| **W A S D / Setas** | Movimentar jogador |
+| **Mouse (Mirar)** | Direcionar chute, passe e habilidades |
+| **Clique Esquerdo (M1)** | Chutar (segure para carregar força) |
+| **Clique Direito (M2) / R** | Passe / Pedir passe ao bot |
+| **1 / 2** | Habilidades base do Estilo |
+| **G** | Ativar Despertar (*Awakening*) |
+| **3 / 4** | Habilidades exclusivas do Despertar |
+| **T** | Ativar Flow equipado |
+| **Q** | Ankle Breaker (drible) |
+| **Espaço** | Flick Up (levantar bola para voleio) |
+| **E** | Tackle (carrinho / roubo de bola) |
+| **B** *(Modo Treino)* | Puxar a bola direto para o pé |
 
----
+## 🎁 Códigos de Resgate (Lobby)
+- `LUCKY2026` — Spins & Flow Spins
+- `FLOWGOD` — Flow Spins & Lucky Flow Spins
+- `MASTERLOKI` — Lucky Spins
+- `NELUPDATE` — Spins & Flow Spins
+- `RE0RELEASE` — Spins & Flow Spins
 
-## 🌟 Raridades & Estilos Disponíveis (35 Personagens)
-
-* **MASTER CLASS:** Julian Loki, Lavinho, Marc Snuffy
-* **WORLD CLASS:** Michael Kaiser, Sae Itoshi, Don Lorenzo, Bunny Iglesias, NEL Isagi, NEL Rin, NEL Nagi, NEL Shidou, NEL King (Barou), NEL Aiku, NEL Bachira, NEL Chigiri, NEL Reo
-* **MYTHIC:** Rin Itoshi, Ryusei Shidou, Charles Chevalier, Alexis Ness, Kenyu Yukimiya, Reo Mikage, Ikki Niko, Tabito Karasu
-* **LEGENDARY:** King (Barou), Seishiro Nagi, Oliver Aiku, Rensuke Kunigami, Zantetsu Tsurugi, Jin Kiyora
-* **EPIC & RARE:** Meguru Bachira, Eita Otoya, Yo Hiori, Shuto Sendou, Isagi Yoichi, Hyoma Chigiri, Ranze Kurona, Jingo Raichi, Gin Gagamaru, Gurimu Igaguri
-
----
-
-## 🎁 Códigos Ativos no Lobby
-
-Digite os códigos abaixo na caixa **CÓDIGO...** do menu principal para ganhar Spins e Lucky Spins grátis:
-
-* `LUCKY2026` — +4 Spins & +4 Lucky Spins
-* `MASTERLOKI` — +3 Spins & +5 Lucky Spins
-* `NELUPDATE` — +5 Spins & +3 Lucky Spins
-* `RE0RELEASE` — +5 Spins & +2 Lucky Spins
-
----
-
-## 🚀 Como Publicar Online (GitHub Pages)
-
-1. Suba os arquivos `index.html` e `README.md` na raiz do seu repositório.
-2. Acesse a aba **Settings** do repositório e clique em **Pages** no menu lateral.
-3. Em **Branch**, selecione `main` e a pasta `/ (root)`, depois clique em **Save**.
-4. Aguarde cerca de 1 minuto e acesse o link gerado pelo GitHub para jogar direto no navegador.
+## ▶️ Como Jogar
+Abra o arquivo `index.html` diretamente em qualquer navegador moderno (Chrome, Edge, Firefox ou Opera).
