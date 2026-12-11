@@ -1161,7 +1161,7 @@
         color: '#94a3b8', aura: '#0ea5e9', hairBase: '#172554', hairMid: '#1e40af', hairLight: '#3b82f6',
         hairStyle: 'isagi', eyeColor: '#2563eb', skin: '#fde6d2', skinShade: '#eab89b',
         speed: 156, power: 1.06, s1: 'DIRECT SHOT', s2: 'METAVISION',
-        awkS1: 'FLOW DIRECT VOLLEY', awkType1: 'awk_air_volley',
+        awkS1: 'DIRECT SHOT', awkType1: 'awk_direct_shot',
         awkS2: 'EGOIST STRIKE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Rare: Voleio Direto letal [1] e leitura espacial de campo [2].'
       },
@@ -2198,7 +2198,7 @@
         showBanner('BOLA MUITO LONGE!', '#f87171');
         return;
       }
-      if ((skillType === 'awk_air_volley' || skillType === 'awk_curve_bomb' || skillType === 'awk_mega_shot') &&
+      if ((skillType === 'awk_air_volley' || skillType === 'awk_direct_shot' || skillType === 'awk_curve_bomb' || skillType === 'awk_mega_shot') &&
           b.owner !== u && Math.hypot(b.x - u.x, b.y - u.y) >= 95) {
         u.cd[cdKey] = 0.8;
         showBanner('APROXIME-SE DA BOLA!', '#f87171');
@@ -2320,6 +2320,25 @@
           b.owner = u;
           b.z = 0;
           spawnParticles(u.x, u.y, anim.color, 34);
+        }
+
+      } else if (anim.type === 'awk_direct_shot') {
+        // Isagi Yoichi: grounded Direct Shot — quick first-time strike without a bicycle kick.
+        b.owner = null;
+        if (p < 0.42) {
+          b.x = u.x + u.dir * 20;
+          b.y = u.y + 12;
+          b.z = 3 + Math.sin((p / 0.42) * Math.PI) * 5;
+          u.vx = Math.cos(anim.ang) * 95;
+          u.vy = Math.sin(anim.ang) * 95;
+        } else if (!anim.impactDone) {
+          anim.impactDone = true;
+          state.shake = 16;
+          b.superTrailColor = anim.color;
+          b.superTrailTimer = 0.9;
+          shootBall(1.72, anim.ang, 0, true, anim.skillName, true);
+          spawnParticles(u.x + u.dir * 18, u.y + 8, '#ffffff', 30);
+          spawnParticles(u.x, u.y, anim.color, 24);
         }
 
       } else if (anim.type === 'awk_air_volley') {
@@ -2961,6 +2980,7 @@
           if (p.isUser && anim) {
             posePhase = Math.min(1, anim.timer / anim.duration);
             if (anim.type === 'awk_air_volley') pose = 'bicycle';
+            else if (anim.type === 'awk_direct_shot') pose = 'power_windup';
             else if (anim.type === 'awk_omni_dribble') pose = 'spin';
             else if (anim.type === 'awk_warp') pose = 'dash';
             else if (anim.type === 'awk_mega_shot' || anim.type === 'awk_curve_bomb') pose = 'power_windup';
@@ -3123,6 +3143,46 @@
           }
           ctx.closePath();
           ctx.stroke();
+        }
+
+      } else if (anim.type === 'awk_direct_shot') {
+        if (!foreground) {
+          // Isagi's direct-shot target line and short grounded charge ring.
+          ctx.save();
+          ctx.translate(u.x, u.y + 8);
+          ctx.rotate(anim.ang);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([9, 7]);
+          ctx.beginPath();
+          ctx.moveTo(12, 0);
+          ctx.lineTo(150 + p * 100, 0);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.strokeStyle = anim.color;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22 + p * 26, -0.65, 0.65);
+          ctx.stroke();
+          ctx.restore();
+        } else if (p >= 0.40) {
+          ctx.save();
+          ctx.translate(u.x, u.y + 8);
+          ctx.rotate(anim.ang);
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(18, 0);
+          ctx.lineTo(260 + p * 160, 0);
+          ctx.stroke();
+          ctx.strokeStyle = anim.color;
+          ctx.lineWidth = 13;
+          ctx.globalAlpha = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(18, 0);
+          ctx.lineTo(220 + p * 130, 0);
+          ctx.stroke();
+          ctx.restore();
         }
 
       } else if (anim.type === 'awk_air_volley') {
