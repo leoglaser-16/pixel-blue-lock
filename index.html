@@ -654,7 +654,7 @@
 
         <!-- TRAINING MODE SANDBOX CONTROLS -->
         <div id="training-controls">
-          <span style="font-size:6.5px;color:#38bdf8;">∞ AWK/FLOW:</span>
+          <span style="font-size:6.5px;color:#38bdf8;">∞ DESPERTAR/FLOW:</span>
           <button class="tr-btn blue" id="btn-tr-blue">+BOT ALIADO</button>
           <button class="tr-btn red" id="btn-tr-red">+BOT INIMIGO</button>
           <button class="tr-btn gk" id="btn-tr-gk">+GOLEIRO</button>
@@ -665,12 +665,12 @@
 
       <button class="btn-lobby-back" id="btn-back-lobby">LOBBY</button>
 
-      <div id="banner-msg">GOAL!!</div>
+      <div id="banner-msg">GOL!!</div>
 
       <div class="bottom-hud">
         <div class="gauges-row">
           <div class="gauge-wrap">
-            <div class="gauge-label"><span style="color:#38bdf8">AWAKENING [G]</span><span id="awk-pct">0%</span></div>
+            <div class="gauge-label"><span style="color:#38bdf8">DESPERTAR [G]</span><span id="awk-pct">0%</span></div>
             <div class="gauge-bar"><div class="gauge-fill-awk" id="awk-bar"></div></div>
           </div>
           <div class="gauge-wrap">
@@ -696,13 +696,13 @@
       <div class="lobby-header">
         <div class="title-box">
           <h1>PROJECT: EGOIST</h1>
-          <p>BLUE LOCK RIVALS // STYLES + FLOW GACHA & 5v5 ARENA</p>
+          <p>BLUE LOCK RIVALS // ESTILOS + SORTEIO DE FLOW E ARENA 5v5</p>
         </div>
         <div class="currencies">
-          <div class="currency-badge">SPINS: <span id="spin-count">5</span></div>
+          <div class="currency-badge">GIROS: <span id="spin-count">5</span></div>
           <div class="currency-badge lucky">LUCKY: <span id="lucky-count">3</span></div>
-          <div class="currency-badge flow-cur">FLOW SPINS: <span id="flow-spin-count">5</span></div>
-          <div class="currency-badge flow-cur">LUCKY FLOW: <span id="lucky-flow-count">3</span></div>
+          <div class="currency-badge flow-cur">FLOW GIROS: <span id="flow-spin-count">5</span></div>
+          <div class="currency-badge flow-cur">FLOW DA SORTE: <span id="lucky-flow-count">3</span></div>
         </div>
       </div>
 
@@ -727,7 +727,7 @@
         <!-- CENTER: STYLE GACHA & FLOW GACHA -->
         <div class="panel">
           <div>
-            <div class="panel-title">RIVALS STYLE & FLOW GACHA</div>
+            <div class="panel-title">SORTEIO DE ESTILOS E FLOWS</div>
             <div class="gacha-tabs">
               <button class="tab-btn active style-tab" id="tab-styles">ESTILOS (35)</button>
               <button class="tab-btn flow-tab" id="tab-flows">⚡ FLOWS (16)</button>
@@ -736,13 +736,13 @@
 
           <div class="spin-area">
             <div class="spin-buttons">
-              <button class="btn btn-spin" id="btn-spin">NORMAL SPIN<br>(1 SPIN)</button>
-              <button class="btn btn-lucky" id="btn-lucky-spin">★ LUCKY SPIN ★<br>(1 LUCKY)</button>
+              <button class="btn btn-spin" id="btn-spin">GIRO NORMAL<br>(1 GIRO)</button>
+              <button class="btn btn-lucky" id="btn-lucky-spin">★ GIRO DA SORTE ★<br>(1 DA SORTE)</button>
             </div>
 
             <div class="pity-bar-wrap">
               <div class="pity-label">
-                <span id="pity-label-text">WORLD CLASS+ PITY</span>
+                <span id="pity-label-text">CLASSE MUNDIAL+ PITY</span>
                 <span id="pity-text">0 / 10</span>
               </div>
               <div class="pity-track"><div class="pity-fill" id="pity-fill"></div></div>
@@ -913,317 +913,317 @@
     // =========================================================================
     const STYLES = {
       loki: {
-        id: 'loki', name: 'JULIAN LOKI', number: '17', rarity: 'MASTER CLASS',
+        id: 'loki', name: 'JULIAN LOKI', number: '17', rarity: 'CLASSE MESTRA',
         color: '#fbbf24', aura: '#38bdf8', hairBase: '#18181b', hairMid: '#27272a', hairLight: '#52525b',
         hairStyle: 'short', eyeColor: '#18181b', skin: '#8d5524', skinShade: '#6b3e19',
-        speed: 205, power: 1.38, s1: 'GODSPEED SPRINT', s2: 'DISTORTION SHOT',
-        awkS1: 'GODSPEED WARP', awkType1: 'awk_warp',
-        awkS2: 'LIGHTSPEED IMPACT', awkType2: 'awk_mega_shot',
+        speed: 205, power: 1.38, s1: 'VELOCIDADE DIVINA ARRANCADA', s2: 'DISTORÇÃO CHUTE',
+        awkS1: 'VELOCIDADE DIVINA TELEPORTE', awkType1: 'awk_warp',
+        awkS2: 'VELOCIDADE DA LUZ IMPACTO', awkType2: 'awk_mega_shot',
         arch: 'speed', desc: 'Master Class: Velocidade absurda em campo [1] e finalização supersônica [2].'
       },
       lavinho: {
-        id: 'lavinho', name: 'LAVINHO', number: '08', rarity: 'MASTER CLASS',
+        id: 'lavinho', name: 'LAVINHO', number: '08', rarity: 'CLASSE MESTRA',
         color: '#fbbf24', aura: '#facc15', hairBase: '#18181b', hairMid: '#ca8a04', hairLight: '#fde047',
         hairStyle: 'dreads', eyeColor: '#eab308', skin: '#c68642', skinShade: '#a1662f',
-        speed: 190, power: 1.35, s1: 'GINGA BUTTERFLY', s2: 'RISING DANCE',
-        awkS1: 'BUTTERFLY PHANTOM', awkType1: 'awk_omni_dribble',
-        awkS2: 'BARCHA SAMBA VOLLEY', awkType2: 'awk_curve_bomb',
+        speed: 190, power: 1.35, s1: 'GINGA BORBOLETA', s2: 'ASCENSÃO DANÇA',
+        awkS1: 'BORBOLETA FANTASMA', awkType1: 'awk_omni_dribble',
+        awkS2: 'BARCHA SAMBA VOLEIO', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Master Class: Ginga brasileira imparável [1] e voleio acrobático [2].'
       },
       snuffy: {
-        id: 'snuffy', name: 'MARC SNUFFY', number: '01', rarity: 'MASTER CLASS',
+        id: 'snuffy', name: 'MARC SNUFFY', number: '01', rarity: 'CLASSE MESTRA',
         color: '#fbbf24', aura: '#a855f7', hairBase: '#fde047', hairMid: '#eab308', hairLight: '#fef08a',
         hairStyle: 'slick', eyeColor: '#0284c7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 184, power: 1.40, s1: 'JUDO COUNTER', s2: 'CROWN PLAYMAKER',
-        awkS1: 'TACTICAL MAGNET', awkType1: 'awk_magnet_steal',
-        awkS2: 'EMPEROR CHECKMATE', awkType2: 'awk_mega_shot',
+        speed: 184, power: 1.40, s1: 'JUDÔ CONTRA-ATAQUE', s2: 'COROA ARMADOR',
+        awkS1: 'TÁTICO ÍMÃ', awkType1: 'awk_magnet_steal',
+        awkS2: 'IMPERADOR XEQUE-MATE', awkType2: 'awk_mega_shot',
         arch: 'vision', desc: 'Master Class: Roubo tático perfeito [1] e domínio total de campo [2].'
       },
       kaiser: {
-        id: 'kaiser', name: 'MICHAEL KAISER', number: '10', rarity: 'WORLD CLASS',
+        id: 'kaiser', name: 'MICHAEL KAISER', number: '10', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#3b82f6', hairBase: '#fde047', hairMid: '#eab308', hairLight: '#2563eb',
         hairStyle: 'kaiser', eyeColor: '#2563eb', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 174, power: 1.42, s1: 'KAISER IMPACT', s2: 'PREDATOR EYE',
+        speed: 174, power: 1.42, s1: 'KAISER IMPACTO', s2: 'PREDADOR OLHO',
         awkS1: 'KAISER MAGNUS', awkType1: 'awk_curve_bomb',
-        awkS2: 'BEINEN EXECUTION', awkType2: 'awk_mega_shot',
+        awkS2: 'BEINEN EXECUÇÃO', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'World Class: O chute mais rápido do mundo [1] e precisão mortal [2].'
       },
       sae: {
-        id: 'sae', name: 'SAE ITOSHI', number: '10', rarity: 'WORLD CLASS',
+        id: 'sae', name: 'SAE ITOSHI', number: '10', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#fb7185', hairBase: '#881337', hairMid: '#be123c', hairLight: '#fda4af',
         hairStyle: 'sae', eyeColor: '#0d9488', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 176, power: 1.30, s1: 'MAGIC TURN', s2: 'PERFECT PASS',
-        awkS1: 'HEEL FLICK', awkType1: 'awk_omni_dribble',
-        awkS2: "YOU'LL NEVER SURPASS ME", awkType2: 'awk_curve_bomb',
+        speed: 176, power: 1.30, s1: 'MÁGICO GIRO', s2: 'PERFEITO PASSE',
+        awkS1: 'CALCANHAR TOQUE', awkType1: 'awk_omni_dribble',
+        awkS2: "VOCÊ NUNCA SUPERARÁ A MIM", awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'World Class: Magic Turn para superar marcadores, Perfect Pass para servir companheiros, Heel Flick e You’ll Never Surpass Me no despertar.'
       },
       lorenzo: {
-        id: 'lorenzo', name: 'DON LORENZO', number: '02', rarity: 'WORLD CLASS',
+        id: 'lorenzo', name: 'DON LORENZO', number: '02', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#a855f7', hairBase: '#18181b', hairMid: '#581c87', hairLight: '#c084fc',
         hairStyle: 'lorenzo', eyeColor: '#9333ea', skin: '#f1f5f9', skinShade: '#cbd5e1',
-        speed: 178, power: 1.28, s1: 'ZOMBIE DRIBBLE', s2: 'ACE EATER',
-        awkS1: 'ACE LOCKDOWN', awkType1: 'awk_magnet_steal',
-        awkS2: 'ZOMBIE COUNTER', awkType2: 'awk_omni_dribble',
+        speed: 178, power: 1.28, s1: 'ZUMBI DRIBLE', s2: 'ÁS DEVORADOR',
+        awkS1: 'ÁS MARCAÇÃO TOTAL', awkType1: 'awk_magnet_steal',
+        awkS2: 'ZUMBI CONTRA-ATAQUE', awkType2: 'awk_omni_dribble',
         arch: 'dribble', desc: 'World Class: Drible imprevisível de zumbi [1] e bloqueio total [2].'
       },
       bunny: {
-        id: 'bunny', name: 'BUNNY IGLESIAS', number: '19', rarity: 'WORLD CLASS',
+        id: 'bunny', name: 'BUNNY IGLESIAS', number: '19', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#fb923c', hairBase: '#f8fafc', hairMid: '#cbd5e1', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#ea580c', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 180, power: 1.36, s1: 'RABBIT LEAP', s2: 'BARÇA VOLLEY',
-        awkS1: 'SKY RABBIT WARP', awkType1: 'awk_warp',
-        awkS2: 'METEOR OVERHEAD', awkType2: 'awk_air_volley',
+        speed: 180, power: 1.36, s1: 'COELHO SALTO', s2: 'BARÇA VOLEIO',
+        awkS1: 'CÉU COELHO TELEPORTE', awkType1: 'awk_warp',
+        awkS2: 'METEORO BICICLETA', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'World Class: Salto explosivo [1] e finalização aérea de primeira [2].'
       },
       nel_isagi: {
-        id: 'nel_isagi', name: 'NEL ISAGI', number: '11', rarity: 'WORLD CLASS',
+        id: 'nel_isagi', name: 'NEL ISAGI', number: '11', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#38bdf8', hairBase: '#172554', hairMid: '#1d4ed8', hairLight: '#60a5fa',
         hairStyle: 'isagi', eyeColor: '#38bdf8', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 174, power: 1.36, s1: 'TWO-GUN VOLLEY', s2: 'WORLD METAVISION',
-        awkS1: 'TWO-GUN PHANTOM', awkType1: 'awk_air_volley',
-        awkS2: 'DEMON KING GOAL', awkType2: 'awk_mega_shot',
+        speed: 174, power: 1.36, s1: 'ARMAS DUPLAS VOLEIO', s2: 'MUNDIAL METAVISÃO',
+        awkS1: 'ARMAS DUPLAS FANTASMA', awkType1: 'awk_air_volley',
+        awkS2: 'DEMÔNIO REI GOL', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'World Class: Voleio duplo imparável [1] e visão suprema de campo [2].'
       },
       nel_rin: {
-        id: 'nel_rin', name: 'NEL RIN', number: '10', rarity: 'WORLD CLASS',
+        id: 'nel_rin', name: 'NEL RIN', number: '10', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#14b8a6', hairBase: '#0f292e', hairMid: '#0f766e', hairLight: '#2dd4bf',
         hairStyle: 'rin', eyeColor: '#14b8a6', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 176, power: 1.40, s1: 'DESTROYER CURVE', s2: 'CRASH SHOT',
-        awkS1: 'BERSERK RAMPAGE', awkType1: 'awk_omni_dribble',
-        awkS2: 'DESTROYER TRIVELA', awkType2: 'awk_curve_bomb',
+        speed: 176, power: 1.40, s1: 'DESTRUIDOR CURVA', s2: 'COLISÃO CHUTE',
+        awkS1: 'FRENESI RAMPAGE', awkType1: 'awk_omni_dribble',
+        awkS2: 'DESTRUIDOR TRIVELA', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'World Class: Curva destrutiva extrema [1] e chute de impacto [2].'
       },
       nel_nagi: {
-        id: 'nel_nagi', name: 'NEL NAGI', number: '07', rarity: 'WORLD CLASS',
+        id: 'nel_nagi', name: 'NEL NAGI', number: '07', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#e2e8f0', hairBase: '#cbd5e1', hairMid: '#e2e8f0', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#38bdf8', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 168, power: 1.38, s1: '5-STAGE REVOLVER', s2: 'DEATH TRAP',
-        awkS1: 'BLACK HOLE TRAP', awkType1: 'awk_magnet_steal',
-        awkS2: '5-STAGE FAKE VOLLEY', awkType2: 'awk_air_volley',
+        speed: 168, power: 1.38, s1: 'CINCO ETAPAS REVÓLVER', s2: 'MORTE ARMADILHA',
+        awkS1: 'NEGRA BURACO ARMADILHA', awkType1: 'awk_magnet_steal',
+        awkS2: 'CINCO ETAPAS FALSO VOLEIO', awkType2: 'awk_air_volley',
         arch: 'trap', desc: 'World Class: Domínio morto supremo [1] e voleio giratório [2].'
       },
       nel_shidou: {
-        id: 'nel_shidou', name: 'NEL SHIDOU', number: '99', rarity: 'WORLD CLASS',
+        id: 'nel_shidou', name: 'NEL SHIDOU', number: '99', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#ec4899', hairBase: '#fdf08a', hairMid: '#f472b6', hairLight: '#ec4899',
         hairStyle: 'shidou', eyeColor: '#ec4899', skin: '#d99b78', skinShade: '#b87a58',
-        speed: 180, power: 1.40, s1: 'DRAGON HEADER', s2: 'SUPER BIG BANG',
-        awkS1: 'DRAGON DRIVE', awkType1: 'awk_air_volley',
-        awkS2: 'BIG BANG DRIVE', awkType2: 'awk_mega_shot',
+        speed: 180, power: 1.40, s1: 'DRAGÃO CABEÇADA', s2: 'SUPER GRANDE EXPLOSÃO',
+        awkS1: 'DRAGÃO ARRANCADA', awkType1: 'awk_air_volley',
+        awkS2: 'GRANDE EXPLOSÃO ARRANCADA', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'World Class: Cabeceio meteoro [1] e explosão aérea PXG [2].'
       },
       nel_king: {
-        id: 'nel_king', name: 'NEL KING (BAROU)', number: '13', rarity: 'WORLD CLASS',
+        id: 'nel_king', name: 'NEL KING (BAROU)', number: '13', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#ef4444', hairBase: '#111827', hairMid: '#991b1b', hairLight: '#ef4444',
         hairStyle: 'barou', eyeColor: '#ef4444', skin: '#e5b899', skinShade: '#c69372',
-        speed: 174, power: 1.42, s1: 'PREDATOR STEALTH', s2: 'DOUBLE NUTMEG SHOT',
-        awkS1: 'LION KING CHARGE', awkType1: 'awk_omni_dribble',
-        awkS2: 'DARKNESS METEOR', awkType2: 'awk_mega_shot',
+        speed: 174, power: 1.42, s1: 'PREDADOR STEALTH', s2: 'DOUBLE NUTMEG CHUTE',
+        awkS1: 'LION REI CHARGE', awkType1: 'awk_omni_dribble',
+        awkS2: 'ESCURIDÃO METEORO', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'World Class: Arrancada predadora Ubers [1] e canhão imparável [2].'
       },
       nel_aiku: {
-        id: 'nel_aiku', name: 'NEL AIKU', number: '03', rarity: 'WORLD CLASS',
+        id: 'nel_aiku', name: 'NEL AIKU', number: '03', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#22c55e', hairBase: '#14532d', hairMid: '#15803d', hairLight: '#4ade80',
         hairStyle: 'aiku', eyeColor: '#22c55e', skin: '#e5b899', skinShade: '#c69372',
-        speed: 174, power: 1.30, s1: 'SNAKE INTERCEPT', s2: 'UBERS FORTRESS',
-        awkS1: 'VIPER DOMAIN', awkType1: 'awk_magnet_steal',
-        awkS2: 'APEX COUNTER CANNON', awkType2: 'awk_mega_shot',
+        speed: 174, power: 1.30, s1: 'SERPENTE INTERCEPTAÇÃO', s2: 'UBERS FORTALEZA',
+        awkS1: 'VÍBORA DOMÍNIO', awkType1: 'awk_magnet_steal',
+        awkS2: 'SUPREMO CONTRA-ATAQUE CANNON', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'World Class: Interceptação de serpente [1] e contra-ataque letal [2].'
       },
       nel_bachira: {
-        id: 'nel_bachira', name: 'NEL BACHIRA', number: '08', rarity: 'WORLD CLASS',
+        id: 'nel_bachira', name: 'NEL BACHIRA', number: '08', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#facc15', hairBase: '#18181b', hairMid: '#ca8a04', hairLight: '#fde047',
         hairStyle: 'bachira', eyeColor: '#facc15', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 182, power: 1.30, s1: 'MONSTER X GINGA', s2: 'BEE SHOT',
-        awkS1: 'MONSTER TRANCE', awkType1: 'awk_omni_dribble',
+        speed: 182, power: 1.30, s1: 'MONSTRO X GINGA', s2: 'ABELHA CHUTE',
+        awkS1: 'MONSTRO TRANCE', awkType1: 'awk_omni_dribble',
         awkS2: 'GINGA RABONA', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'World Class: Fusão Monstro + Ginga FC Barcha [1] e chute rápido [2].'
       },
       nel_chigiri: {
-        id: 'nel_chigiri', name: 'NEL CHIGIRI', number: '44', rarity: 'WORLD CLASS',
+        id: 'nel_chigiri', name: 'NEL CHIGIRI', number: '44', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#fb7185', hairBase: '#9f1239', hairMid: '#e11d48', hairLight: '#fda4af',
         hairStyle: 'chigiri', eyeColor: '#f43f5e', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 198, power: 1.32, s1: 'MACH CUT-IN', s2: '44° GOLDEN ZONE',
+        speed: 198, power: 1.32, s1: 'MÁQUINA CORTE', s2: '44° DOURADA ZONA',
         awkS1: 'RED PANTHER BLITZ', awkType1: 'awk_warp',
-        awkS2: '44° SNIPE CURVE', awkType2: 'awk_curve_bomb',
+        awkS2: '44° PRECISÃO CURVA', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'World Class: Corte supersônico Manshine [1] e tiro na zona dourada [2].'
       },
       nel_reo: {
-        id: 'nel_reo', name: 'NEL REO', number: '14', rarity: 'WORLD CLASS',
+        id: 'nel_reo', name: 'NEL REO', number: '14', rarity: 'CLASSE MUNDIAL',
         color: '#f43f5e', aura: '#a855f7', hairBase: '#581c87', hairMid: '#7e22ce', hairLight: '#c084fc',
         hairStyle: 'reo', eyeColor: '#a855f7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 176, power: 1.32, s1: 'CHAMELEON COPY', s2: 'GYRO SHOT',
-        awkS1: 'SAE X RIN COPY', awkType1: 'awk_omni_dribble',
-        awkS2: '99% KAISER IMPACT', awkType2: 'awk_mega_shot',
+        speed: 176, power: 1.32, s1: 'CAMALEÃO CÓPIA', s2: 'GIRO CHUTE',
+        awkS1: 'SAE X RIN CÓPIA', awkType1: 'awk_omni_dribble',
+        awkS2: '99% KAISER IMPACTO', awkType2: 'awk_mega_shot',
         arch: 'curve', desc: 'World Class: Copia técnicas perfeitas [1] e chute com efeito giro [2].'
       },
       rin: {
-        id: 'rin', name: 'RIN ITOSHI', number: '10', rarity: 'MYTHIC',
+        id: 'rin', name: 'RIN ITOSHI', number: '10', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#14b8a6', hairBase: '#0f292e', hairMid: '#115e59', hairLight: '#2dd4bf',
         hairStyle: 'rin', eyeColor: '#0d9488', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 164, power: 1.24, s1: 'CURVE TRIVELA', s2: 'PUPPETEER',
-        awkS1: 'FLOW PUPPET DRIBBLE', awkType1: 'awk_omni_dribble',
-        awkS2: 'OUTSIDE SPIN GOAL', awkType2: 'awk_curve_bomb',
+        speed: 164, power: 1.24, s1: 'CURVA TRIVELA', s2: 'PUPPETEER',
+        awkS1: 'FLOW PUPPET DRIBLE', awkType1: 'awk_omni_dribble',
+        awkS2: 'EXTERNO GIRO GOL', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'Mythic: Chute colocado com curva extrema [1] e leitura de jogo [2].'
       },
       shidou: {
-        id: 'shidou', name: 'RYUSEI SHIDOU', number: '99', rarity: 'MYTHIC',
+        id: 'shidou', name: 'RYUSEI SHIDOU', number: '99', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#ec4899', hairBase: '#fdf08a', hairMid: '#f472b6', hairLight: '#ec4899',
         hairStyle: 'shidou', eyeColor: '#db2777', skin: '#d99b78', skinShade: '#b87a58',
-        speed: 170, power: 1.28, s1: 'DRAGON DRIVE', s2: 'BIG BANG VOLLEY',
+        speed: 170, power: 1.28, s1: 'DRAGÃO ARRANCADA', s2: 'GRANDE EXPLOSÃO VOLEIO',
         awkS1: 'REFLEX BICYCLE', awkType1: 'awk_air_volley',
-        awkS2: 'DEMON WINGS SHOT', awkType2: 'awk_mega_shot',
+        awkS2: 'DEMÔNIO WINGS CHUTE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Mythic: Voleio acrobático de costas [1] e explosão na área [2].'
       },
       charles: {
-        id: 'charles', name: 'CHARLES CHEVALIER', number: '11', rarity: 'MYTHIC',
+        id: 'charles', name: 'CHARLES CHEVALIER', number: '11', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#fde047', hairBase: '#fef08a', hairMid: '#facc15', hairLight: '#ffffff',
         hairStyle: 'isagi', eyeColor: '#eab308', skin: '#ffedd5', skinShade: '#fed7aa',
-        speed: 168, power: 1.18, s1: 'CONTRARIAN PASS', s2: 'RABONA TRICK',
-        awkS1: 'IMP MIRACLE SPIN', awkType1: 'awk_omni_dribble',
-        awkS2: 'DEMON RABONA', awkType2: 'awk_curve_bomb',
+        speed: 168, power: 1.18, s1: 'CONTRÁRIO PASSE', s2: 'RABONA FINTA',
+        awkS1: 'IMP MILAGRE GIRO', awkType1: 'awk_omni_dribble',
+        awkS2: 'DEMÔNIO RABONA', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Mythic: Passe contrariano inesperado [1] e drible de letra [2].'
       },
       ness: {
-        id: 'ness', name: 'ALEXIS NESS', number: '08', rarity: 'MYTHIC',
+        id: 'ness', name: 'ALEXIS NESS', number: '08', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#e879f9', hairBase: '#9d174d', hairMid: '#db2777', hairLight: '#f472b6',
         hairStyle: 'sae', eyeColor: '#db2777', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 166, power: 1.18, s1: 'MAGICIAN DRIBBLE', s2: 'FLEXIBLE PASS',
-        awkS1: 'ILLUSION WALTZ', awkType1: 'awk_omni_dribble',
-        awkS2: 'HEART OF MAGIC', awkType2: 'awk_curve_bomb',
+        speed: 166, power: 1.18, s1: 'MÁGICO DRIBLE', s2: 'FLEXÍVEL PASSE',
+        awkS1: 'ILUSÃO VALSA', awkType1: 'awk_omni_dribble',
+        awkS2: 'CORAÇÃO OF MÁGICO', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Mythic: Drible mágico Bastard München [1] e passe cirúrgico [2].'
       },
       yukimiya: {
-        id: 'yukimiya', name: 'KENYU YUKIMIYA', number: '05', rarity: 'MYTHIC',
+        id: 'yukimiya', name: 'KENYU YUKIMIYA', number: '05', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#fb923c', hairBase: '#451a03', hairMid: '#78350f', hairLight: '#b45309',
         hairStyle: 'rin', eyeColor: '#d97706', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 171, power: 1.24, s1: 'STREET EMPEROR', s2: 'SWORD SCREW',
-        awkS1: '1v1 EMPEROR RUSH', awkType1: 'awk_omni_dribble',
-        awkS2: 'GYRO SWORD SCREW', awkType2: 'awk_curve_bomb',
+        speed: 171, power: 1.24, s1: 'RUA IMPERADOR', s2: 'ESPADA PARAFUSO',
+        awkS1: '1v1 IMPERADOR RUSH', awkType1: 'awk_omni_dribble',
+        awkS2: 'GIRO ESPADA PARAFUSO', awkType2: 'awk_curve_bomb',
         arch: 'curve', desc: 'Mythic: Drible 1v1 imperador [1] e chute parafuso descendente [2].'
       },
       reo: {
-        id: 'reo', name: 'REO MIKAGE', number: '14', rarity: 'MYTHIC',
+        id: 'reo', name: 'REO MIKAGE', number: '14', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#a855f7', hairBase: '#581c87', hairMid: '#7e22ce', hairLight: '#c084fc',
         hairStyle: 'reo', eyeColor: '#9333ea', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 164, power: 1.18, s1: 'COPY DRIBBLE', s2: 'COPY SHOT',
-        awkS1: 'CHAMELEON STEAL', awkType1: 'awk_magnet_steal',
-        awkS2: 'COPY GYRO VOLLEY', awkType2: 'awk_air_volley',
+        speed: 164, power: 1.18, s1: 'CÓPIA DRIBLE', s2: 'CÓPIA CHUTE',
+        awkS1: 'CAMALEÃO ROUBO', awkType1: 'awk_magnet_steal',
+        awkS2: 'CÓPIA GIRO VOLEIO', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Mythic: Versatilidade camaleão [1] e finalização copiada [2].'
       },
       niko: {
-        id: 'niko', name: 'IKKI NIKO', number: '25', rarity: 'MYTHIC',
+        id: 'niko', name: 'IKKI NIKO', number: '25', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#38bdf8', hairBase: '#1e1b4b', hairMid: '#312e81', hairLight: '#6366f1',
         hairStyle: 'rin', eyeColor: '#38bdf8', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 162, power: 1.14, s1: 'WATCHTOWER STEAL', s2: 'VISION COUNTER',
-        awkS1: 'ALL-SEEING SNATCH', awkType1: 'awk_magnet_steal',
-        awkS2: 'STRATEGIC LAUNCH', awkType2: 'awk_mega_shot',
+        speed: 162, power: 1.14, s1: 'TORRE DE VIGIA ROUBO', s2: 'VISÃO CONTRA-ATAQUE',
+        awkS1: 'ONISCIENTE ARRANCADA', awkType1: 'awk_magnet_steal',
+        awkS2: 'ESTRATÉGICO LANÇAMENTO', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Mythic: Torre de vigilância que rouba bolas [1] e arma o ataque [2].'
       },
       karasu: {
-        id: 'karasu', name: 'TABITO KARASU', number: '06', rarity: 'MYTHIC',
+        id: 'karasu', name: 'TABITO KARASU', number: '06', rarity: 'MÍTICO',
         color: '#c084fc', aura: '#64748b', hairBase: '#0f172a', hairMid: '#1e293b', hairLight: '#475569',
         hairStyle: 'isagi', eyeColor: '#475569', skin: '#e5b899', skinShade: '#c69372',
-        speed: 166, power: 1.20, s1: 'HAND FEINT', s2: 'CROW ASSASSIN',
-        awkS1: 'WEAKPOINT LOCK', awkType1: 'awk_omni_dribble',
-        awkS2: 'BLACK FEATHER SHOT', awkType2: 'awk_mega_shot',
+        speed: 166, power: 1.20, s1: 'MÃO FINTA', s2: 'CORVO ASSASSINO',
+        awkS1: 'PONTO FRACO LOCK', awkType1: 'awk_omni_dribble',
+        awkS2: 'NEGRA PENA CHUTE', awkType2: 'awk_mega_shot',
         arch: 'dribble', desc: 'Mythic: Finta de braço que trava marcadores [1] e tiro preciso [2].'
       },
       king: {
-        id: 'king', name: 'KING (BAROU)', number: '13', rarity: 'LEGENDARY',
+        id: 'king', name: 'KING (BAROU)', number: '13', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#ef4444', hairBase: '#111827', hairMid: '#374151', hairLight: '#ef4444',
         hairStyle: 'barou', eyeColor: '#dc2626', skin: '#e5b899', skinShade: '#c69372',
-        speed: 158, power: 1.26, s1: 'KING CHOP DRIBBLE', s2: 'KINGS IMPACT',
-        awkS1: 'VILLAIN RUSH', awkType1: 'awk_omni_dribble',
-        awkS2: 'DEVOURER CANNON', awkType2: 'awk_mega_shot',
+        speed: 158, power: 1.26, s1: 'REI CHOP DRIBLE', s2: 'KINGS IMPACTO',
+        awkS1: 'VILÃO RUSH', awkType1: 'awk_omni_dribble',
+        awkS2: 'DEVORADOR CANNON', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'Legendary: Corte brusco do Rei [1] e chute canhão poderoso [2].'
       },
       nagi: {
-        id: 'nagi', name: 'SEISHIRO NAGI', number: '07', rarity: 'LEGENDARY',
+        id: 'nagi', name: 'SEISHIRO NAGI', number: '07', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#94a3b8', hairBase: '#cbd5e1', hairMid: '#e2e8f0', hairLight: '#ffffff',
         hairStyle: 'nagi', eyeColor: '#64748b', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 152, power: 1.18, s1: 'ZERO-RESET TRAP', s2: 'FAKE VOLLEY',
-        awkS1: 'VOID BALL CONTROL', awkType1: 'awk_magnet_steal',
-        awkS2: 'TWO-STAGE VOLLEY', awkType2: 'awk_air_volley',
+        speed: 152, power: 1.18, s1: 'DOMÍNIO PERFEITO ARMADILHA', s2: 'FALSO VOLEIO',
+        awkS1: 'VOID BALL CONTROLE', awkType1: 'awk_magnet_steal',
+        awkS2: 'DUAS ETAPAS VOLEIO', awkType2: 'awk_air_volley',
         arch: 'trap', desc: 'Legendary: Domínio morto no ar [1] e voleio acrobático [2].'
       },
       aiku: {
-        id: 'aiku', name: 'OLIVER AIKU', number: '03', rarity: 'LEGENDARY',
+        id: 'aiku', name: 'OLIVER AIKU', number: '03', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#22c55e', hairBase: '#14532d', hairMid: '#15803d', hairLight: '#4ade80',
         hairStyle: 'aiku', eyeColor: '#16a34a', skin: '#e5b899', skinShade: '#c69372',
-        speed: 160, power: 1.16, s1: 'FORCED DEFENSE', s2: 'SERPENT CLEAR',
-        awkS1: 'FLOW SERPENT BITE', awkType1: 'awk_magnet_steal',
-        awkS2: 'CAPTAIN CLEARANCE', awkType2: 'awk_mega_shot',
+        speed: 160, power: 1.16, s1: 'FORÇADA DEFENSE', s2: 'SERPENTE AFASTAMENTO',
+        awkS1: 'FLOW SERPENTE MORDIDA', awkType1: 'awk_magnet_steal',
+        awkS2: 'CAPITÃO AFASTAMENTO', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Legendary: Capitão da U-20 que intercepta qualquer jogada [1].'
       },
       kunigami: {
-        id: 'kunigami', name: 'RENSUKE KUNIGAMI', number: '50', rarity: 'LEGENDARY',
+        id: 'kunigami', name: 'RENSUKE KUNIGAMI', number: '50', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#f97316', hairBase: '#ea580c', hairMid: '#f97316', hairLight: '#fdba74',
         hairStyle: 'barou', eyeColor: '#ea580c', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 158, power: 1.30, s1: 'WILDCARD BODY', s2: '40M KNUCKLE SHOT',
-        awkS1: 'HERO BODY SLAM', awkType1: 'awk_magnet_steal',
-        awkS2: 'BANKAI KNUCKLE', awkType2: 'awk_mega_shot',
+        speed: 158, power: 1.30, s1: 'CURINGA CORPO', s2: '40M CHUTE DE TRÊS DEDOS CHUTE',
+        awkS1: 'HERÓI CORPO SLAM', awkType1: 'awk_magnet_steal',
+        awkS2: 'BANKAI CHUTE DE TRÊS DEDOS', awkType2: 'awk_mega_shot',
         arch: 'power', desc: 'Legendary: Força física Wildcard [1] e bomba de esquerda [2].'
       },
       zantetsu: {
-        id: 'zantetsu', name: 'ZANTETSU TSURUGI', number: '29', rarity: 'LEGENDARY',
+        id: 'zantetsu', name: 'ZANTETSU TSURUGI', number: '29', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#38bdf8', hairBase: '#1e293b', hairMid: '#334155', hairLight: '#94a3b8',
         hairStyle: 'slick', eyeColor: '#0284c7', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 188, power: 1.16, s1: 'EXPLOSIVE ACCEL', s2: 'GOLDEN LEFT CURVE',
-        awkS1: 'NITRO TURBO DASH', awkType1: 'awk_warp',
-        awkS2: 'SHINKANSEN CURVE', awkType2: 'awk_curve_bomb',
+        speed: 188, power: 1.16, s1: 'EXPLOSIVA ACELERAÇÃO', s2: 'DOURADA LEFT CURVA',
+        awkS1: 'NITRO TURBO DISPARADA', awkType1: 'awk_warp',
+        awkS2: 'TREM-BALA CURVA', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'Legendary: Aceleração inicial explosiva [1] e chute colocado [2].'
       },
       kiyora: {
-        id: 'kiyora', name: 'JIN KIYORA', number: '21', rarity: 'LEGENDARY',
+        id: 'kiyora', name: 'JIN KIYORA', number: '21', rarity: 'LENDÁRIO',
         color: '#facc15', aura: '#a855f7', hairBase: '#090d16', hairMid: '#1e293b', hairLight: '#64748b',
         hairStyle: 'rin', eyeColor: '#7c3aed', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 162, power: 1.18, s1: 'BORDERLINE SPIN', s2: 'BACKSPIN PASS',
-        awkS1: 'BREAKDANCE EVADE', awkType1: 'awk_omni_dribble',
-        awkS2: 'EDGE BACKSPIN SHOT', awkType2: 'awk_curve_bomb',
+        speed: 162, power: 1.18, s1: 'LIMITE GIRO', s2: 'EFEITO PARA TRÁS PASSE',
+        awkS1: 'BREAKDANCE ESQUIVA', awkType1: 'awk_omni_dribble',
+        awkS2: 'BORDA EFEITO PARA TRÁS CHUTE', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Legendary: Breakdance no limite da linha [1] e passe com efeito [2].'
       },
       bachira: {
         id: 'bachira', name: 'MEGURU BACHIRA', number: '08', rarity: 'EPIC',
         color: '#38bdf8', aura: '#eab308', hairBase: '#18181b', hairMid: '#27272a', hairLight: '#facc15',
         hairStyle: 'bachira', eyeColor: '#eab308', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 164, power: 1.04, s1: 'MONSTER ELASTIC', s2: 'BEE PASS',
-        awkS1: 'MONSTER AWAKENED', awkType1: 'awk_omni_dribble',
-        awkS2: 'NO-LOOK BEE SHOT', awkType2: 'awk_curve_bomb',
+        speed: 164, power: 1.04, s1: 'MONSTRO ELÁSTICO', s2: 'ABELHA PASSE',
+        awkS1: 'MONSTRO DESPERTO', awkType1: 'awk_omni_dribble',
+        awkS2: 'SEM OLHAR ABELHA CHUTE', awkType2: 'awk_curve_bomb',
         arch: 'dribble', desc: 'Epic: Drible elástico monstruoso [1] e passes rápidos [2].'
       },
       otoya: {
         id: 'otoya', name: 'EITA OTOYA', number: '09', rarity: 'EPIC',
         color: '#38bdf8', aura: '#22c55e', hairBase: '#f8fafc', hairMid: '#cbd5e1', hairLight: '#22c55e',
         hairStyle: 'kaiser', eyeColor: '#16a34a', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 172, power: 1.08, s1: 'NINJA SHADOW', s2: 'STEALTH VOLLEY',
-        awkS1: 'SHADOW TELEPORT', awkType1: 'awk_warp',
-        awkS2: 'SHINOBI VOLLEY', awkType2: 'awk_air_volley',
+        speed: 172, power: 1.08, s1: 'NINJA SOMBRA', s2: 'STEALTH VOLEIO',
+        awkS1: 'SOMBRA TELEPORTE', awkType1: 'awk_warp',
+        awkS2: 'SHINOBI VOLEIO', awkType2: 'awk_air_volley',
         arch: 'speed', desc: 'Epic: Passo ninja invisível pelas costas [1] e toque rápido [2].'
       },
       hiori: {
         id: 'hiori', name: 'YO HIORI', number: '23', rarity: 'EPIC',
         color: '#38bdf8', aura: '#38bdf8', hairBase: '#0284c7', hairMid: '#38bdf8', hairLight: '#bae6fd',
         hairStyle: 'rin', eyeColor: '#0284c7', skin: '#f8fafc', skinShade: '#e2e8f0',
-        speed: 160, power: 1.10, s1: 'ULTRA SADIST PASS', s2: 'REFLEX DRIBBLE',
-        awkS1: 'CYBER REFLEX TURN', awkType1: 'awk_omni_dribble',
-        awkS2: 'FROST CURVE SHOT', awkType2: 'awk_curve_bomb',
+        speed: 160, power: 1.10, s1: 'ULTRA SADIST PASSE', s2: 'REFLEX DRIBLE',
+        awkS1: 'CYBER REFLEX GIRO', awkType1: 'awk_omni_dribble',
+        awkS2: 'FROST CURVA CHUTE', awkType2: 'awk_curve_bomb',
         arch: 'vision', desc: 'Epic: Passe milimétrico nível Sae [1] e visão reflexiva [2].'
       },
       sendou: {
         id: 'sendou', name: 'SHUTO SENDOU', number: '11', rarity: 'EPIC',
         color: '#38bdf8', aura: '#f43f5e', hairBase: '#fda4af', hairMid: '#fb7185', hairLight: '#ffe4e6',
         hairStyle: 'isagi', eyeColor: '#e11d48', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 160, power: 1.12, s1: 'ACE SAVE', s2: 'HOLLYWOOD SHOT',
+        speed: 160, power: 1.12, s1: 'ÁS SAVE', s2: 'HOLLYWOOD CHUTE',
         awkS1: 'CLUTCH SLIDE', awkType1: 'awk_magnet_steal',
-        awkS2: 'SUPERSTAR VOLLEY', awkType2: 'awk_air_volley',
+        awkS2: 'SUPERSTAR VOLEIO', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Epic: Salvamento heroico [1] e voleio oportunista na área [2].'
       },
       isagi: {
         id: 'isagi', name: 'ISAGI YOICHI', number: '11', rarity: 'RARE',
         color: '#94a3b8', aura: '#0ea5e9', hairBase: '#172554', hairMid: '#1e40af', hairLight: '#3b82f6',
         hairStyle: 'isagi', eyeColor: '#2563eb', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 156, power: 1.06, s1: 'DIRECT SHOT', s2: 'METAVISION',
-        awkS1: 'FLOW DIRECT VOLLEY', awkType1: 'awk_air_volley',
+        speed: 156, power: 1.06, s1: 'DIRETO CHUTE', s2: 'METAVISÃO',
+        awkS1: 'FLOW DIRETO VOLEIO', awkType1: 'awk_air_volley',
         awkS2: 'EGOIST STRIKE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Rare: Voleio Direto letal [1] e leitura espacial de campo [2].'
       },
@@ -1232,17 +1232,17 @@
         color: '#94a3b8', aura: '#fb7185', hairBase: '#9f1239', hairMid: '#e11d48', hairLight: '#fda4af',
         hairStyle: 'chigiri', eyeColor: '#e11d48', skin: '#ffedd5', skinShade: '#fed7aa',
         speed: 182, power: 1.03, s1: 'ACCELERATE', s2: '44° PANTHER',
-        awkS1: 'CHAIN BREAKER DASH', awkType1: 'awk_warp',
-        awkS2: 'CRIMSON CURVE', awkType2: 'awk_curve_bomb',
+        awkS1: 'CHAIN BREAKER DISPARADA', awkType1: 'awk_warp',
+        awkS2: 'CRIMSON CURVA', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'Rare: Arrancada veloz pela ponta [1] e chute cruzado [2].'
       },
       kurona: {
         id: 'kurona', name: 'RANZE KURONA', number: '16', rarity: 'RARE',
         color: '#94a3b8', aura: '#f43f5e', hairBase: '#be185d', hairMid: '#ec4899', hairLight: '#f9a8d4',
         hairStyle: 'bachira', eyeColor: '#db2777', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 170, power: 1.02, s1: 'PLANET HOTLINE', s2: 'SHARK TURN',
-        awkS1: 'ORBIT DASH', awkType1: 'awk_warp',
-        awkS2: 'SHARK BITE VOLLEY', awkType2: 'awk_air_volley',
+        speed: 170, power: 1.02, s1: 'PLANET HOTLINE', s2: 'SHARK GIRO',
+        awkS1: 'ORBIT DISPARADA', awkType1: 'awk_warp',
+        awkS2: 'SHARK MORDIDA VOLEIO', awkType2: 'awk_air_volley',
         arch: 'speed', desc: 'Rare: Tabelinha supersônica Planet Hotline [1] e giro rápido [2].'
       },
       raichi: {
@@ -1258,7 +1258,7 @@
         id: 'gagamaru', name: 'GIN GAGAMARU', number: '99', rarity: 'RARE',
         color: '#94a3b8', aura: '#38bdf8', hairBase: '#18181b', hairMid: '#3f3f46', hairLight: '#e2e8f0',
         hairStyle: 'nagi', eyeColor: '#475569', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 156, power: 1.12, s1: 'SCORPION KICK', s2: 'DIVING HEADER',
+        speed: 156, power: 1.12, s1: 'SCORPION KICK', s2: 'DIVING CABEÇADA',
         awkS1: 'BEAR CLAW SAVE', awkType1: 'awk_magnet_steal',
         awkS2: 'WILD SCORPION', awkType2: 'awk_air_volley',
         arch: 'volley', desc: 'Rare: Chute escorpião acrobático [1] e peixinho aéreo [2].'
@@ -1269,7 +1269,7 @@
         hairStyle: 'bald', eyeColor: '#18181b', skin: '#fde6d2', skinShade: '#eab89b',
         speed: 152, power: 1.00, s1: 'MALICIA DIVE', s2: 'NAMUSAN BLOCK',
         awkS1: 'BUDDHA FLOP STUN', awkType1: 'awk_omni_dribble',
-        awkS2: 'NAMUSAN MIRACLE', awkType2: 'awk_mega_shot',
+        awkS2: 'NAMUSAN MILAGRE', awkType2: 'awk_mega_shot',
         arch: 'defense', desc: 'Rare: Malícia que derruba o marcador [1] e bloqueio na raça [2].'
       }
     };
@@ -1279,62 +1279,62 @@
     // =========================================================================
     const FLOWS = {
       godspeed_flow: {
-        id: 'godspeed_flow', name: 'GODSPEED', rarity: 'MASTER CLASS', color: '#fbbf24', aura: '#38bdf8',
+        id: 'godspeed_flow', name: 'GODSPEED', rarity: 'CLASSE MESTRA', color: '#fbbf24', aura: '#38bdf8',
         speedMult: 1.32, powerMult: 1.24, awkGainMult: 1.45, cdMult: 0.72,
         buffText: '+32% Vel | +24% Chute | -28% Cooldown'
       },
       soul_harvester: {
-        id: 'soul_harvester', name: 'SOUL HARVESTER', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#a855f7',
+        id: 'soul_harvester', name: 'SOUL HARVESTER', rarity: 'CLASSE MUNDIAL', color: '#f43f5e', aura: '#a855f7',
         speedMult: 1.24, powerMult: 1.26, awkGainMult: 1.50, cdMult: 0.78,
         buffText: '+24% Vel | +26% Chute | +50% Carga Awk'
       },
       emperor_flow: {
-        id: 'emperor_flow', name: 'EMPEROR', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#3b82f6',
+        id: 'emperor_flow', name: 'EMPEROR', rarity: 'CLASSE MUNDIAL', color: '#f43f5e', aura: '#3b82f6',
         speedMult: 1.20, powerMult: 1.32, awkGainMult: 1.35, cdMult: 0.80,
         buffText: '+20% Vel | +32% Chute | -20% Cooldown'
       },
       destroyer_flow: {
-        id: 'destroyer_flow', name: 'DESTROYER', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#14b8a6',
+        id: 'destroyer_flow', name: 'DESTROYER', rarity: 'CLASSE MUNDIAL', color: '#f43f5e', aura: '#14b8a6',
         speedMult: 1.22, powerMult: 1.30, awkGainMult: 1.35, cdMult: 0.80,
         buffText: '+22% Vel | +30% Chute | +35% Carga Awk'
       },
       demon_king_flow: {
-        id: 'demon_king_flow', name: 'DEMON KING', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#0ea5e9',
+        id: 'demon_king_flow', name: 'DEMON KING', rarity: 'CLASSE MUNDIAL', color: '#f43f5e', aura: '#0ea5e9',
         speedMult: 1.25, powerMult: 1.25, awkGainMult: 1.45, cdMult: 0.75,
         buffText: '+25% Vel | +25% Chute | -25% Cooldown'
       },
       prodigy_flow: {
-        id: 'prodigy_flow', name: 'PRODIGY', rarity: 'MYTHIC', color: '#c084fc', aura: '#fb7185',
+        id: 'prodigy_flow', name: 'PRODIGY', rarity: 'MÍTICO', color: '#c084fc', aura: '#fb7185',
         speedMult: 1.20, powerMult: 1.20, awkGainMult: 1.30, cdMult: 0.82,
         buffText: '+20% Vel | +20% Chute | -18% Cooldown'
       },
       dribbler_flow: {
-        id: 'dribbler_flow', name: 'DRIBBLER', rarity: 'MYTHIC', color: '#c084fc', aura: '#facc15',
+        id: 'dribbler_flow', name: 'DRIBBLER', rarity: 'MÍTICO', color: '#c084fc', aura: '#facc15',
         speedMult: 1.26, powerMult: 1.15, awkGainMult: 1.30, cdMult: 0.82,
         buffText: '+26% Vel | +15% Chute | -18% Cooldown'
       },
       awakened_genius: {
-        id: 'awakened_genius', name: 'AWAKENED GENIUS', rarity: 'MYTHIC', color: '#c084fc', aura: '#e879f9',
+        id: 'awakened_genius', name: 'AWAKENED GENIUS', rarity: 'MÍTICO', color: '#c084fc', aura: '#e879f9',
         speedMult: 1.18, powerMult: 1.22, awkGainMult: 1.40, cdMult: 0.80,
         buffText: '+18% Vel | +22% Chute | +40% Carga Awk'
       },
       snake_flow: {
-        id: 'snake_flow', name: 'SNAKE', rarity: 'MYTHIC', color: '#c084fc', aura: '#22c55e',
+        id: 'snake_flow', name: 'SNAKE', rarity: 'MÍTICO', color: '#c084fc', aura: '#22c55e',
         speedMult: 1.21, powerMult: 1.19, awkGainMult: 1.35, cdMult: 0.82,
         buffText: '+21% Vel | +19% Chute | +35% Carga Awk'
       },
       wild_card_flow: {
-        id: 'wild_card_flow', name: 'WILD CARD', rarity: 'LEGENDARY', color: '#facc15', aura: '#f97316',
+        id: 'wild_card_flow', name: 'WILD CARD', rarity: 'LENDÁRIO', color: '#facc15', aura: '#f97316',
         speedMult: 1.16, powerMult: 1.24, awkGainMult: 1.20, cdMult: 0.88,
         buffText: '+16% Vel | +24% Chute | -12% Cooldown'
       },
       trap_flow: {
-        id: 'trap_flow', name: 'TRAP', rarity: 'LEGENDARY', color: '#facc15', aura: '#e2e8f0',
+        id: 'trap_flow', name: 'TRAP', rarity: 'LENDÁRIO', color: '#facc15', aura: '#e2e8f0',
         speedMult: 1.15, powerMult: 1.20, awkGainMult: 1.25, cdMult: 0.86,
         buffText: '+15% Vel | +20% Chute | +25% Carga Awk'
       },
       chameleon_flow: {
-        id: 'chameleon_flow', name: 'CHAMELEON', rarity: 'LEGENDARY', color: '#facc15', aura: '#a855f7',
+        id: 'chameleon_flow', name: 'CHAMELEON', rarity: 'LENDÁRIO', color: '#facc15', aura: '#a855f7',
         speedMult: 1.18, powerMult: 1.18, awkGainMult: 1.25, cdMult: 0.85,
         buffText: '+18% Vel | +18% Chute | -15% Cooldown'
       },
@@ -2529,12 +2529,14 @@
       // The awakening is prepared first; it only completes after the dialogue animation.
       state.awakeningPending = true;
       u.awk = 100;
-      state.cutInDuration = 4.2;
+      state.cutInDuration = u.style.id === 'nel_isagi' ? 5.4 : 4.2;
       state.cutInTimer = state.cutInDuration;
       state.cutInColor = u.style.color;
-      state.cutInTitle = state.mode === 'training'
-        ? u.style.name + ' // INFINITE AWK'
-        : u.style.name + ' // AWAKENING';
+      state.cutInTitle = u.style.id === 'nel_isagi'
+        ? 'NEL ISAGI // METAVISION'
+        : (state.mode === 'training'
+          ? u.style.name + ' // INFINITE AWK'
+          : u.style.name + ' // AWAKENING');
       state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
       state.cutInSkillType = 'awakening';
       SFX.awaken();
@@ -2621,7 +2623,7 @@
             luckyFlowSpins += 1;
           }
           updateLobbyUI();
-          showBanner(won ? 'VICTORY! +2 SPINS & +2 FLOW SPINS!' : 'FULL TIME! +1 SPIN & +1 FLOW SPIN', '#fde047');
+          showBanner(won ? 'VICTORY! +2 SPINS & +2 GIRO DE FLOWS!' : 'FULL TIME! +1 SPIN & +1 GIRO DE FLOW', '#fde047');
           SFX.whistle();
           setTimeout(() => exitToLobby(), 2200);
           inMatch = false;
@@ -2646,7 +2648,7 @@
           if (u.awk <= 0) {
             u.awk = 0;
             u.awakened = false;
-            showBanner('AWAKENING ENDED', '#94a3b8');
+            showBanner('DESPERTAR ENCERRADO', '#94a3b8');
           }
         }
         if (u.flowActive) {
@@ -2772,7 +2774,7 @@
           SFX.goal();
           state.shake = 12;
           spawnParticles(WORLD.pitchR, b.y, '#38bdf8', 36);
-          showBanner(state.mode === 'training' ? 'GOL NO TREINO!!' : 'BLUE LOCK GOAL!!', '#38bdf8');
+          showBanner(state.mode === 'training' ? 'GOL NO TREINO!!' : 'BLUE LOCK GOL!!', '#38bdf8');
           resetPositions('red');
         } else if (b.x < WORLD.pitchL + 4 && inGoalY) {
           state.scoreRed++;
@@ -3480,12 +3482,44 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const isAwakeningCutIn = state.cutInSkillType === 'awakening';
-      const panelY = isAwakeningCutIn ? 105 : 165;
-      const panelH = isAwakeningCutIn ? 330 : 210;
+      const isNelIsagiAwakening = isAwakeningCutIn && st && st.id === 'nel_isagi';
+      const panelY = isAwakeningCutIn ? (isNelIsagiAwakening ? 38 : 105) : 165;
+      const panelH = isAwakeningCutIn ? (isNelIsagiAwakening ? 464 : 330) : 210;
 
       ctx.save();
-      ctx.fillStyle = '#04091a';
+      ctx.fillStyle = isNelIsagiAwakening ? '#07154b' : '#04091a';
       ctx.fillRect(0, panelY, canvas.width, panelH);
+
+      if (isNelIsagiAwakening) {
+        // NEL Isagi awakening: blue neural-energy backdrop and tactical metavision grid.
+        const pulse = 0.55 + Math.sin(t * 0.8) * 0.18;
+        const aura = ctx.createRadialGradient(480, panelY + 210, 18, 480, panelY + 210, 430);
+        aura.addColorStop(0, `rgba(96,165,250,${pulse})`);
+        aura.addColorStop(0.48, 'rgba(37,99,235,0.32)');
+        aura.addColorStop(1, 'rgba(2,6,23,0.96)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, panelY, canvas.width, panelH);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(96,190,255,0.34)';
+        ctx.lineWidth = 1;
+        for (let gx = 18; gx < canvas.width; gx += 34) {
+          ctx.beginPath(); ctx.moveTo(gx, panelY); ctx.lineTo(gx, panelY + panelH); ctx.stroke();
+        }
+        for (let gy = panelY + 10; gy < panelY + panelH; gy += 30) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(147,197,253,0.7)';
+        for (let k = 0; k < 12; k++) {
+          const ex = 70 + ((k * 83 + t * 16) % 820);
+          const ey = panelY + 30 + ((k * 47 + t * 11) % (panelH - 60));
+          ctx.beginPath();
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex + Math.sin(t + k) * 16, ey - 18);
+          ctx.lineTo(ex + Math.cos(t * 0.7 + k) * 28, ey - 35);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       const grad = ctx.createLinearGradient(0, panelY, canvas.width, panelY);
       grad.addColorStop(0, 'rgba(2, 6, 23, 0.95)');
@@ -3529,8 +3563,8 @@
       ctx.fill();
 
       ctx.save();
-      ctx.translate(charBoxX - 5, panelY + 148);
-      ctx.scale(3.9, 3.9);
+      ctx.translate(isNelIsagiAwakening ? 330 : charBoxX - 5, panelY + (isNelIsagiAwakening ? 205 : 148));
+      ctx.scale(isNelIsagiAwakening ? 5.15 : 3.9, isNelIsagiAwakening ? 5.15 : 3.9);
       drawChibiPlayer(ctx, 0, 0, {
         style: st,
         flowData: fl,
@@ -3584,12 +3618,14 @@
 
       // Awakening dialogue: large on-screen speech box, typed character by character.
       if (isAwakeningCutIn) {
-        const bubbleX = 350;
-        const bubbleY = 340;
-        const bubbleW = 570;
-        const bubbleH = 82;
+        const bubbleX = isNelIsagiAwakening ? 170 : 350;
+        const bubbleY = isNelIsagiAwakening ? 390 : 340;
+        const bubbleW = isNelIsagiAwakening ? 620 : 570;
+        const bubbleH = isNelIsagiAwakening ? 68 : 82;
         const speakProgress = Math.min(1, Math.max(0, progress / 0.82));
-        const dialogue = state.awakeningDialogue || 'MEU VERDADEIRO EGO VAI DESPERTAR!';
+        const dialogue = isNelIsagiAwakening
+          ? 'MINHA VITÓRIA, TEORIA SUPREMA!'
+          : (state.awakeningDialogue || 'MEU VERDADEIRO EGO VAI DESPERTAR!');
         const visibleChars = Math.floor(dialogue.length * speakProgress);
         const shown = dialogue.slice(0, visibleChars);
         const words = shown.split(' ');
@@ -3781,39 +3817,39 @@
         tabStyles.classList.add('active');
         tabFlows.classList.remove('active');
         btnSpin.className = 'btn btn-spin';
-        btnSpin.innerHTML = 'STYLE SPIN<br>(1 SPIN)';
+        btnSpin.innerHTML = 'GIRO DE ESTILO<br>(1 GIRO)';
         btnLucky.className = 'btn btn-lucky';
-        btnLucky.innerHTML = '★ LUCKY STYLE ★<br>(1 LUCKY)';
+        btnLucky.innerHTML = '★ ESTILO DA SORTE ★<br>(1 DA SORTE)';
 
-        document.getElementById('pity-label-text').textContent = 'STYLE WORLD CLASS+ PITY';
+        document.getElementById('pity-label-text').textContent = 'STYLE CLASSE MUNDIAL+ PITY';
         document.getElementById('pity-text').textContent = `${stylePityCount} / 10`;
         document.getElementById('pity-fill').style.width = `${Math.min(100, stylePityCount * 10)}%`;
 
         oddsBox.innerHTML = `
-          <div><span style="color:#fbbf24">MASTER CLASS:</span> Loki, Lavinho, Snuffy</div>
-          <div><span style="color:#f43f5e">WORLD CLASS:</span> Kaiser, Sae, Don Lorenzo, Bunny, NEL Isagi, NEL Rin, NEL Nagi, NEL Shidou, NEL King, NEL Aiku, NEL Bachira, NEL Chigiri, NEL Reo</div>
-          <div><span style="color:#c084fc">MYTHIC:</span> Rin, Shidou, Charles, Ness, Yukimiya, Reo, Niko, Karasu</div>
-          <div><span style="color:#facc15">LEGENDARY:</span> King (Barou), Nagi, Aiku, Kunigami, Zantetsu, Kiyora</div>
-          <div><span style="color:#38bdf8">EPIC / RARE:</span> Bachira, Otoya, Hiori, Sendou, Isagi, Chigiri, Kurona, Raichi, Gagamaru, Igaguri</div>
+          <div><span style="color:#fbbf24">CLASSE MESTRA:</span> Loki, Lavinho, Snuffy</div>
+          <div><span style="color:#f43f5e">CLASSE MUNDIAL:</span> Kaiser, Sae, Don Lorenzo, Bunny, NEL Isagi, NEL Rin, NEL Nagi, NEL Shidou, NEL King, NEL Aiku, NEL Bachira, NEL Chigiri, NEL Reo</div>
+          <div><span style="color:#c084fc">MÍTICO:</span> Rin, Shidou, Charles, Ness, Yukimiya, Reo, Niko, Karasu</div>
+          <div><span style="color:#facc15">LENDÁRIO:</span> King (Barou), Nagi, Aiku, Kunigami, Zantetsu, Kiyora</div>
+          <div><span style="color:#38bdf8">ÉPICO / RARO:</span> Bachira, Otoya, Hiori, Sendou, Isagi, Chigiri, Kurona, Raichi, Gagamaru, Igaguri</div>
         `;
       } else {
         tabFlows.classList.add('active');
         tabStyles.classList.remove('active');
         btnSpin.className = 'btn btn-flow-spin';
-        btnSpin.innerHTML = 'FLOW SPIN<br>(1 FLOW SPIN)';
+        btnSpin.innerHTML = 'GIRO DE FLOW<br>(1 GIRO DE FLOW)';
         btnLucky.className = 'btn btn-flow-lucky';
-        btnLucky.innerHTML = '⚡ LUCKY FLOW ⚡<br>(1 LUCKY FLOW)';
+        btnLucky.innerHTML = '⚡ FLOW DA SORTE ⚡<br>(1 LUCKY FLOW)';
 
-        document.getElementById('pity-label-text').textContent = 'FLOW WORLD CLASS+ PITY';
+        document.getElementById('pity-label-text').textContent = 'GARANTIA DE FLOW CLASSE MUNDIAL+';
         document.getElementById('pity-text').textContent = `${flowPityCount} / 10`;
         document.getElementById('pity-fill').style.width = `${Math.min(100, flowPityCount * 10)}%`;
 
         oddsBox.innerHTML = `
-          <div><span style="color:#fbbf24">MASTER CLASS (1% / 12%):</span> Godspeed (+32% Vel, -28% CD)</div>
-          <div><span style="color:#f43f5e">WORLD CLASS (6% / 45%):</span> Soul Harvester, Emperor, Destroyer, Demon King</div>
-          <div><span style="color:#c084fc">MYTHIC (20% / 80%):</span> Prodigy, Dribbler, Awakened Genius, Snake</div>
-          <div><span style="color:#facc15">LEGENDARY (40% / 100%):</span> Wild Card, Trap, Chameleon</div>
-          <div><span style="color:#38bdf8">EPIC / RARE:</span> Crow, Monster, Lightning, Puzzle</div>
+          <div><span style="color:#fbbf24">CLASSE MESTRA (1% / 12%):</span> Godspeed (+32% Vel, -28% CD)</div>
+          <div><span style="color:#f43f5e">CLASSE MUNDIAL (6% / 45%):</span> Soul Harvester, Emperor, Destroyer, Demon King</div>
+          <div><span style="color:#c084fc">MÍTICO (20% / 80%):</span> Prodigy, Dribbler, Awakened Genius, Snake</div>
+          <div><span style="color:#facc15">LENDÁRIO (40% / 100%):</span> Wild Card, Trap, Chameleon</div>
+          <div><span style="color:#38bdf8">ÉPICO / RARO:</span> Crow, Monster, Lightning, Puzzle</div>
         `;
       }
 
@@ -3830,17 +3866,17 @@
       let pool = byRarity('RARE');
 
       if (guaranteedHigh) {
-        pool = roll < 25 ? byRarity('MASTER CLASS') : byRarity('WORLD CLASS');
+        pool = roll < 25 ? byRarity('CLASSE MESTRA') : byRarity('CLASSE MUNDIAL');
       } else if (isLucky) {
-        if (roll < 12) pool = byRarity('MASTER CLASS');
-        else if (roll < 45) pool = byRarity('WORLD CLASS');
-        else if (roll < 80) pool = byRarity('MYTHIC');
-        else pool = byRarity('LEGENDARY');
+        if (roll < 12) pool = byRarity('CLASSE MESTRA');
+        else if (roll < 45) pool = byRarity('CLASSE MUNDIAL');
+        else if (roll < 80) pool = byRarity('MÍTICO');
+        else pool = byRarity('LENDÁRIO');
       } else {
-        if (roll < 1) pool = byRarity('MASTER CLASS');
-        else if (roll < 6) pool = byRarity('WORLD CLASS');
-        else if (roll < 20) pool = byRarity('MYTHIC');
-        else if (roll < 40) pool = byRarity('LEGENDARY');
+        if (roll < 1) pool = byRarity('CLASSE MESTRA');
+        else if (roll < 6) pool = byRarity('CLASSE MUNDIAL');
+        else if (roll < 20) pool = byRarity('MÍTICO');
+        else if (roll < 40) pool = byRarity('LENDÁRIO');
         else if (roll < 65) pool = byRarity('EPIC');
         else pool = byRarity('RARE');
       }
@@ -3850,7 +3886,7 @@
       currentStyleKey = chosen;
       const st = STYLES[chosen];
 
-      if (st.rarity === 'MASTER CLASS' || st.rarity === 'WORLD CLASS') {
+      if (st.rarity === 'CLASSE MESTRA' || st.rarity === 'CLASSE MUNDIAL') {
         stylePityCount = 0;
         SFX.luckyPull();
       } else {
@@ -3860,7 +3896,7 @@
       updateLobbyUI();
       const fb = document.getElementById('spin-feedback');
       fb.style.color = st.color;
-      fb.textContent = `${isLucky ? '★ LUCKY STYLE: ' : 'ESTILO: '}${st.name} [${st.rarity}]!`;
+      fb.textContent = `${isLucky ? '★ ESTILO DA SORTE: ' : 'ESTILO: '}${st.name} [${st.rarity}]!`;
     }
 
     function performFlowRoll(isLucky) {
@@ -3873,17 +3909,17 @@
       let pool = byRarity('RARE');
 
       if (guaranteedHigh) {
-        pool = roll < 25 ? byRarity('MASTER CLASS') : byRarity('WORLD CLASS');
+        pool = roll < 25 ? byRarity('CLASSE MESTRA') : byRarity('CLASSE MUNDIAL');
       } else if (isLucky) {
-        if (roll < 12) pool = byRarity('MASTER CLASS');
-        else if (roll < 45) pool = byRarity('WORLD CLASS');
-        else if (roll < 80) pool = byRarity('MYTHIC');
-        else pool = byRarity('LEGENDARY');
+        if (roll < 12) pool = byRarity('CLASSE MESTRA');
+        else if (roll < 45) pool = byRarity('CLASSE MUNDIAL');
+        else if (roll < 80) pool = byRarity('MÍTICO');
+        else pool = byRarity('LENDÁRIO');
       } else {
-        if (roll < 1.5) pool = byRarity('MASTER CLASS');
-        else if (roll < 7) pool = byRarity('WORLD CLASS');
-        else if (roll < 22) pool = byRarity('MYTHIC');
-        else if (roll < 44) pool = byRarity('LEGENDARY');
+        if (roll < 1.5) pool = byRarity('CLASSE MESTRA');
+        else if (roll < 7) pool = byRarity('CLASSE MUNDIAL');
+        else if (roll < 22) pool = byRarity('MÍTICO');
+        else if (roll < 44) pool = byRarity('LENDÁRIO');
         else if (roll < 70) pool = byRarity('EPIC');
         else pool = byRarity('RARE');
       }
@@ -3893,7 +3929,7 @@
       currentFlowKey = chosen;
       const fl = FLOWS[chosen];
 
-      if (fl.rarity === 'MASTER CLASS' || fl.rarity === 'WORLD CLASS') {
+      if (fl.rarity === 'CLASSE MESTRA' || fl.rarity === 'CLASSE MUNDIAL') {
         flowPityCount = 0;
         SFX.luckyPull();
       } else {
@@ -3903,7 +3939,7 @@
       updateLobbyUI();
       const fb = document.getElementById('spin-feedback');
       fb.style.color = fl.color;
-      fb.textContent = `${isLucky ? '⚡ LUCKY FLOW: ' : 'FLOW OBTIDO: '}${fl.name} [${fl.rarity}]!`;
+      fb.textContent = `${isLucky ? '⚡ FLOW DA SORTE: ' : 'FLOW OBTIDO: '}${fl.name} [${fl.rarity}]!`;
     }
 
     function updateHUD() {
@@ -3916,8 +3952,8 @@
       if (u && u.style) {
         document.getElementById('slot1-name').textContent = u.style.s1 || 'SKILL 1';
         document.getElementById('slot2-name').textContent = u.style.s2 || 'SKILL 2';
-        document.getElementById('slot3-name').textContent = u.style.awkS1 || 'AWAKENING 1';
-        document.getElementById('slot4-name').textContent = u.style.awkS2 || 'AWAKENING 2';
+        document.getElementById('slot3-name').textContent = u.style.awkS1 || 'DESPERTAR 1';
+        document.getElementById('slot4-name').textContent = u.style.awkS2 || 'DESPERTAR 2';
       }
 
       document.getElementById('score-blue').textContent = state.scoreBlue;
