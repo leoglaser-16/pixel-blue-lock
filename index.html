@@ -818,10 +818,18 @@
         const step = musicStep % 16;
         musicNote(melody[step], now, beat * 0.82, 'sawtooth', 0.022);
         if (step % 2 === 0) musicNote(bass[(step / 2) % bass.length], now, beat * 1.65, 'triangle', 0.045);
+        // Camada harmônica e batida para dar sensação de trilha esportiva contínua.
+        const chords = [
+          [220, 261.63, 329.63], [196, 246.94, 293.66],
+          [174.61, 220, 261.63], [196, 246.94, 293.66]
+        ];
         if (step % 4 === 0) {
+          const chord = chords[Math.floor(step / 4) % chords.length];
+          chord.forEach((f, i) => musicNote(f, now, beat * 3.7, 'triangle', 0.012 - i * 0.002));
           musicNote(65.4, now, 0.12, 'sine', 0.055);
           musicNote(180, now + 0.01, 0.08, 'square', 0.012);
         }
+        if (step % 2 === 1) musicNote(92.5, now, 0.055, 'square', 0.009);
         musicStep++;
         musicTimer = setTimeout(musicLoop, beat * 1000);
       };
@@ -3981,6 +3989,12 @@
       document.getElementById('lobby-screen').style.display = 'flex';
       updateLobbyUI();
     }
+
+    // Inicia a trilha na primeira interação permitida pelo navegador.
+    // O evento é executado após um gesto real do jogador, evitando bloqueio de autoplay.
+    document.addEventListener('pointerdown', () => {
+      if (!SFX.isMusicPlaying()) SFX.startMusic();
+    }, { once: true, passive: true });
 
     // =========================================================================
     // 10. EVENTS & MAIN LOOP
