@@ -55,7 +55,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 14px 20px;
+      padding: 12px 18px;
       z-index: 20;
     }
 
@@ -64,49 +64,58 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 3px solid #1d4ed8;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
+      gap: 8px;
     }
 
     .title-box h1 {
-      font-size: clamp(13px, 2vw, 22px);
+      font-size: clamp(12px, 1.9vw, 20px);
       color: #38bdf8;
       text-shadow: 3px 3px 0 #020617, 0 0 16px rgba(56, 189, 248, 0.65);
       letter-spacing: 2px;
     }
 
     .title-box p {
-      font-size: 7.5px;
+      font-size: 7px;
       color: #93c5fd;
       margin-top: 4px;
     }
 
     .currencies {
       display: flex;
-      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
     }
 
     .currency-badge {
       background: #0f172a;
       border: 2px solid #38bdf8;
-      padding: 6px 10px;
-      font-size: 8.5px;
+      padding: 5px 8px;
+      font-size: 7.5px;
       color: #fde047;
-      box-shadow: 3px 3px 0 #020617;
+      box-shadow: 2px 2px 0 #020617;
     }
 
     .currency-badge.lucky {
       border-color: #f43f5e;
       color: #fda4af;
-      box-shadow: 3px 3px 0 #020617, 0 0 12px rgba(244, 63, 94, 0.35);
+      box-shadow: 2px 2px 0 #020617, 0 0 10px rgba(244, 63, 94, 0.35);
+    }
+
+    .currency-badge.flow-cur {
+      border-color: #c084fc;
+      color: #e879f9;
+      box-shadow: 2px 2px 0 #020617, 0 0 10px rgba(192, 132, 252, 0.35);
     }
 
     .lobby-main {
       display: grid;
-      grid-template-columns: 1fr 1.2fr 1.05fr;
-      gap: 12px;
+      grid-template-columns: 0.98fr 1.24fr 1.05fr;
+      gap: 10px;
       align-items: stretch;
       flex: 1;
-      margin: 10px 0;
+      margin: 8px 0;
       min-height: 0;
     }
 
@@ -114,7 +123,7 @@
       background: rgba(13, 20, 38, 0.95);
       border: 3px solid #2563eb;
       box-shadow: 4px 4px 0 #020617;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -122,11 +131,11 @@
     }
 
     .panel-title {
-      font-size: 9px;
+      font-size: 8.5px;
       color: #60a5fa;
       border-bottom: 2px solid #1e3a8a;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
       text-align: center;
     }
 
@@ -137,56 +146,94 @@
       align-items: center;
       justify-content: center;
       flex: 1;
+      gap: 4px;
     }
 
     #preview-canvas {
-      width: 144px;
-      height: 172px;
+      width: 132px;
+      height: 154px;
       border: 3px solid #38bdf8;
       background: #091124;
-      margin-bottom: 6px;
       box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
     }
 
     .rarity-tag {
-      font-size: 7.5px;
-      padding: 3px 7px;
-      margin-bottom: 4px;
+      font-size: 7px;
+      padding: 2px 6px;
       border: 2px solid currentColor;
       background: rgba(2, 6, 23, 0.8);
     }
 
     .style-name {
-      font-size: 10px;
+      font-size: 9.5px;
       color: #ffffff;
-      margin-bottom: 4px;
       text-align: center;
     }
 
     .style-desc {
-      font-size: 6.5px;
-      line-height: 1.4;
+      font-size: 6px;
+      line-height: 1.38;
       color: #cbd5e1;
       text-align: center;
-      margin-bottom: 5px;
     }
 
     .awk-skills-preview {
       width: 100%;
       background: #091124;
       border: 2px solid #f59e0b;
-      padding: 5px;
-      font-size: 6px;
-      line-height: 1.45;
+      padding: 4px;
+      font-size: 5.8px;
+      line-height: 1.4;
       color: #fde047;
       text-align: center;
+    }
+
+    .flow-equipped-preview {
+      width: 100%;
+      background: #170b29;
+      border: 2px solid #c084fc;
+      padding: 4px;
+      font-size: 5.8px;
+      line-height: 1.4;
+      color: #f0abfc;
+      text-align: center;
+    }
+
+    /* GACHA TABS (STYLE vs FLOW) */
+    .gacha-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .tab-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      padding: 6px 4px;
+      border: 2px solid #1e3a8a;
+      background: #091124;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .tab-btn.active.style-tab {
+      background: #1e3a8a;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .tab-btn.active.flow-tab {
+      background: #581c87;
+      border-color: #e879f9;
+      color: #ffffff;
     }
 
     /* SPIN & LUCKY SPIN */
     .spin-area {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .spin-buttons {
@@ -195,11 +242,17 @@
       gap: 7px;
     }
 
+    .match-mode-buttons {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 7px;
+    }
+
     .btn {
       font-family: 'Press Start 2P', monospace;
       border: 3px solid #020617;
-      padding: 9px 6px;
-      font-size: 8px;
+      padding: 8px 6px;
+      font-size: 7.5px;
       cursor: pointer;
       transition: transform 0.08s, filter 0.12s;
       text-transform: uppercase;
@@ -227,11 +280,31 @@
       border-color: #fde047;
     }
 
+    .btn-flow-spin {
+      background: #a855f7;
+      color: #ffffff;
+      border-color: #e879f9;
+    }
+
+    .btn-flow-lucky {
+      background: linear-gradient(135deg, #ec4899 0%, #7e22ce 50%, #38bdf8 100%);
+      color: #ffffff;
+      border-color: #f0abfc;
+    }
+
     .btn-play {
       background: #22c55e;
       color: #052e16;
-      font-size: 11px;
-      padding: 11px;
+      font-size: 8.5px;
+      padding: 9px 6px;
+    }
+
+    .btn-training {
+      background: #0284c7;
+      color: #f0f9ff;
+      border-color: #38bdf8;
+      font-size: 7.5px;
+      padding: 9px 6px;
     }
 
     .pity-bar-wrap {
@@ -241,7 +314,7 @@
     }
 
     .pity-label {
-      font-size: 6.5px;
+      font-size: 6.2px;
       color: #f472b6;
       display: flex;
       justify-content: space-between;
@@ -271,7 +344,7 @@
       border: 2px solid #3b82f6;
       color: #fff;
       font-family: 'Press Start 2P', monospace;
-      font-size: 7.5px;
+      font-size: 7px;
       padding: 6px;
       outline: none;
     }
@@ -280,14 +353,14 @@
       background: #3b82f6;
       color: #fff;
       padding: 6px 9px;
-      font-size: 7.5px;
+      font-size: 7px;
     }
 
     #spin-feedback {
-      font-size: 7px;
+      font-size: 6.8px;
       color: #fde047;
       text-align: center;
-      min-height: 20px;
+      min-height: 18px;
       line-height: 1.35;
     }
 
@@ -295,11 +368,11 @@
       background: #091124;
       border: 2px solid #1e3a8a;
       padding: 6px;
-      font-size: 6.3px;
-      line-height: 1.48;
+      font-size: 6px;
+      line-height: 1.45;
       color: #94a3b8;
       overflow-y: auto;
-      max-height: 105px;
+      max-height: 90px;
     }
 
     /* ROSTER SELECTOR (RIGHT PANEL) */
@@ -316,7 +389,7 @@
       background: #091124;
       border: 2px solid #1e293b;
       padding: 5px 4px;
-      font-size: 6.3px;
+      font-size: 6.1px;
       text-align: left;
       cursor: pointer;
       color: #e2e8f0;
@@ -334,12 +407,17 @@
       border-color: #fde047;
     }
 
+    .roster-item.flow-active {
+      background: #2e1065;
+      border-color: #f0abfc;
+    }
+
     .mini-controls {
       border-top: 2px solid #1e3a8a;
-      padding-top: 6px;
-      margin-top: 6px;
-      font-size: 6.2px;
-      line-height: 1.45;
+      padding-top: 5px;
+      margin-top: 5px;
+      font-size: 6px;
+      line-height: 1.42;
       color: #93c5fd;
     }
 
@@ -355,8 +433,14 @@
       z-index: 10;
     }
 
+    .top-hud-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
     .scoreboard {
-      align-self: center;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -376,6 +460,35 @@
       color: #fde047;
       border: 2px solid #475569;
     }
+
+    /* TRAINING CONTROLS BAR */
+    #training-controls {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 12, 28, 0.94);
+      border: 2px solid #38bdf8;
+      padding: 5px 8px;
+      box-shadow: 0 3px 0 #020617;
+    }
+
+    .tr-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 6.5px;
+      padding: 5px 7px;
+      border: 2px solid #020617;
+      cursor: pointer;
+      color: #fff;
+      background: #1e293b;
+    }
+
+    .tr-btn:hover { filter: brightness(1.18); }
+    .tr-btn.blue { background: #1d4ed8; border-color: #60a5fa; }
+    .tr-btn.red { background: #b91c1c; border-color: #f87171; }
+    .tr-btn.gk { background: #0e7490; border-color: #22d3ee; }
+    .tr-btn.clear { background: #334155; border-color: #94a3b8; }
+    .tr-btn.ball { background: #ca8a04; border-color: #fde047; color: #090d16; }
 
     .btn-lobby-back {
       pointer-events: auto;
@@ -401,8 +514,8 @@
     .gauges-row {
       display: flex;
       gap: 16px;
-      width: 460px;
-      max-width: 92%;
+      width: 500px;
+      max-width: 94%;
     }
 
     .gauge-wrap {
@@ -413,7 +526,7 @@
     }
 
     .gauge-label {
-      font-size: 7px;
+      font-size: 6.5px;
       margin-bottom: 3px;
       display: flex;
       justify-content: space-between;
@@ -510,7 +623,7 @@
 
     #banner-msg {
       position: absolute;
-      top: 22%;
+      top: 25%;
       left: 50%;
       transform: translate(-50%, -50%);
       font-size: clamp(16px, 2.5vw, 28px);
@@ -530,13 +643,26 @@
 
     <!-- IN-GAME HUD -->
     <div id="hud">
-      <div class="scoreboard">
-        <span class="team-blue">BLUE LOCK (5)</span>
-        <span class="score-num" id="score-blue">0</span>
-        <div class="timer-box" id="match-timer">03:00</div>
-        <span class="score-num" id="score-red">0</span>
-        <span class="team-red">U-20 / NEL (5)</span>
+      <div class="top-hud-stack">
+        <div class="scoreboard">
+          <span class="team-blue" id="hud-left-label">BLUE LOCK (5)</span>
+          <span class="score-num" id="score-blue">0</span>
+          <div class="timer-box" id="match-timer">03:00</div>
+          <span class="score-num" id="score-red">0</span>
+          <span class="team-red" id="hud-right-label">U-20 / NEL (5)</span>
+        </div>
+
+        <!-- TRAINING MODE SANDBOX CONTROLS -->
+        <div id="training-controls">
+          <span style="font-size:6.5px;color:#38bdf8;">∞ AWK/FLOW:</span>
+          <button class="tr-btn blue" id="btn-tr-blue">+BOT ALIADO</button>
+          <button class="tr-btn red" id="btn-tr-red">+BOT INIMIGO</button>
+          <button class="tr-btn gk" id="btn-tr-gk">+GOLEIRO</button>
+          <button class="tr-btn clear" id="btn-tr-clear">LIMPAR BOTS</button>
+          <button class="tr-btn ball" id="btn-tr-ball">PEGAR BOLA [B]</button>
+        </div>
       </div>
+
       <button class="btn-lobby-back" id="btn-back-lobby">LOBBY</button>
 
       <div id="banner-msg">GOAL!!</div>
@@ -548,7 +674,7 @@
             <div class="gauge-bar"><div class="gauge-fill-awk" id="awk-bar"></div></div>
           </div>
           <div class="gauge-wrap">
-            <div class="gauge-label"><span style="color:#e879f9">FLOW [T]</span><span id="flow-pct">0%</span></div>
+            <div class="gauge-label"><span style="color:#e879f9" id="hud-flow-name">FLOW [T]</span><span id="flow-pct">0%</span></div>
             <div class="gauge-bar"><div class="gauge-fill-flow" id="flow-bar"></div></div>
           </div>
         </div>
@@ -570,11 +696,13 @@
       <div class="lobby-header">
         <div class="title-box">
           <h1>PROJECT: EGOIST</h1>
-          <p>BLUE LOCK RIVALS // 5v5 BIG STADIUM & AWAKENING SKILLS</p>
+          <p>BLUE LOCK RIVALS // STYLES + FLOW GACHA & 5v5 ARENA</p>
         </div>
         <div class="currencies">
           <div class="currency-badge">SPINS: <span id="spin-count">5</span></div>
-          <div class="currency-badge lucky">LUCKY SPINS: <span id="lucky-count">3</span></div>
+          <div class="currency-badge lucky">LUCKY: <span id="lucky-count">3</span></div>
+          <div class="currency-badge flow-cur">FLOW SPINS: <span id="flow-spin-count">5</span></div>
+          <div class="currency-badge flow-cur">LUCKY FLOW: <span id="lucky-flow-count">3</span></div>
         </div>
       </div>
 
@@ -590,12 +718,22 @@
             <div class="awk-skills-preview" id="ui-awk-skills">
               ★ DESPERTAR [G]:<br>[3] FLOW DIRECT | [4] EGOIST STRIKE
             </div>
+            <div class="flow-equipped-preview" id="ui-flow-equipped">
+              ⚡ FLOW EQUIPADO: PUZZLE [RARE]<br>+10% Velocidade | +10% Força de Chute
+            </div>
           </div>
         </div>
 
-        <!-- CENTER: SPIN & LUCKY SPIN -->
+        <!-- CENTER: STYLE GACHA & FLOW GACHA -->
         <div class="panel">
-          <div class="panel-title">RIVALS STYLE GACHA</div>
+          <div>
+            <div class="panel-title">RIVALS STYLE & FLOW GACHA</div>
+            <div class="gacha-tabs">
+              <button class="tab-btn active style-tab" id="tab-styles">ESTILOS (35)</button>
+              <button class="tab-btn flow-tab" id="tab-flows">⚡ FLOWS (16)</button>
+            </div>
+          </div>
+
           <div class="spin-area">
             <div class="spin-buttons">
               <button class="btn btn-spin" id="btn-spin">NORMAL SPIN<br>(1 SPIN)</button>
@@ -604,38 +742,36 @@
 
             <div class="pity-bar-wrap">
               <div class="pity-label">
-                <span>WORLD CLASS+ PITY</span>
+                <span id="pity-label-text">WORLD CLASS+ PITY</span>
                 <span id="pity-text">0 / 10</span>
               </div>
               <div class="pity-track"><div class="pity-fill" id="pity-fill"></div></div>
             </div>
 
-            <div id="spin-feedback">Gire ou clique num estilo desbloqueado à direita!</div>
+            <div id="spin-feedback">Alterne entre ESTILOS e FLOWS para girar e equipar!</div>
 
-            <div class="odds-box">
-              <div><span style="color:#fbbf24">MASTER CLASS:</span> Loki, Lavinho, Snuffy</div>
-              <div><span style="color:#f43f5e">WORLD CLASS:</span> Kaiser, Sae, Don Lorenzo, Bunny, NEL Isagi, NEL Rin, NEL Nagi, NEL Shidou, NEL King, NEL Aiku, NEL Bachira, NEL Chigiri, NEL Reo</div>
-              <div><span style="color:#c084fc">MYTHIC:</span> Rin, Shidou, Charles, Ness, Yukimiya, Reo, Niko, Karasu</div>
-              <div><span style="color:#facc15">LEGENDARY:</span> King (Barou), Nagi, Aiku, Kunigami, Zantetsu, Kiyora</div>
-              <div><span style="color:#38bdf8">EPIC / RARE:</span> Bachira, Otoya, Hiori, Sendou, Isagi, Chigiri, Kurona, Raichi, Gagamaru, Igaguri</div>
-            </div>
+            <div class="odds-box" id="odds-box"></div>
 
             <div class="code-row">
               <input type="text" id="code-input" class="code-input" placeholder="CÓDIGO..." />
               <button class="btn btn-code" id="btn-redeem">OK</button>
             </div>
-            <div style="font-size:6.2px;color:#93c5fd;text-align:center;">Códigos: LUCKY2026, MASTERLOKI, NELUPDATE</div>
+            <div style="font-size:6px;color:#93c5fd;text-align:center;">Códigos: LUCKY2026, FLOWGOD, MASTERLOKI, NELUPDATE</div>
           </div>
-          <button class="btn btn-play" id="btn-play">ENTER MATCH 5v5</button>
+
+          <div class="match-mode-buttons">
+            <button class="btn btn-play" id="btn-play">MATCH 5v5</button>
+            <button class="btn btn-training" id="btn-training">TREINO (∞ AWK)</button>
+          </div>
         </div>
 
-        <!-- RIGHT: ALL RIVALS STYLES ROSTER -->
+        <!-- RIGHT: UNLOCKED STYLES / FLOWS ROSTER -->
         <div class="panel">
-          <div class="panel-title">ESTILOS RIVALS (<span id="unlocked-count">1</span>/35)</div>
+          <div class="panel-title" id="roster-panel-title">ESTILOS RIVALS (<span id="unlocked-count">1</span>/35)</div>
           <div class="roster-grid" id="roster-grid"></div>
           <div class="mini-controls">
             <strong>WASD:</strong> Mover | <strong>M1/M2:</strong> Chutar/Passe | <strong>1/2:</strong> Base<br>
-            <strong>G:</strong> Despertar | <strong>3/4:</strong> Skills Exclusivas do Despertar!
+            <strong>G:</strong> Despertar [3/4] | <strong>T:</strong> Ativar Flow Equipado!
           </div>
         </div>
       </div>
@@ -1076,11 +1212,98 @@
     };
 
     // =========================================================================
+    // 2B. BLUE LOCK RIVALS FLOWS DATABASE (16 FLOWS WITH PASSIVE BUFFS & AURAS)
+    // =========================================================================
+    const FLOWS = {
+      godspeed_flow: {
+        id: 'godspeed_flow', name: 'GODSPEED', rarity: 'MASTER CLASS', color: '#fbbf24', aura: '#38bdf8',
+        speedMult: 1.32, powerMult: 1.24, awkGainMult: 1.45, cdMult: 0.72,
+        buffText: '+32% Vel | +24% Chute | -28% Cooldown'
+      },
+      soul_harvester: {
+        id: 'soul_harvester', name: 'SOUL HARVESTER', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#a855f7',
+        speedMult: 1.24, powerMult: 1.26, awkGainMult: 1.50, cdMult: 0.78,
+        buffText: '+24% Vel | +26% Chute | +50% Carga Awk'
+      },
+      emperor_flow: {
+        id: 'emperor_flow', name: 'EMPEROR', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#3b82f6',
+        speedMult: 1.20, powerMult: 1.32, awkGainMult: 1.35, cdMult: 0.80,
+        buffText: '+20% Vel | +32% Chute | -20% Cooldown'
+      },
+      destroyer_flow: {
+        id: 'destroyer_flow', name: 'DESTROYER', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#14b8a6',
+        speedMult: 1.22, powerMult: 1.30, awkGainMult: 1.35, cdMult: 0.80,
+        buffText: '+22% Vel | +30% Chute | +35% Carga Awk'
+      },
+      demon_king_flow: {
+        id: 'demon_king_flow', name: 'DEMON KING', rarity: 'WORLD CLASS', color: '#f43f5e', aura: '#0ea5e9',
+        speedMult: 1.25, powerMult: 1.25, awkGainMult: 1.45, cdMult: 0.75,
+        buffText: '+25% Vel | +25% Chute | -25% Cooldown'
+      },
+      prodigy_flow: {
+        id: 'prodigy_flow', name: 'PRODIGY', rarity: 'MYTHIC', color: '#c084fc', aura: '#fb7185',
+        speedMult: 1.20, powerMult: 1.20, awkGainMult: 1.30, cdMult: 0.82,
+        buffText: '+20% Vel | +20% Chute | -18% Cooldown'
+      },
+      dribbler_flow: {
+        id: 'dribbler_flow', name: 'DRIBBLER', rarity: 'MYTHIC', color: '#c084fc', aura: '#facc15',
+        speedMult: 1.26, powerMult: 1.15, awkGainMult: 1.30, cdMult: 0.82,
+        buffText: '+26% Vel | +15% Chute | -18% Cooldown'
+      },
+      awakened_genius: {
+        id: 'awakened_genius', name: 'AWAKENED GENIUS', rarity: 'MYTHIC', color: '#c084fc', aura: '#e879f9',
+        speedMult: 1.18, powerMult: 1.22, awkGainMult: 1.40, cdMult: 0.80,
+        buffText: '+18% Vel | +22% Chute | +40% Carga Awk'
+      },
+      snake_flow: {
+        id: 'snake_flow', name: 'SNAKE', rarity: 'MYTHIC', color: '#c084fc', aura: '#22c55e',
+        speedMult: 1.21, powerMult: 1.19, awkGainMult: 1.35, cdMult: 0.82,
+        buffText: '+21% Vel | +19% Chute | +35% Carga Awk'
+      },
+      wild_card_flow: {
+        id: 'wild_card_flow', name: 'WILD CARD', rarity: 'LEGENDARY', color: '#facc15', aura: '#f97316',
+        speedMult: 1.16, powerMult: 1.24, awkGainMult: 1.20, cdMult: 0.88,
+        buffText: '+16% Vel | +24% Chute | -12% Cooldown'
+      },
+      trap_flow: {
+        id: 'trap_flow', name: 'TRAP', rarity: 'LEGENDARY', color: '#facc15', aura: '#e2e8f0',
+        speedMult: 1.15, powerMult: 1.20, awkGainMult: 1.25, cdMult: 0.86,
+        buffText: '+15% Vel | +20% Chute | +25% Carga Awk'
+      },
+      chameleon_flow: {
+        id: 'chameleon_flow', name: 'CHAMELEON', rarity: 'LEGENDARY', color: '#facc15', aura: '#a855f7',
+        speedMult: 1.18, powerMult: 1.18, awkGainMult: 1.25, cdMult: 0.85,
+        buffText: '+18% Vel | +18% Chute | -15% Cooldown'
+      },
+      crow_flow: {
+        id: 'crow_flow', name: 'CROW', rarity: 'EPIC', color: '#38bdf8', aura: '#64748b',
+        speedMult: 1.15, powerMult: 1.14, awkGainMult: 1.20, cdMult: 0.90,
+        buffText: '+15% Vel | +14% Chute | +20% Carga Awk'
+      },
+      monster_flow: {
+        id: 'monster_flow', name: 'MONSTER', rarity: 'EPIC', color: '#38bdf8', aura: '#eab308',
+        speedMult: 1.18, powerMult: 1.12, awkGainMult: 1.18, cdMult: 0.90,
+        buffText: '+18% Vel | +12% Chute | -10% Cooldown'
+      },
+      lightning_flow: {
+        id: 'lightning_flow', name: 'LIGHTNING', rarity: 'RARE', color: '#94a3b8', aura: '#38bdf8',
+        speedMult: 1.14, powerMult: 1.10, awkGainMult: 1.12, cdMult: 0.94,
+        buffText: '+14% Vel | +10% Chute | +12% Carga Awk'
+      },
+      puzzle_flow: {
+        id: 'puzzle_flow', name: 'PUZZLE', rarity: 'RARE', color: '#94a3b8', aura: '#38bdf8',
+        speedMult: 1.12, powerMult: 1.12, awkGainMult: 1.15, cdMult: 0.93,
+        buffText: '+12% Vel | +12% Chute | +15% Carga Awk'
+      }
+    };
+
+    // =========================================================================
     // 3. CHIBI ANIME PIXEL ART RENDERER
     // =========================================================================
     function drawChibiPlayer(ctx, x, y, opts) {
       const {
         style = STYLES.isagi,
+        flowData = FLOWS.puzzle_flow,
         team = 'blue',
         dir = 1,
         walkFrame = 0,
@@ -1102,11 +1325,14 @@
       if (awakened || flow) {
         const t = performance.now() * 0.015;
         const pulse = Math.sin(t) * 2.5;
-        ctx.strokeStyle = flow ? '#e879f9' : style.aura;
+        const activeAura = flow ? flowData.aura : style.aura;
+        ctx.strokeStyle = activeAura;
         ctx.lineWidth = 2;
         ctx.strokeRect(-16 - pulse / 2, -36 - pulse / 2, 32 + pulse, 62 + pulse);
-        ctx.fillStyle = flow ? 'rgba(232, 121, 249, 0.16)' : 'rgba(56, 189, 248, 0.16)';
+        ctx.fillStyle = activeAura;
+        ctx.globalAlpha = 0.16;
         ctx.fillRect(-15, -35, 30, 60);
+        ctx.globalAlpha = 1;
       }
 
       if (stunned) ctx.rotate(dir * 0.35);
@@ -1217,7 +1443,7 @@
       ctx.fillRect(-9, -15, 3, 1);
       ctx.fillRect(7, -15, 3, 1);
 
-      const eyeCol = (awakened || flow) ? '#38bdf8' : style.eyeColor;
+      const eyeCol = flow ? flowData.aura : (awakened ? '#38bdf8' : style.eyeColor);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(-8, -19, 6, 5);
       ctx.fillStyle = outline;
@@ -1368,11 +1594,21 @@
     const previewCanvas = document.getElementById('preview-canvas');
     const pCtx = previewCanvas.getContext('2d');
 
+    // LOBBY STATE (STYLES + FLOWS)
+    let activeGachaTab = 'styles'; // 'styles' | 'flows'
     let currentStyleKey = 'isagi';
+    let currentFlowKey = 'puzzle_flow';
     const unlockedStyles = new Set(['isagi']);
+    const unlockedFlows = new Set(['puzzle_flow']);
+
     let spins = 5;
     let luckySpins = 3;
-    let pityCount = 0;
+    let stylePityCount = 0;
+
+    let flowSpins = 5;
+    let luckyFlowSpins = 3;
+    let flowPityCount = 0;
+
     const redeemedCodes = new Set();
     let inMatch = false;
 
@@ -1380,6 +1616,7 @@
     const mouse = { screenX: 480, screenY: 270, x: 750, y: 420, downL: false, charge: 0 };
 
     const state = {
+      mode: 'match',
       scoreBlue: 0,
       scoreRed: 0,
       timeLeft: 180,
@@ -1405,41 +1642,59 @@
     };
 
     // =========================================================================
-    // 5. 5v5 ROSTER CREATION (5 BLUE LOCK vs 5 U-20 / NEL)
+    // 5. ROSTER CREATION (5v5 MATCH OR SOLO SANDBOX TRAINING)
     // =========================================================================
+    function makeUserPlayer(st) {
+      const isTraining = state.mode === 'training';
+      const fl = FLOWS[currentFlowKey];
+      return {
+        id: 'user', isUser: true, team: 'blue', role: 'striker',
+        style: st, flowStyle: fl,
+        x: 640, y: 420, vx: 0, vy: 0, dir: 1,
+        walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+        awk: isTraining ? 100 : 0,
+        flow: isTraining ? 100 : 0,
+        awakened: isTraining,
+        flowActive: isTraining,
+        homeX: 780, homeY: 420,
+        cd: { s1: 0, s2: 0, s3: 0, s4: 0, q: 0, spc: 0, e: 0 }
+      };
+    }
+
     function createPlayers() {
       const st = STYLES[currentStyleKey];
+      if (state.mode === 'training') {
+        state.players = [makeUserPlayer(st)];
+        return;
+      }
+
       state.players = [
-        // --- BLUE TEAM (5 PLAYERS) ---
-        {
-          id: 'user', isUser: true, team: 'blue', role: 'striker',
-          style: st, x: 640, y: 420, vx: 0, vy: 0, dir: 1,
-          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
-          awk: 0, flow: 0, awakened: false, flowActive: false,
-          homeX: 780, homeY: 420,
-          cd: { s1: 0, s2: 0, s3: 0, s4: 0, q: 0, spc: 0, e: 0 }
-        },
+        makeUserPlayer(st),
         {
           id: 'b_lw', isUser: false, team: 'blue', role: 'leftWing',
-          style: STYLES.nel_chigiri, x: 560, y: 200, vx: 0, vy: 0, dir: 1,
+          style: STYLES.nel_chigiri, flowStyle: FLOWS.godspeed_flow,
+          x: 560, y: 200, vx: 0, vy: 0, dir: 1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 840, homeY: 190
         },
         {
           id: 'b_rw', isUser: false, team: 'blue', role: 'rightWing',
-          style: STYLES.nel_bachira, x: 560, y: 640, vx: 0, vy: 0, dir: 1,
+          style: STYLES.nel_bachira, flowStyle: FLOWS.monster_flow,
+          x: 560, y: 640, vx: 0, vy: 0, dir: 1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 840, homeY: 650
         },
         {
           id: 'b_def', isUser: false, team: 'blue', role: 'defender',
-          style: STYLES.nel_aiku, x: 380, y: 420, vx: 0, vy: 0, dir: 1,
+          style: STYLES.nel_aiku, flowStyle: FLOWS.snake_flow,
+          x: 380, y: 420, vx: 0, vy: 0, dir: 1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 420, homeY: 420
         },
         {
           id: 'b_gk', isUser: false, isGK: true, team: 'blue', role: 'gk',
-          style: STYLES.gagamaru, x: 112, y: 420, vx: 0, vy: 0, dir: 1,
+          style: STYLES.gagamaru, flowStyle: FLOWS.puzzle_flow,
+          x: 112, y: 420, vx: 0, vy: 0, dir: 1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 112, homeY: 420
         },
@@ -1447,40 +1702,156 @@
         // --- RED TEAM (5 PLAYERS) ---
         {
           id: 'r_st', isUser: false, team: 'red', role: 'striker',
-          style: STYLES.nel_rin, x: 860, y: 420, vx: 0, vy: 0, dir: -1,
+          style: STYLES.nel_rin, flowStyle: FLOWS.destroyer_flow,
+          x: 860, y: 420, vx: 0, vy: 0, dir: -1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 720, homeY: 420
         },
         {
           id: 'r_lw', isUser: false, team: 'red', role: 'leftWing',
-          style: STYLES.loki, x: 940, y: 200, vx: 0, vy: 0, dir: -1,
+          style: STYLES.loki, flowStyle: FLOWS.godspeed_flow,
+          x: 940, y: 200, vx: 0, vy: 0, dir: -1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 660, homeY: 190
         },
         {
           id: 'r_rw', isUser: false, team: 'red', role: 'rightWing',
-          style: STYLES.kaiser, x: 940, y: 640, vx: 0, vy: 0, dir: -1,
+          style: STYLES.kaiser, flowStyle: FLOWS.emperor_flow,
+          x: 940, y: 640, vx: 0, vy: 0, dir: -1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 660, homeY: 650
         },
         {
           id: 'r_def', isUser: false, team: 'red', role: 'defender',
-          style: STYLES.lorenzo, x: 1120, y: 420, vx: 0, vy: 0, dir: -1,
+          style: STYLES.lorenzo, flowStyle: FLOWS.soul_harvester,
+          x: 1120, y: 420, vx: 0, vy: 0, dir: -1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 1080, homeY: 420
         },
         {
           id: 'r_gk', isUser: false, isGK: true, team: 'red', role: 'gk',
-          style: STYLES.gagamaru, x: 1388, y: 420, vx: 0, vy: 0, dir: -1,
+          style: STYLES.gagamaru, flowStyle: FLOWS.puzzle_flow,
+          x: 1388, y: 420, vx: 0, vy: 0, dir: -1,
           walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
           homeX: 1388, homeY: 420
         }
       ];
     }
 
-    function resetPositions(kickoffTeam = 'blue') {
-      createPlayers();
+    // TRAINING SANDBOX BOT SPAWNERS
+    const BOT_POOL = [
+      STYLES.nel_rin, STYLES.kaiser, STYLES.loki, STYLES.sae,
+      STYLES.nel_chigiri, STYLES.nel_bachira, STYLES.nel_nagi,
+      STYLES.nel_shidou, STYLES.nel_king, STYLES.nel_aiku, STYLES.lorenzo
+    ];
+
+    function spawnTrainingBot(team, isGK = false) {
+      if (state.mode !== 'training') return;
+
+      if (isGK) {
+        const existingGK = state.players.find(p => p.isGK && p.team === 'red');
+        if (existingGK) {
+          showBanner('GOLEIRO JÁ ESTÁ NO GOL!', '#22d3ee');
+          return;
+        }
+        state.players.push({
+          id: 'tr_gk_' + Date.now(), isUser: false, isGK: true, team: 'red', role: 'gk',
+          style: STYLES.gagamaru, flowStyle: FLOWS.puzzle_flow,
+          x: 1388, y: 420, vx: 0, vy: 0, dir: -1,
+          walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+          homeX: 1388, homeY: 420
+        });
+        spawnParticles(1388, 420, '#22d3ee', 16);
+        showBanner('+ GOLEIRO GAGAMARU!', '#22d3ee');
+        return;
+      }
+
+      const teamCount = state.players.filter(p => !p.isUser && !p.isGK && p.team === team).length;
+      if (teamCount >= 5) {
+        showBanner('MÁXIMO DE 5 BOTS POR TIME!', '#f87171');
+        return;
+      }
+
+      const roles = ['striker', 'leftWing', 'rightWing', 'defender'];
+      const role = roles[teamCount % roles.length];
+      const randomStyle = BOT_POOL[Math.floor(Math.random() * BOT_POOL.length)];
+      const spawnX = team === 'blue' ? 560 + Math.random() * 140 : 880 + Math.random() * 240;
+      const spawnY = 170 + Math.random() * 500;
+
+      state.players.push({
+        id: 'tr_bot_' + Date.now() + '_' + Math.random(),
+        isUser: false,
+        team,
+        role,
+        style: randomStyle,
+        flowStyle: FLOWS.prodigy_flow,
+        x: spawnX,
+        y: spawnY,
+        vx: 0,
+        vy: 0,
+        dir: team === 'blue' ? 1 : -1,
+        walkFrame: 0,
+        kickTimer: 0,
+        stunTimer: 0,
+        aiActionTimer: 0,
+        homeX: team === 'blue' ? 780 : 950,
+        homeY: spawnY
+      });
+
+      spawnParticles(spawnX, spawnY, team === 'blue' ? '#38bdf8' : '#f87171', 16);
+      showBanner(
+        `+ BOT ${team === 'blue' ? 'ALIADO' : 'INIMIGO'}: ${randomStyle.name}`,
+        team === 'blue' ? '#38bdf8' : '#f87171'
+      );
+    }
+
+    function clearTrainingBots() {
+      if (state.mode !== 'training') return;
+      const u = getUser();
+      state.players = [u];
+      spawnParticles(u.x, u.y, '#94a3b8', 14);
+      showBanner('BOTS REMOVIDOS (MODO SOLO)', '#94a3b8');
+    }
+
+    function recallBallToUser() {
+      const u = getUser();
       const b = state.ball;
+      b.owner = u;
+      b.x = u.x + u.dir * 12;
+      b.y = u.y + 16;
+      b.z = 0;
+      b.vx = 0; b.vy = 0; b.vz = 0; b.curve = 0;
+      SFX.flick();
+      spawnParticles(u.x, u.y, '#fde047', 12);
+    }
+
+    function resetPositions(kickoffTeam = 'blue') {
+      const b = state.ball;
+      if (state.mode === 'training') {
+        const u = getUser();
+        u.x = 640;
+        u.y = 420;
+        u.vx = 0;
+        u.vy = 0;
+        u.dir = 1;
+        state.players.forEach(p => {
+          if (!p.isUser) {
+            p.x = p.homeX;
+            p.y = p.homeY;
+            p.vx = 0;
+            p.vy = 0;
+            p.stunTimer = 0;
+          }
+        });
+        b.x = u.x + 12;
+        b.y = u.y + 16;
+        b.z = 0;
+        b.vx = 0; b.vy = 0; b.vz = 0; b.curve = 0; b.trail = [];
+        b.owner = u;
+        return;
+      }
+
+      createPlayers();
       b.x = WORLD.centerX;
       b.y = WORLD.centerY;
       b.z = 0;
@@ -1514,10 +1885,21 @@
     }
 
     // =========================================================================
-    // 6. USER ACTIONS, BASE SKILLS & AWAKENING-ONLY SKILLS ([3] & [4])
+    // 6. USER ACTIONS, BASE SKILLS, FLOW BUFFS & AWAKENING SKILLS ([3] & [4])
     // =========================================================================
     function getUser() {
       return state.players[0];
+    }
+
+    function getCooldownMult(u) {
+      const baseTraining = state.mode === 'training' ? 0.22 : 1;
+      const flowCd = u.flowActive ? u.flowStyle.cdMult : 1;
+      return baseTraining * flowCd;
+    }
+
+    function addUserAwk(u, amount) {
+      const mult = u.flowActive ? u.flowStyle.awkGainMult : 1;
+      u.awk = Math.min(100, u.awk + amount * mult);
     }
 
     function aimAngleFromUser(u) {
@@ -1535,7 +1917,8 @@
 
       const airborne = b.z > 6 && b.owner !== u;
       const ang = customAngle !== null ? customAngle : aimAngleFromUser(u);
-      const mult = (u.awakened ? 1.2 : 1) * (u.flowActive ? 1.15 : 1) * u.style.power * powerMult;
+      const flowPow = u.flowActive ? u.flowStyle.powerMult : 1;
+      const mult = (u.awakened ? 1.2 : 1) * flowPow * u.style.power * powerMult;
       const spd = (airborne || isVolley) ? 590 * mult : 465 * mult;
 
       b.owner = null;
@@ -1550,12 +1933,12 @@
         SFX.volley();
         state.hitstop = 0.06;
         state.shake = 8;
-        u.awk = Math.min(100, u.awk + 18);
-        spawnParticles(b.x, b.y - b.z, u.style.color, 18);
+        addUserAwk(u, 18);
+        spawnParticles(b.x, b.y - b.z, u.flowActive ? u.flowStyle.aura : u.style.color, 18);
         showBanner(label, u.style.color);
       } else {
         SFX.kick();
-        u.awk = Math.min(100, u.awk + 8);
+        addUserAwk(u, 8);
         spawnParticles(b.x, b.y, '#ffffff', 8);
       }
     }
@@ -1591,7 +1974,7 @@
       const u = getUser();
       const b = state.ball;
       if (u.cd.spc > 0 || b.owner !== u) return;
-      u.cd.spc = 2.8;
+      u.cd.spc = 2.8 * getCooldownMult(u);
       b.owner = null;
       b.vx = u.dir * 105;
       b.vy = (Math.random() - 0.5) * 30;
@@ -1604,7 +1987,7 @@
       const u = getUser();
       const b = state.ball;
       if (u.cd.q > 0 || b.owner !== u) return;
-      u.cd.q = 4.2;
+      u.cd.q = 4.2 * getCooldownMult(u);
       const ang = aimAngleFromUser(u);
       u.x += Math.cos(ang) * 54;
       u.y += Math.sin(ang) * 54;
@@ -1614,7 +1997,7 @@
       state.players.forEach(p => {
         if (p.team === 'red' && Math.hypot(p.x - u.x, p.y - u.y) < 68) {
           p.stunTimer = 1.6;
-          u.awk = Math.min(100, u.awk + 15);
+          addUserAwk(u, 15);
           showBanner('ANKLE BREAKER!', '#facc15');
         }
       });
@@ -1624,7 +2007,7 @@
       const u = getUser();
       const b = state.ball;
       if (u.cd.e > 0 || b.owner === u) return;
-      u.cd.e = 3.2;
+      u.cd.e = 3.2 * getCooldownMult(u);
       const ang = aimAngleFromUser(u);
       u.vx = Math.cos(ang) * 380;
       u.vy = Math.sin(ang) * 380;
@@ -1634,7 +2017,7 @@
       if (b.owner && b.owner.team === 'red' && Math.hypot(b.owner.x - u.x, b.owner.y - u.y) < 52) {
         b.owner.stunTimer = 1.1;
         b.owner = u;
-        u.awk = Math.min(100, u.awk + 14);
+        addUserAwk(u, 14);
         showBanner('STEAL!', '#4ade80');
       }
     }
@@ -1643,7 +2026,7 @@
       const u = getUser();
       const b = state.ball;
       if (u.cd.s1 > 0) return;
-      u.cd.s1 = 6.0;
+      u.cd.s1 = 6.0 * getCooldownMult(u);
       const st = u.style;
       const ang = aimAngleFromUser(u);
 
@@ -1696,13 +2079,13 @@
     function useSkill2() {
       const u = getUser();
       if (u.cd.s2 > 0) return;
-      u.cd.s2 = 7.0;
+      u.cd.s2 = 7.0 * getCooldownMult(u);
       const st = u.style;
       const ang = aimAngleFromUser(u);
 
       if (st.arch === 'vision' || st.id === 'kaiser' || st.id === 'nel_isagi') {
         u.flow = Math.min(100, u.flow + 38);
-        u.awk = Math.min(100, u.awk + 22);
+        addUserAwk(u, 22);
         SFX.dribble();
         spawnParticles(u.x, u.y, st.color, 18);
         showBanner(st.s2 + '!', st.color);
@@ -1731,7 +2114,7 @@
       const ang = aimAngleFromUser(u);
       const b = state.ball;
 
-      u.cd[cdKey] = 5.5;
+      u.cd[cdKey] = 5.5 * getCooldownMult(u);
       SFX.ultimate();
       state.shake = 13;
       state.hitstop = 0.06;
@@ -1778,7 +2161,7 @@
           spawnParticles(u.x, u.y, st.color, 28);
           showBanner('★ ' + skillName + '!! ★', st.color);
         } else {
-          u.cd[cdKey] = 1.5;
+          u.cd[cdKey] = 0.8;
           showBanner('BOLA MUITO LONGE!', '#f87171');
         }
 
@@ -1788,7 +2171,7 @@
           b.z = 24;
           shootBall(1.58, ang, 0, true, '★ ' + skillName + '!! ★');
         } else {
-          u.cd[cdKey] = 1.5;
+          u.cd[cdKey] = 0.8;
           showBanner('APROXIME-SE DA BOLA!', '#f87171');
         }
 
@@ -1798,7 +2181,7 @@
           const curveDir = u.y > WORLD.centerY ? -440 : 440;
           shootBall(1.52, ang + (curveDir > 0 ? -0.28 : 0.28), curveDir, true, '★ ' + skillName + '!! ★');
         } else {
-          u.cd[cdKey] = 1.5;
+          u.cd[cdKey] = 0.8;
           showBanner('APROXIME-SE DA BOLA!', '#f87171');
         }
 
@@ -1808,7 +2191,7 @@
           shootBall(1.75, ang, 0, true, '★ ' + skillName + '!! ★');
           state.shake = 16;
         } else {
-          u.cd[cdKey] = 1.5;
+          u.cd[cdKey] = 0.8;
           showBanner('APROXIME-SE DA BOLA!', '#f87171');
         }
       }
@@ -1816,6 +2199,21 @@
 
     function triggerAwakening() {
       const u = getUser();
+      if (state.mode === 'training') {
+        u.awk = 100;
+        u.awakened = true;
+        u.cd.s3 = 0;
+        u.cd.s4 = 0;
+        state.cutInDuration = 0.95;
+        state.cutInTimer = 0.95;
+        state.cutInColor = u.style.color;
+        state.cutInTitle = u.style.name + ' // INFINITE AWK';
+        state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
+        SFX.awaken();
+        spawnParticles(u.x, u.y, u.style.color, 30);
+        return;
+      }
+
       if (u.awk < 100 || u.awakened) return;
       u.awakened = true;
       u.awk = 100;
@@ -1832,16 +2230,30 @@
 
     function triggerFlow() {
       const u = getUser();
+      const fl = u.flowStyle;
+      if (state.mode === 'training') {
+        u.flow = 100;
+        u.flowActive = true;
+        state.cutInDuration = 0.85;
+        state.cutInTimer = 0.85;
+        state.cutInColor = fl.aura;
+        state.cutInTitle = `${fl.name} FLOW // INFINITE`;
+        state.cutInSub = fl.buffText;
+        SFX.awaken();
+        spawnParticles(u.x, u.y, fl.aura, 26);
+        return;
+      }
+
       if (u.flow < 100 || u.flowActive) return;
       u.flowActive = true;
       u.flow = 100;
       state.cutInDuration = 0.85;
       state.cutInTimer = 0.85;
-      state.cutInColor = '#e879f9';
-      state.cutInTitle = u.style.name + ' // FLOW STATE';
-      state.cutInSub = 'MAXIMUM EGO & REFLEX OVERDRIVE';
+      state.cutInColor = fl.aura;
+      state.cutInTitle = `${fl.name} FLOW // ACTIVATED`;
+      state.cutInSub = fl.buffText;
       SFX.awaken();
-      spawnParticles(u.x, u.y, '#e879f9', 26);
+      spawnParticles(u.x, u.y, fl.aura, 26);
     }
 
     // =========================================================================
@@ -1862,36 +2274,50 @@
 
       if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 35);
 
-      state.timeLeft -= dt;
-      if (state.timeLeft <= 0) {
-        state.timeLeft = 0;
-        const won = state.scoreBlue >= state.scoreRed;
-        spins += won ? 2 : 1;
-        if (won) luckySpins += 1;
-        updateLobbyUI();
-        showBanner(won ? 'VICTORY! +2 SPINS & +1 LUCKY!' : 'FULL TIME! +1 SPIN', '#fde047');
-        SFX.whistle();
-        setTimeout(() => exitToLobby(), 2200);
-        inMatch = false;
-        return;
+      if (state.mode === 'match') {
+        state.timeLeft -= dt;
+        if (state.timeLeft <= 0) {
+          state.timeLeft = 0;
+          const won = state.scoreBlue >= state.scoreRed;
+          spins += won ? 2 : 1;
+          flowSpins += won ? 2 : 1;
+          if (won) {
+            luckySpins += 1;
+            luckyFlowSpins += 1;
+          }
+          updateLobbyUI();
+          showBanner(won ? 'VICTORY! +2 SPINS & +2 FLOW SPINS!' : 'FULL TIME! +1 SPIN & +1 FLOW SPIN', '#fde047');
+          SFX.whistle();
+          setTimeout(() => exitToLobby(), 2200);
+          inMatch = false;
+          return;
+        }
       }
 
       const u = getUser();
       Object.keys(u.cd).forEach(k => {
         if (u.cd[k] > 0) u.cd[k] = Math.max(0, u.cd[k] - dt);
       });
-      u.flow = Math.min(100, u.flow + dt * 3.2);
-      if (u.awakened) {
-        u.awk -= dt * 5.2;
-        if (u.awk <= 0) {
-          u.awk = 0;
-          u.awakened = false;
-          showBanner('AWAKENING ENDED', '#94a3b8');
+
+      if (state.mode === 'training') {
+        u.awk = 100;
+        u.flow = 100;
+        u.awakened = true;
+        u.flowActive = true;
+      } else {
+        u.flow = Math.min(100, u.flow + dt * 3.2);
+        if (u.awakened) {
+          u.awk -= dt * 5.2;
+          if (u.awk <= 0) {
+            u.awk = 0;
+            u.awakened = false;
+            showBanner('AWAKENING ENDED', '#94a3b8');
+          }
         }
-      }
-      if (u.flowActive) {
-        u.flow -= dt * 8.5;
-        if (u.flow <= 0) { u.flow = 0; u.flowActive = false; }
+        if (u.flowActive) {
+          u.flow -= dt * 8.0;
+          if (u.flow <= 0) { u.flow = 0; u.flowActive = false; }
+        }
       }
 
       let mx = 0, my = 0;
@@ -1903,7 +2329,8 @@
       if (mx !== 0 || my !== 0) {
         const len = Math.hypot(mx, my);
         mx /= len; my /= len;
-        const spd = u.style.speed * (u.awakened ? 1.18 : 1) * (u.flowActive ? 1.15 : 1);
+        const flowSpd = u.flowActive ? u.flowStyle.speedMult : 1;
+        const spd = u.style.speed * (u.awakened ? 1.18 : 1) * flowSpd;
         u.vx += (mx * spd - u.vx) * 12 * dt;
         u.vy += (my * spd - u.vy) * 12 * dt;
         if (mx !== 0) u.dir = mx > 0 ? 1 : -1;
@@ -1950,7 +2377,8 @@
         if (Math.hypot(p.vx, p.vy) > 18) {
           p.walkFrame += dt * 36;
           if ((p.awakened || p.flowActive) && Math.random() < 0.35) {
-            state.afterimages.push({ x: p.x, y: p.y, dir: p.dir, color: p.style.color, life: 0.22 });
+            const afColor = p.flowActive && p.flowStyle ? p.flowStyle.aura : p.style.color;
+            state.afterimages.push({ x: p.x, y: p.y, dir: p.dir, color: afColor, life: 0.22 });
           }
         }
 
@@ -2003,11 +2431,11 @@
         const inGoalY = b.y > WORLD.goalTop && b.y < WORLD.goalBot;
         if (b.x > WORLD.pitchR - 4 && inGoalY) {
           state.scoreBlue++;
-          u.awk = Math.min(100, u.awk + 25);
+          addUserAwk(u, 25);
           SFX.goal();
           state.shake = 12;
           spawnParticles(WORLD.pitchR, b.y, '#38bdf8', 36);
-          showBanner('BLUE LOCK GOAL!!', '#38bdf8');
+          showBanner(state.mode === 'training' ? 'GOL NO TREINO!!' : 'BLUE LOCK GOAL!!', '#38bdf8');
           resetPositions('red');
         } else if (b.x < WORLD.pitchL + 4 && inGoalY) {
           state.scoreRed++;
@@ -2066,13 +2494,20 @@
 
         if (b.owner === p && p.aiActionTimer <= 0) {
           const mates = state.players.filter(m => m.team === p.team && !m.isGK);
-          mates.sort((a, c) => Math.abs(c.y - WORLD.centerY) - Math.abs(a.y - WORLD.centerY));
-          const target = mates[0] || { x: WORLD.centerX, y: 220 };
-          const ang = Math.atan2(target.y - p.y, target.x - p.x);
-          b.owner = null;
-          b.vx = Math.cos(ang) * 430;
-          b.vy = Math.sin(ang) * 430;
-          b.vz = 135;
+          if (mates.length > 0) {
+            mates.sort((a, c) => Math.abs(c.y - WORLD.centerY) - Math.abs(a.y - WORLD.centerY));
+            const target = mates[0];
+            const ang = Math.atan2(target.y - p.y, target.x - p.x);
+            b.owner = null;
+            b.vx = Math.cos(ang) * 430;
+            b.vy = Math.sin(ang) * 430;
+            b.vz = 135;
+          } else {
+            b.owner = null;
+            b.vx = forwardDir * 440;
+            b.vy = (Math.random() - 0.5) * 180;
+            b.vz = 135;
+          }
           p.kickTimer = 0.35;
           SFX.kick();
         }
@@ -2214,13 +2649,16 @@
 
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(60, 26, WORLD.w - 120, 38);
-      ctx.strokeStyle = '#2563eb';
+      ctx.strokeStyle = state.mode === 'training' ? '#38bdf8' : '#2563eb';
       ctx.lineWidth = 3;
       ctx.strokeRect(60, 26, WORLD.w - 120, 38);
 
       ctx.fillStyle = '#38bdf8';
       ctx.font = '11px "Press Start 2P"';
-      ctx.fillText('BLUE LOCK FACILITY // 5v5 NEO EGOIST ARENA // SECOND SELECTION', 340, 50);
+      const bannerTitle = state.mode === 'training'
+        ? 'BLUE LOCK SANDBOX // TRAINING GROUND // INFINITE AWAKENING & FLOW'
+        : 'BLUE LOCK FACILITY // 5v5 NEO EGOIST ARENA // SECOND SELECTION';
+      ctx.fillText(bannerTitle, 340, 50);
 
       const pw = WORLD.pitchR - WORLD.pitchL;
       const ph = WORLD.pitchB - WORLD.pitchT;
@@ -2295,6 +2733,7 @@
           const p = ent.data;
           drawChibiPlayer(ctx, p.x, p.y, {
             style: p.style,
+            flowData: p.flowStyle || FLOWS.puzzle_flow,
             team: p.team,
             dir: p.dir,
             walkFrame: p.walkFrame,
@@ -2399,15 +2838,15 @@
       ctx.fillRect(b.x + 3, by + 3, 2, 2);
     }
 
-    // SLEEK BLUE LOCK MANGA-PANEL AWAKENING CUT-IN
+    // SLEEK BLUE LOCK MANGA-PANEL AWAKENING / FLOW CUT-IN
     function drawCutIn() {
       const u = getUser();
       const st = u ? u.style : STYLES[currentStyleKey];
+      const fl = u ? u.flowStyle : FLOWS[currentFlowKey];
       const progress = 1 - (state.cutInTimer / state.cutInDuration);
       const slideOffset = progress < 0.2 ? (1 - progress / 0.2) * 140 : 0;
       const t = performance.now() * 0.04;
 
-      // Darken entire stadium backdrop slightly for dramatic focus
       ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -2415,11 +2854,9 @@
       const panelH = 190;
 
       ctx.save();
-      // Main Manga Panel Banner
       ctx.fillStyle = '#04091a';
       ctx.fillRect(0, panelY, canvas.width, panelH);
 
-      // Vibrant Aura Glow Gradient across panel
       const grad = ctx.createLinearGradient(0, panelY, canvas.width, panelY);
       grad.addColorStop(0, 'rgba(2, 6, 23, 0.95)');
       grad.addColorStop(0.28, state.cutInColor);
@@ -2430,12 +2867,10 @@
       ctx.fillRect(0, panelY, canvas.width, panelH);
       ctx.globalAlpha = 1;
 
-      // Clip inside manga panel for speed lines & character close-up
       ctx.beginPath();
       ctx.rect(0, panelY, canvas.width, panelH);
       ctx.clip();
 
-      // Animated Manga Speed Lines
       for (let i = 0; i < 26; i++) {
         const ly = panelY + ((i * 19 + t * 18) % panelH);
         const lx = ((i * 137 + t * 55) % (canvas.width + 260)) - 130;
@@ -2444,7 +2879,6 @@
         ctx.fillRect(lx, ly, lw, i % 4 === 0 ? 3 : 1.5);
       }
 
-      // Diagonal Slash Frame Behind Character Portrait
       const charBoxX = 210 - slideOffset;
       ctx.fillStyle = state.cutInColor;
       ctx.beginPath();
@@ -2464,21 +2898,20 @@
       ctx.closePath();
       ctx.fill();
 
-      // Big Close-Up Portrait of Equipped Character
       ctx.save();
       ctx.translate(charBoxX - 8, panelY + 135);
       ctx.scale(3.6, 3.6);
       drawChibiPlayer(ctx, 0, 0, {
         style: st,
+        flowData: fl,
         team: 'blue',
         dir: 1,
         walkFrame: 0,
         awakened: true,
-        flow: u ? u.flowActive : false
+        flow: u ? u.flowActive : true
       });
       ctx.restore();
 
-      // Glowing Anime Eye Flare Spark on the Portrait
       const flareX = charBoxX + 12;
       const flareY = panelY + 72;
       ctx.fillStyle = '#ffffff';
@@ -2487,11 +2920,10 @@
       ctx.fillStyle = state.cutInColor;
       ctx.fillRect(flareX - 10, flareY - 2, 20, 4);
 
-      // Right Side Typography & Awakened Skill Callout
       const textX = 365 + slideOffset * 0.5;
       ctx.fillStyle = state.cutInColor;
       ctx.font = '10px "Press Start 2P"';
-      ctx.fillText(`★ ${st.rarity} EGO AWAKENING ★`, textX, panelY + 48);
+      ctx.fillText(`★ ${st.rarity} // ${fl.name} FLOW ★`, textX, panelY + 48);
 
       ctx.fillStyle = '#020617';
       ctx.font = '18px "Press Start 2P"';
@@ -2499,22 +2931,19 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillText(state.cutInTitle, textX, panelY + 83);
 
-      // Decorative Accent Bar
       ctx.fillStyle = state.cutInColor;
       ctx.fillRect(textX, panelY + 98, 490, 4);
 
-      // Unlocked Awakening Skills Banner
       ctx.fillStyle = '#fde047';
       ctx.font = '10px "Press Start 2P"';
       ctx.fillText(state.cutInSub, textX, panelY + 130);
 
       ctx.fillStyle = '#93c5fd';
       ctx.font = '8px "Press Start 2P"';
-      ctx.fillText('SPEED UP // SHOT POWER UP // AURA OVERDRIVE', textX, panelY + 158);
+      ctx.fillText(fl.buffText.toUpperCase(), textX, panelY + 158);
 
       ctx.restore();
 
-      // Crisp Top & Bottom Panel Borders
       ctx.fillStyle = state.cutInColor;
       ctx.fillRect(0, panelY - 4, canvas.width, 4);
       ctx.fillRect(0, panelY + panelH, canvas.width, 4);
@@ -2524,7 +2953,7 @@
     }
 
     // =========================================================================
-    // 9. LOCKER ROOM PREVIEW, GACHA & ROSTER UI
+    // 9. LOCKER ROOM PREVIEW, STYLE + FLOW GACHA & ROSTER UI
     // =========================================================================
     let previewFrame = 0;
     function renderLockerPreview() {
@@ -2532,6 +2961,7 @@
       pCtx.clearRect(0, 0, 96, 116);
 
       const st = STYLES[currentStyleKey];
+      const fl = FLOWS[currentFlowKey];
 
       pCtx.fillStyle = '#081024';
       pCtx.fillRect(0, 0, 96, 116);
@@ -2544,8 +2974,8 @@
       pCtx.strokeRect(6, 6, 38, 88);
       pCtx.strokeRect(52, 6, 38, 88);
 
-      pCtx.fillStyle = st.color;
-      pCtx.globalAlpha = 0.16;
+      pCtx.fillStyle = fl.aura;
+      pCtx.globalAlpha = 0.20;
       pCtx.beginPath();
       pCtx.arc(48, 56, 34, 0, Math.PI * 2);
       pCtx.fill();
@@ -2561,9 +2991,11 @@
       pCtx.scale(1.65, 1.65);
       drawChibiPlayer(pCtx, 0, 0, {
         style: st,
+        flowData: fl,
         team: 'blue',
         dir: 1,
-        walkFrame: Math.sin(previewFrame) * 1.4
+        walkFrame: Math.sin(previewFrame) * 1.4,
+        flow: true
       });
       pCtx.restore();
 
@@ -2573,38 +3005,70 @@
     function renderRosterGrid() {
       const grid = document.getElementById('roster-grid');
       grid.innerHTML = '';
-      const allKeys = Object.keys(STYLES);
-      document.getElementById('unlocked-count').textContent = unlockedStyles.size;
 
-      allKeys.forEach(k => {
-        const st = STYLES[k];
-        const isUnlocked = unlockedStyles.has(k);
-        const btn = document.createElement('button');
-        btn.className = 'roster-item' + (currentStyleKey === k ? ' active' : '');
-        btn.innerHTML = `
-          <span style="color:${st.color};font-size:5.5px">${st.rarity}</span>
-          <span>${isUnlocked ? st.name : '🔒 ' + st.name}</span>
-        `;
-        btn.onclick = () => {
-          if (!isUnlocked) {
-            const fb = document.getElementById('spin-feedback');
-            fb.style.color = '#f87171';
-            fb.textContent = `${st.name} bloqueado! Gire no Gacha para liberar.`;
-            return;
-          }
-          currentStyleKey = k;
-          updateLobbyUI();
-        };
-        grid.appendChild(btn);
-      });
+      if (activeGachaTab === 'styles') {
+        const allKeys = Object.keys(STYLES);
+        document.getElementById('roster-panel-title').innerHTML =
+          `ESTILOS RIVALS (<span>${unlockedStyles.size}</span>/${allKeys.length})`;
+
+        allKeys.forEach(k => {
+          const st = STYLES[k];
+          const isUnlocked = unlockedStyles.has(k);
+          const btn = document.createElement('button');
+          btn.className = 'roster-item' + (currentStyleKey === k ? ' active' : '');
+          btn.innerHTML = `
+            <span style="color:${st.color};font-size:5.5px">${st.rarity}</span>
+            <span>${isUnlocked ? st.name : '🔒 ' + st.name}</span>
+          `;
+          btn.onclick = () => {
+            if (!isUnlocked) {
+              const fb = document.getElementById('spin-feedback');
+              fb.style.color = '#f87171';
+              fb.textContent = `${st.name} bloqueado! Gire na aba ESTILOS.`;
+              return;
+            }
+            currentStyleKey = k;
+            updateLobbyUI();
+          };
+          grid.appendChild(btn);
+        });
+      } else {
+        const allFlowKeys = Object.keys(FLOWS);
+        document.getElementById('roster-panel-title').innerHTML =
+          `FLOWS RIVALS (<span>${unlockedFlows.size}</span>/${allFlowKeys.length})`;
+
+        allFlowKeys.forEach(k => {
+          const fl = FLOWS[k];
+          const isUnlocked = unlockedFlows.has(k);
+          const btn = document.createElement('button');
+          btn.className = 'roster-item' + (currentFlowKey === k ? ' flow-active' : '');
+          btn.innerHTML = `
+            <span style="color:${fl.color};font-size:5.5px">${fl.rarity}</span>
+            <span>${isUnlocked ? '⚡ ' + fl.name : '🔒 ' + fl.name}</span>
+          `;
+          btn.onclick = () => {
+            if (!isUnlocked) {
+              const fb = document.getElementById('spin-feedback');
+              fb.style.color = '#f87171';
+              fb.textContent = `Flow ${fl.name} bloqueado! Gire na aba FLOWS.`;
+              return;
+            }
+            currentFlowKey = k;
+            updateLobbyUI();
+          };
+          grid.appendChild(btn);
+        });
+      }
     }
 
     function updateLobbyUI() {
       const st = STYLES[currentStyleKey];
+      const fl = FLOWS[currentFlowKey];
+
       document.getElementById('spin-count').textContent = spins;
       document.getElementById('lucky-count').textContent = luckySpins;
-      document.getElementById('pity-text').textContent = `${pityCount} / 10`;
-      document.getElementById('pity-fill').style.width = `${Math.min(100, pityCount * 10)}%`;
+      document.getElementById('flow-spin-count').textContent = flowSpins;
+      document.getElementById('lucky-flow-count').textContent = luckyFlowSpins;
 
       const rarEl = document.getElementById('ui-rarity');
       rarEl.textContent = st.rarity;
@@ -2614,17 +3078,70 @@
       document.getElementById('ui-awk-skills').innerHTML =
         `★ DESPERTAR [G]:<br>[3] ${st.awkS1}<br>[4] ${st.awkS2}`;
 
+      const flowEqEl = document.getElementById('ui-flow-equipped');
+      flowEqEl.style.borderColor = fl.color;
+      flowEqEl.innerHTML =
+        `⚡ FLOW [T]: <span style="color:${fl.color}">${fl.name} [${fl.rarity}]</span><br>${fl.buffText}`;
+
       document.getElementById('slot1-name').textContent = st.s1;
       document.getElementById('slot2-name').textContent = st.s2;
       document.getElementById('slot3-name').textContent = st.awkS1;
       document.getElementById('slot4-name').textContent = st.awkS2;
+      document.getElementById('hud-flow-name').textContent = `FLOW: ${fl.name} [T]`;
+
+      const tabStyles = document.getElementById('tab-styles');
+      const tabFlows = document.getElementById('tab-flows');
+      const btnSpin = document.getElementById('btn-spin');
+      const btnLucky = document.getElementById('btn-lucky-spin');
+      const oddsBox = document.getElementById('odds-box');
+
+      if (activeGachaTab === 'styles') {
+        tabStyles.classList.add('active');
+        tabFlows.classList.remove('active');
+        btnSpin.className = 'btn btn-spin';
+        btnSpin.innerHTML = 'STYLE SPIN<br>(1 SPIN)';
+        btnLucky.className = 'btn btn-lucky';
+        btnLucky.innerHTML = '★ LUCKY STYLE ★<br>(1 LUCKY)';
+
+        document.getElementById('pity-label-text').textContent = 'STYLE WORLD CLASS+ PITY';
+        document.getElementById('pity-text').textContent = `${stylePityCount} / 10`;
+        document.getElementById('pity-fill').style.width = `${Math.min(100, stylePityCount * 10)}%`;
+
+        oddsBox.innerHTML = `
+          <div><span style="color:#fbbf24">MASTER CLASS:</span> Loki, Lavinho, Snuffy</div>
+          <div><span style="color:#f43f5e">WORLD CLASS:</span> Kaiser, Sae, Don Lorenzo, Bunny, NEL Isagi, NEL Rin, NEL Nagi, NEL Shidou, NEL King, NEL Aiku, NEL Bachira, NEL Chigiri, NEL Reo</div>
+          <div><span style="color:#c084fc">MYTHIC:</span> Rin, Shidou, Charles, Ness, Yukimiya, Reo, Niko, Karasu</div>
+          <div><span style="color:#facc15">LEGENDARY:</span> King (Barou), Nagi, Aiku, Kunigami, Zantetsu, Kiyora</div>
+          <div><span style="color:#38bdf8">EPIC / RARE:</span> Bachira, Otoya, Hiori, Sendou, Isagi, Chigiri, Kurona, Raichi, Gagamaru, Igaguri</div>
+        `;
+      } else {
+        tabFlows.classList.add('active');
+        tabStyles.classList.remove('active');
+        btnSpin.className = 'btn btn-flow-spin';
+        btnSpin.innerHTML = 'FLOW SPIN<br>(1 FLOW SPIN)';
+        btnLucky.className = 'btn btn-flow-lucky';
+        btnLucky.innerHTML = '⚡ LUCKY FLOW ⚡<br>(1 LUCKY FLOW)';
+
+        document.getElementById('pity-label-text').textContent = 'FLOW WORLD CLASS+ PITY';
+        document.getElementById('pity-text').textContent = `${flowPityCount} / 10`;
+        document.getElementById('pity-fill').style.width = `${Math.min(100, flowPityCount * 10)}%`;
+
+        oddsBox.innerHTML = `
+          <div><span style="color:#fbbf24">MASTER CLASS (1% / 12%):</span> Godspeed (+32% Vel, -28% CD)</div>
+          <div><span style="color:#f43f5e">WORLD CLASS (6% / 45%):</span> Soul Harvester, Emperor, Destroyer, Demon King</div>
+          <div><span style="color:#c084fc">MYTHIC (20% / 80%):</span> Prodigy, Dribbler, Awakened Genius, Snake</div>
+          <div><span style="color:#facc15">LEGENDARY (40% / 100%):</span> Wild Card, Trap, Chameleon</div>
+          <div><span style="color:#38bdf8">EPIC / RARE:</span> Crow, Monster, Lightning, Puzzle</div>
+        `;
+      }
+
       renderRosterGrid();
     }
 
-    function performRoll(isLucky) {
-      pityCount++;
-      const guaranteedHigh = pityCount >= 10;
-      if (guaranteedHigh) pityCount = 0;
+    function performStyleRoll(isLucky) {
+      stylePityCount++;
+      const guaranteedHigh = stylePityCount >= 10;
+      if (guaranteedHigh) stylePityCount = 0;
 
       const byRarity = r => Object.keys(STYLES).filter(k => STYLES[k].rarity === r);
       const roll = Math.random() * 100;
@@ -2652,7 +3169,7 @@
       const st = STYLES[chosen];
 
       if (st.rarity === 'MASTER CLASS' || st.rarity === 'WORLD CLASS') {
-        pityCount = 0;
+        stylePityCount = 0;
         SFX.luckyPull();
       } else {
         SFX.spin();
@@ -2661,22 +3178,78 @@
       updateLobbyUI();
       const fb = document.getElementById('spin-feedback');
       fb.style.color = st.color;
-      fb.textContent = `${isLucky ? '★ LUCKY PULL: ' : 'VOCÊ TIROU: '}${st.name} [${st.rarity}]!`;
+      fb.textContent = `${isLucky ? '★ LUCKY STYLE: ' : 'ESTILO: '}${st.name} [${st.rarity}]!`;
+    }
+
+    function performFlowRoll(isLucky) {
+      flowPityCount++;
+      const guaranteedHigh = flowPityCount >= 10;
+      if (guaranteedHigh) flowPityCount = 0;
+
+      const byRarity = r => Object.keys(FLOWS).filter(k => FLOWS[k].rarity === r);
+      const roll = Math.random() * 100;
+      let pool = byRarity('RARE');
+
+      if (guaranteedHigh) {
+        pool = roll < 25 ? byRarity('MASTER CLASS') : byRarity('WORLD CLASS');
+      } else if (isLucky) {
+        if (roll < 12) pool = byRarity('MASTER CLASS');
+        else if (roll < 45) pool = byRarity('WORLD CLASS');
+        else if (roll < 80) pool = byRarity('MYTHIC');
+        else pool = byRarity('LEGENDARY');
+      } else {
+        if (roll < 1.5) pool = byRarity('MASTER CLASS');
+        else if (roll < 7) pool = byRarity('WORLD CLASS');
+        else if (roll < 22) pool = byRarity('MYTHIC');
+        else if (roll < 44) pool = byRarity('LEGENDARY');
+        else if (roll < 70) pool = byRarity('EPIC');
+        else pool = byRarity('RARE');
+      }
+
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      unlockedFlows.add(chosen);
+      currentFlowKey = chosen;
+      const fl = FLOWS[chosen];
+
+      if (fl.rarity === 'MASTER CLASS' || fl.rarity === 'WORLD CLASS') {
+        flowPityCount = 0;
+        SFX.luckyPull();
+      } else {
+        SFX.spin();
+      }
+
+      updateLobbyUI();
+      const fb = document.getElementById('spin-feedback');
+      fb.style.color = fl.color;
+      fb.textContent = `${isLucky ? '⚡ LUCKY FLOW: ' : 'FLOW OBTIDO: '}${fl.name} [${fl.rarity}]!`;
     }
 
     function updateHUD() {
       const u = getUser();
+      const isTraining = state.mode === 'training';
       document.getElementById('score-blue').textContent = state.scoreBlue;
       document.getElementById('score-red').textContent = state.scoreRed;
 
-      const mins = Math.floor(state.timeLeft / 60);
-      const secs = Math.floor(state.timeLeft % 60);
-      document.getElementById('match-timer').textContent =
-        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (isTraining) {
+        const blueCount = state.players.filter(p => p.team === 'blue').length;
+        const redCount = state.players.filter(p => p.team === 'red').length;
+        document.getElementById('hud-left-label').textContent = `TREINO BLUE (${blueCount})`;
+        document.getElementById('hud-right-label').textContent = `BOTS RED (${redCount})`;
+        document.getElementById('match-timer').textContent = '∞ TREINO';
+        document.getElementById('awk-pct').textContent = '∞ 100%';
+        document.getElementById('flow-pct').textContent = '∞ 100%';
+      } else {
+        document.getElementById('hud-left-label').textContent = 'BLUE LOCK (5)';
+        document.getElementById('hud-right-label').textContent = 'U-20 / NEL (5)';
+        const mins = Math.floor(state.timeLeft / 60);
+        const secs = Math.floor(state.timeLeft % 60);
+        document.getElementById('match-timer').textContent =
+          `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        document.getElementById('awk-pct').textContent = `${Math.floor(u.awk)}%`;
+        document.getElementById('flow-pct').textContent = `${Math.floor(u.flow)}%`;
+      }
 
-      document.getElementById('awk-pct').textContent = `${Math.floor(u.awk)}%`;
       document.getElementById('awk-bar').style.width = `${u.awk}%`;
-      document.getElementById('flow-pct').textContent = `${Math.floor(u.flow)}%`;
       document.getElementById('flow-bar').style.width = `${u.flow}%`;
 
       const lock3 = document.getElementById('lock-3');
@@ -2717,6 +3290,7 @@
     function exitToLobby() {
       inMatch = false;
       document.getElementById('hud').style.display = 'none';
+      document.getElementById('training-controls').style.display = 'none';
       document.getElementById('lobby-screen').style.display = 'flex';
       updateLobbyUI();
     }
@@ -2724,22 +3298,50 @@
     // =========================================================================
     // 10. EVENTS & MAIN LOOP
     // =========================================================================
+    document.getElementById('tab-styles').addEventListener('click', () => {
+      activeGachaTab = 'styles';
+      updateLobbyUI();
+    });
+
+    document.getElementById('tab-flows').addEventListener('click', () => {
+      activeGachaTab = 'flows';
+      updateLobbyUI();
+    });
+
     document.getElementById('btn-spin').addEventListener('click', () => {
-      if (spins <= 0) {
-        document.getElementById('spin-feedback').textContent = 'Sem spins! Use códigos ou vença partidas.';
-        return;
+      if (activeGachaTab === 'styles') {
+        if (spins <= 0) {
+          document.getElementById('spin-feedback').textContent = 'Sem Style Spins! Use códigos ou vença partidas.';
+          return;
+        }
+        spins--;
+        performStyleRoll(false);
+      } else {
+        if (flowSpins <= 0) {
+          document.getElementById('spin-feedback').textContent = 'Sem Flow Spins! Use FLOWGOD ou LUCKY2026.';
+          return;
+        }
+        flowSpins--;
+        performFlowRoll(false);
       }
-      spins--;
-      performRoll(false);
     });
 
     document.getElementById('btn-lucky-spin').addEventListener('click', () => {
-      if (luckySpins <= 0) {
-        document.getElementById('spin-feedback').textContent = 'Sem Lucky Spins! Use LUCKY2026 ou MASTERLOKI.';
-        return;
+      if (activeGachaTab === 'styles') {
+        if (luckySpins <= 0) {
+          document.getElementById('spin-feedback').textContent = 'Sem Lucky Style Spins! Use LUCKY2026.';
+          return;
+        }
+        luckySpins--;
+        performStyleRoll(true);
+      } else {
+        if (luckyFlowSpins <= 0) {
+          document.getElementById('spin-feedback').textContent = 'Sem Lucky Flow Spins! Use FLOWGOD.';
+          return;
+        }
+        luckyFlowSpins--;
+        performFlowRoll(true);
       }
-      luckySpins--;
-      performRoll(true);
     });
 
     document.getElementById('btn-redeem').addEventListener('click', () => {
@@ -2749,10 +3351,11 @@
       if (!code) return;
 
       const valid = {
-        LUCKY2026: { s: 4, l: 4 },
-        MASTERLOKI: { s: 3, l: 5 },
-        NELUPDATE: { s: 5, l: 3 },
-        RE0RELEASE: { s: 5, l: 2 }
+        LUCKY2026: { s: 4, l: 4, fs: 4, fl: 4 },
+        FLOWGOD: { s: 2, l: 2, fs: 6, fl: 6 },
+        MASTERLOKI: { s: 3, l: 5, fs: 3, fl: 3 },
+        NELUPDATE: { s: 5, l: 3, fs: 5, fl: 3 },
+        RE0RELEASE: { s: 5, l: 2, fs: 4, fl: 2 }
       };
 
       if (redeemedCodes.has(code)) {
@@ -2761,19 +3364,23 @@
         redeemedCodes.add(code);
         spins += valid[code].s;
         luckySpins += valid[code].l;
+        flowSpins += valid[code].fs;
+        luckyFlowSpins += valid[code].fl;
         SFX.goal();
         updateLobbyUI();
         document.getElementById('spin-feedback').style.color = '#4ade80';
         document.getElementById('spin-feedback').textContent =
-          `+${valid[code].s} SPINS & +${valid[code].l} LUCKY SPINS!`;
+          `+${valid[code].s} SPINS, +${valid[code].l} LUCKY, +${valid[code].fs} FLOW & +${valid[code].fl} LUCKY FLOW!`;
       } else {
         document.getElementById('spin-feedback').textContent = 'Código inválido.';
       }
     });
 
     document.getElementById('btn-play').addEventListener('click', () => {
+      state.mode = 'match';
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
+      document.getElementById('training-controls').style.display = 'none';
       state.scoreBlue = 0;
       state.scoreRed = 0;
       state.timeLeft = 180;
@@ -2782,6 +3389,26 @@
       SFX.whistle();
       showBanner('5v5 KICK OFF!!', '#38bdf8');
     });
+
+    document.getElementById('btn-training').addEventListener('click', () => {
+      state.mode = 'training';
+      document.getElementById('lobby-screen').style.display = 'none';
+      document.getElementById('hud').style.display = 'flex';
+      document.getElementById('training-controls').style.display = 'flex';
+      state.scoreBlue = 0;
+      state.scoreRed = 0;
+      createPlayers();
+      resetPositions('blue');
+      inMatch = true;
+      SFX.awaken();
+      showBanner('MODO TREINO // DESPERTAR & FLOW INFINITOS!', '#e879f9');
+    });
+
+    document.getElementById('btn-tr-blue').addEventListener('click', () => spawnTrainingBot('blue', false));
+    document.getElementById('btn-tr-red').addEventListener('click', () => spawnTrainingBot('red', false));
+    document.getElementById('btn-tr-gk').addEventListener('click', () => spawnTrainingBot('red', true));
+    document.getElementById('btn-tr-clear').addEventListener('click', clearTrainingBots);
+    document.getElementById('btn-tr-ball').addEventListener('click', recallBallToUser);
 
     document.getElementById('btn-back-lobby').addEventListener('click', exitToLobby);
 
@@ -2799,6 +3426,7 @@
       if (e.code === 'KeyT') triggerFlow();
       if (e.code === 'KeyK') shootBall(1.1);
       if (e.code === 'KeyR') passBall();
+      if (e.code === 'KeyB' && state.mode === 'training') recallBallToUser();
     });
 
     window.addEventListener('keyup', e => {
