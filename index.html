@@ -1403,7 +1403,12 @@
 
       if (stunned) ctx.rotate(dir * 0.35);
       if (pose === 'bicycle') {
-        ctx.rotate(-dir * (0.4 + posePhase * 2.1));
+        // Shidou's bicycle kick: rotate the body toward the kicking side.
+        // The ball trajectory still uses anim.ang; this only corrects the body pose.
+        ctx.rotate(dir * (0.4 + posePhase * 2.1));
+      } else if (pose === 'two_gun') {
+        // NEL Isagi's Two-Gun Volley: lean back slightly before the scissor kick.
+        ctx.rotate(-dir * (0.10 + Math.sin(posePhase * Math.PI) * 0.16));
       } else if (pose === 'dash') {
         ctx.rotate(dir * 0.38);
       } else if (pose === 'power_windup') {
@@ -1438,10 +1443,31 @@
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(-4 - legSwing, 23, 3, 1);
 
-      if (kicking || pose === 'bicycle' || pose === 'power_windup') {
+      if (pose === 'two_gun') {
+        // Two-Gun: both legs visibly cycle into a crossed, alternating volley pose.
+        const cycle = posePhase * Math.PI * 2;
+        const legA = -0.95 + Math.sin(cycle) * 0.72;
+        const legB = 0.88 - Math.sin(cycle) * 0.62;
+        ctx.save();
+        ctx.translate(-3, 12);
+        ctx.rotate(legA);
+        ctx.fillStyle = outline; ctx.fillRect(-1, -1, 17, 7);
+        ctx.fillStyle = jerseyMain; ctx.fillRect(1, 0, 9, 4);
+        ctx.fillStyle = skinShade; ctx.fillRect(9, 0, 4, 4);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(12, -1, 7, 7);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(4, 12);
+        ctx.rotate(legB);
+        ctx.fillStyle = outline; ctx.fillRect(-1, -1, 16, 7);
+        ctx.fillStyle = jerseyShade; ctx.fillRect(0, 0, 9, 4);
+        ctx.fillStyle = skin; ctx.fillRect(8, 0, 4, 4);
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(11, -1, 7, 7);
+        ctx.restore();
+      } else if (kicking || pose === 'bicycle' || pose === 'power_windup') {
         // Animated kicking leg: wind-up, fast extension, then recovery.
-        const kickProgress = kicking ? Math.max(0, Math.min(1, 1 - kickTimer / 0.35)) : 0.5;
-        const kickPhase = kicking ? (-0.95 + Math.sin(kickProgress * Math.PI) * 1.25) : -0.28;
+        const kickProgress = kicking ? Math.max(0, Math.min(1, 1 - kickTimer / 0.35)) : Math.max(0, Math.min(1, posePhase));
+        const kickPhase = kicking ? (-0.95 + Math.sin(kickProgress * Math.PI) * 1.25) : (pose === 'bicycle' ? -0.72 + Math.sin(posePhase * Math.PI) * 0.42 : -0.28);
         ctx.save();
         ctx.translate(5, 12);
         ctx.rotate(kickPhase);
@@ -3041,7 +3067,10 @@
 
           if (p.isUser && anim) {
             posePhase = Math.min(1, anim.timer / anim.duration);
-            if (anim.type === 'awk_air_volley') pose = 'bicycle';
+            if (anim.type === 'awk_air_volley') {
+              // NEL Isagi's Two-Gun Phantom uses a distinct two-leg scissor animation.
+              pose = p.style && p.style.id === 'nel_isagi' ? 'two_gun' : 'bicycle';
+            }
             else if (anim.type === 'awk_omni_dribble') pose = 'spin';
             else if (anim.type === 'awk_warp') pose = 'dash';
             else if (anim.type === 'awk_mega_shot' || anim.type === 'awk_curve_bomb') pose = 'power_windup';
