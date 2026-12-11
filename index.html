@@ -242,9 +242,32 @@
       gap: 7px;
     }
 
+    .position-picker {
+      margin-top: 8px;
+      padding: 8px;
+      border: 2px solid #38bdf8;
+      background: rgba(2, 6, 23, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #bae6fd;
+      font-size: 7px;
+    }
+    .position-picker select {
+      background: #0f172a;
+      color: #fde047;
+      border: 2px solid #2563eb;
+      padding: 7px;
+      font: inherit;
+      font-size: 8px;
+      cursor: pointer;
+    }
+
     .match-mode-buttons {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
     }
 
@@ -759,9 +782,21 @@
             <div style="font-size:6px;color:#93c5fd;text-align:center;">Códigos: LUCKY2026, FLOWGOD, MASTERLOKI, NELUPDATE</div>
           </div>
 
+          <div class="position-picker">
+            <label for="player-position">ESCOLHA SUA POSIÇÃO:</label>
+            <select id="player-position">
+              <option value="striker">CF — Centroavante</option>
+              <option value="rightWing">RW — Ponta direita</option>
+              <option value="leftWing">LW — Ponta esquerda</option>
+              <option value="defender">ZG — Zagueiro</option>
+              <option value="gk">GK — Goleiro</option>
+            </select>
+          </div>
+
           <div class="match-mode-buttons">
-            <button class="btn btn-play" id="btn-play">MATCH 5v5</button>
-            <button class="btn btn-training" id="btn-training">TREINO (∞ AWK)</button>
+            <button class="btn btn-play" id="btn-play-1v1">PARTIDA 1v1</button>
+            <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
+            <button class="btn btn-training" id="btn-training">MODO TREINO</button>
           </div>
         </div>
 
@@ -1822,13 +1857,24 @@
     // =========================================================================
     // 5. ROSTER CREATION (5v5 MATCH OR SOLO SANDBOX TRAINING)
     // =========================================================================
+    let selectedPlayerPosition = 'striker';
+    state.matchFormat = '5v5';
+
     function makeUserPlayer(st) {
       const isTraining = state.mode === 'training';
       const fl = FLOWS[currentFlowKey];
+      const role = selectedPlayerPosition;
+      const position = {
+        striker: { x: 640, y: 420 },
+        rightWing: { x: 560, y: 640 },
+        leftWing: { x: 560, y: 200 },
+        defender: { x: 380, y: 420 },
+        gk: { x: 112, y: 420 }
+      }[role] || { x: 640, y: 420 };
       return {
-        id: 'user', isUser: true, team: 'blue', role: 'striker',
+        id: 'user', isUser: true, team: 'blue', role, isGK: role === 'gk',
         style: st, flowStyle: fl,
-        x: 640, y: 420, vx: 0, vy: 0, dir: 1,
+        x: position.x, y: position.y, vx: 0, vy: 0, dir: 1,
         walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
         awk: isTraining ? 100 : 0,
         flow: isTraining ? 100 : 0,
@@ -1843,6 +1889,22 @@
       const st = STYLES[currentStyleKey];
       if (state.mode === 'training') {
         state.players = [makeUserPlayer(st)];
+        return;
+      }
+
+      if (state.matchFormat === '1v1') {
+        state.players = [
+          makeUserPlayer(st),
+          {
+            id: 'r_duel', isUser: false, team: 'red', role: 'striker',
+            style: STYLES.nel_rin, flowStyle: FLOWS.destroyer_flow,
+            x: 900, y: 420, vx: 0, vy: 0, dir: -1,
+            walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+            homeX: 900, homeY: 420,
+            awk: 0, flow: 0, awakened: false, flowActive: false,
+            cd: { s1: 0, s2: 0, s3: 0, s4: 0, q: 0, spc: 0, e: 0 }
+          }
+        ];
         return;
       }
 
@@ -2011,8 +2073,9 @@
 
       if (state.mode === 'training') {
         const u = getUser();
-        u.x = 640;
-        u.y = 420;
+        const userSpawn = { striker: { x: 640, y: 420 }, rightWing: { x: 560, y: 640 }, leftWing: { x: 560, y: 200 }, defender: { x: 380, y: 420 }, gk: { x: 112, y: 420 } }[u.role] || { x: 640, y: 420 };
+        u.x = userSpawn.x;
+        u.y = userSpawn.y;
         u.vx = 0;
         u.vy = 0;
         u.dir = 1;
@@ -2040,7 +2103,7 @@
       b.vx = 0; b.vy = 0; b.vz = 0;
       b.curve = 0;
       b.trail = [];
-      b.owner = kickoffTeam === 'blue' ? state.players[0] : state.players[5];
+      b.owner = kickoffTeam === 'blue' ? state.players.find(p => p.team === 'blue') : state.players.find(p => p.team === 'red');
     }
 
     function showBanner(text, color = '#fde047') {
@@ -4035,6 +4098,12 @@
     // =========================================================================
     // 10. EVENTS & MAIN LOOP
     // =========================================================================
+    document.getElementById('player-position').addEventListener('change', event => {
+      selectedPlayerPosition = event.target.value;
+      const labels = { striker: 'CF', rightWing: 'RW', leftWing: 'LW', defender: 'ZG', gk: 'GK' };
+      document.getElementById('spin-feedback').textContent = `POSIÇÃO SELECIONADA: ${labels[selectedPlayerPosition] || 'CF'}`;
+    });
+
     document.getElementById('tab-styles').addEventListener('click', () => {
       activeGachaTab = 'styles';
       updateLobbyUI();
@@ -4113,9 +4182,10 @@
       }
     });
 
-    document.getElementById('btn-play').addEventListener('click', () => {
+    function startMatch(format) {
       SFX.startMusic();
       state.mode = 'match';
+      state.matchFormat = format;
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
       document.getElementById('training-controls').style.display = 'none';
@@ -4125,8 +4195,11 @@
       resetPositions('blue');
       inMatch = true;
       SFX.whistle();
-      showBanner('5v5 KICK OFF!!', '#38bdf8');
-    });
+      showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
+    }
+
+    document.getElementById('btn-play-1v1').addEventListener('click', () => startMatch('1v1'));
+    document.getElementById('btn-play').addEventListener('click', () => startMatch('5v5'));
 
     document.getElementById('btn-training').addEventListener('click', () => {
       SFX.startMusic();
