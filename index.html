@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1309,6 +1314,7 @@
         dir = 1,
         walkFrame = 0,
         kicking = false,
+        kickTimer = 0,
         stunned = false,
         awakened = false,
         flow = false,
@@ -1319,6 +1325,10 @@
 
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
+      // Small body bounce makes running visibly animated instead of sliding.
+      if (walkFrame > 0 && pose === 'normal' && !kicking) {
+        ctx.translate(0, Math.sin(walkFrame * 0.52) * 1.5);
+      }
 
       // Ground Shadow (shrinks slightly when airborne in bicycle kick)
       const airLift = pose === 'bicycle' ? Math.sin(posePhase * Math.PI) * 18 : 0;
@@ -1380,14 +1390,23 @@
       ctx.fillRect(-4 - legSwing, 23, 3, 1);
 
       if (kicking || pose === 'bicycle' || pose === 'power_windup') {
+        // Animated kicking leg: wind-up, fast extension, then recovery.
+        const kickProgress = kicking ? Math.max(0, Math.min(1, 1 - kickTimer / 0.35)) : 0.5;
+        const kickPhase = kicking ? (-0.95 + Math.sin(kickProgress * Math.PI) * 1.25) : -0.28;
+        ctx.save();
+        ctx.translate(5, 12);
+        ctx.rotate(kickPhase);
         ctx.fillStyle = outline;
-        ctx.fillRect(3, 7, 15, 6);
+        ctx.fillRect(-2, -1, 17, 7);
         ctx.fillStyle = jerseyMain;
-        ctx.fillRect(4, 8, 9, 4);
+        ctx.fillRect(0, 0, 9, 4);
+        ctx.fillStyle = skinShade;
+        ctx.fillRect(8, 0, 4, 4);
         ctx.fillStyle = '#0f172a';
-        ctx.fillRect(12, 8, 6, 4);
+        ctx.fillRect(12, -1, 7, 7);
         ctx.fillStyle = '#fde047';
-        ctx.fillRect(14, 9, 3, 2);
+        ctx.fillRect(15, 0, 3, 2);
+        ctx.restore();
       } else {
         ctx.fillStyle = outline;
         ctx.fillRect(1 + legSwing, 11, 6, 15);
@@ -2374,7 +2393,7 @@
       // The awakening is prepared first; it only completes after the dialogue animation.
       state.awakeningPending = true;
       u.awk = 100;
-      state.cutInDuration = 2.65;
+      state.cutInDuration = 4.2;
       state.cutInTimer = state.cutInDuration;
       state.cutInColor = u.style.color;
       state.cutInTitle = state.mode === 'training'
@@ -2950,6 +2969,7 @@
             dir: p.dir,
             walkFrame: p.walkFrame,
             kicking: p.kickTimer > 0,
+            kickTimer: p.kickTimer,
             stunned: p.stunTimer > 0,
             awakened: p.awakened,
             flow: p.flowActive,
@@ -3320,8 +3340,9 @@
       ctx.fillStyle = 'rgba(2, 6, 23, 0.78)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const panelY = 165;
-      const panelH = 210;
+      const isAwakeningCutIn = state.cutInSkillType === 'awakening';
+      const panelY = isAwakeningCutIn ? 105 : 165;
+      const panelH = isAwakeningCutIn ? 330 : 210;
 
       ctx.save();
       ctx.fillStyle = '#04091a';
@@ -3422,51 +3443,56 @@
       ctx.fillRect(0, panelY, canvas.width, 2);
       ctx.fillRect(0, panelY + panelH - 2, canvas.width, 2);
 
-      // Animated speech bubble: the line is typed while the awakening is still charging.
-      if (state.cutInSkillType === 'awakening') {
-        const bubbleX = 365;
-        const bubbleY = 392;
-        const bubbleW = 545;
-        const bubbleH = 92;
-        const speakProgress = Math.min(1, Math.max(0, progress / 0.78));
-        const dialogue = state.awakeningDialogue;
+      // Awakening dialogue: large on-screen speech box, typed character by character.
+      if (isAwakeningCutIn) {
+        const bubbleX = 350;
+        const bubbleY = 340;
+        const bubbleW = 570;
+        const bubbleH = 82;
+        const speakProgress = Math.min(1, Math.max(0, progress / 0.82));
+        const dialogue = state.awakeningDialogue || 'MEU VERDADEIRO EGO VAI DESPERTAR!';
         const visibleChars = Math.floor(dialogue.length * speakProgress);
-        const pulse = 1 + Math.sin(performance.now() * 0.018) * 0.035;
+        const shown = dialogue.slice(0, visibleChars);
+        const words = shown.split(' ');
+        const lines = ['', ''];
+        for (const word of words) {
+          const index = lines[0].length + (lines[0] ? 1 : 0) + word.length <= 49 ? 0 : 1;
+          lines[index] += (lines[index] ? ' ' : '') + word;
+        }
 
         ctx.save();
-        ctx.globalAlpha = Math.min(1, progress * 5 + 0.12);
+        ctx.globalAlpha = Math.min(1, 0.35 + progress * 4);
         ctx.fillStyle = '#f8fafc';
         ctx.strokeStyle = state.cutInColor;
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(bubbleX, bubbleY, bubbleW, bubbleH, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        // Speech-bubble tail points toward the character.
-        ctx.beginPath();
-        ctx.moveTo(bubbleX + 30, bubbleY + bubbleH - 5);
-        ctx.lineTo(bubbleX + 8, bubbleY + bubbleH + 17);
-        ctx.lineTo(bubbleX + 72, bubbleY + bubbleH - 5);
+        ctx.moveTo(bubbleX + 12, bubbleY);
+        ctx.lineTo(bubbleX + bubbleW - 12, bubbleY);
+        ctx.quadraticCurveTo(bubbleX + bubbleW, bubbleY, bubbleX + bubbleW, bubbleY + 12);
+        ctx.lineTo(bubbleX + bubbleW, bubbleY + bubbleH - 12);
+        ctx.quadraticCurveTo(bubbleX + bubbleW, bubbleY + bubbleH, bubbleX + bubbleW - 12, bubbleY + bubbleH);
+        ctx.lineTo(bubbleX + 68, bubbleY + bubbleH);
+        ctx.lineTo(bubbleX + 34, bubbleY + bubbleH + 19);
+        ctx.lineTo(bubbleX + 42, bubbleY + bubbleH);
+        ctx.lineTo(bubbleX + 12, bubbleY + bubbleH);
+        ctx.quadraticCurveTo(bubbleX, bubbleY + bubbleH, bubbleX, bubbleY + bubbleH - 12);
+        ctx.lineTo(bubbleX, bubbleY + 12);
+        ctx.quadraticCurveTo(bubbleX, bubbleY, bubbleX + 12, bubbleY);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 9px "Press Start 2P"';
-        const line1 = dialogue.slice(0, Math.min(visibleChars, 48));
-        const line2 = visibleChars > 48 ? dialogue.slice(48, visibleChars) : '';
-        ctx.fillText(line1, bubbleX + 18, bubbleY + 34);
-        if (line2) ctx.fillText(line2, bubbleX + 18, bubbleY + 62);
-
-        // Three pulsing sound marks make the character visibly "speak".
+        ctx.font = 'bold 11px Arial, sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lines[0], bubbleX + 18, bubbleY + 29, bubbleW - 38);
+        ctx.fillText(lines[1], bubbleX + 18, bubbleY + 56, bubbleW - 38);
         ctx.fillStyle = state.cutInColor;
-        for (let i = 0; i < 3; i++) {
-          const markHeight = (7 + i * 3) * pulse;
-          ctx.fillRect(bubbleX + bubbleW - 38 + i * 9, bubbleY - 17 - markHeight, 4, markHeight);
-        }
+        ctx.font = 'bold 10px Arial, sans-serif';
+        ctx.fillText('FALANDO...', bubbleX + bubbleW - 112, bubbleY - 10);
         ctx.restore();
       }
+
     }
 
     // =========================================================================
