@@ -804,7 +804,7 @@
             <button type="button" class="btn" id="online-cancel" style="margin-top:8px">VOLTAR</button>
           </div>
           <div class="match-mode-buttons">
-            <button type="button" class="btn btn-play" id="btn-play-1v1">PARTIDA 1v1</button>
+            <button type="button" class="btn btn-play" id="btn-play-1v1" onclick="openOnlinePanel(event)">PARTIDA 1v1</button>
             <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
             <button class="btn btn-training" id="btn-training">MODO TREINO</button>
           </div>
@@ -4331,22 +4331,29 @@
       showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
     }
 
-    // O botão 1v1 abre SEMPRE o painel de sala online; nunca inicia uma partida contra IA.
-    const btnOnline1v1 = document.getElementById('btn-play-1v1');
-    const onlinePanel = document.getElementById('online-panel');
-    if (btnOnline1v1 && onlinePanel) {
-      btnOnline1v1.type = 'button';
-      btnOnline1v1.addEventListener('click', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        onlinePanel.style.display = 'block';
-        onlinePanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        onlineStatus('Painel online aberto. Clique em CRIAR SALA para gerar seu código.');
-      }, true);
-    }
+    // O botão 1v1 abre um modal online independente do layout do lobby.
+    // A abertura também é chamada diretamente pelo onclick do próprio botão,
+    // evitando que outro listener antigo desvie o clique para a partida contra IA.
+    window.openOnlinePanel = function(event) {
+      if (event) { event.preventDefault(); event.stopPropagation(); }
+      const panel = document.getElementById('online-panel');
+      const lobby = document.getElementById('lobby-screen');
+      const hud = document.getElementById('hud');
+      const training = document.getElementById('training-controls');
+      if (!panel) return false;
+      if (lobby) lobby.style.display = 'flex';
+      if (hud) hud.style.display = 'none';
+      if (training) training.style.display = 'none';
+      inMatch = false;
+      // Coloca o painel diretamente no body para não ser cortado pelo lobby/canvas.
+      if (panel.parentElement !== document.body) document.body.appendChild(panel);
+      panel.style.cssText = 'display:flex !important; position:fixed; inset:0; z-index:999999; margin:0; padding:24px; width:100%; height:100%; max-width:none; box-sizing:border-box; background:rgba(2,6,23,.94); border:0; border-radius:0; align-items:center; justify-content:center; flex-direction:column; gap:12px; text-align:center; color:#e0f2fe;';
+      onlineStatus('Painel online aberto. Clique em CRIAR SALA para gerar seu código.');
+      return false;
+    };
     document.getElementById('online-create').addEventListener('click', onlineCreateRoom);
     document.getElementById('online-join').addEventListener('click', onlineJoinRoom);
-    document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.display='none'; });
+    document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.setProperty('display','none','important'); });
     document.getElementById('btn-play').addEventListener('click', () => startMatch('5v5'));
 
     document.getElementById('btn-training').addEventListener('click', () => {
