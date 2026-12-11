@@ -771,7 +771,7 @@
           <div class="roster-grid" id="roster-grid"></div>
           <div class="mini-controls">
             <strong>WASD:</strong> Mover | <strong>M1/M2:</strong> Chutar/Passe | <strong>1/2:</strong> Base<br>
-            <strong>G:</strong> Despertar [3/4] | <strong>T:</strong> Ativar Flow Equipado!
+            <strong>G:</strong> Despertar [3/4] | <strong>T:</strong> Ativar Flow | <strong>M:</strong> Música ON/OFF
           </div>
         </div>
       </div>
@@ -784,9 +784,60 @@
     // =========================================================================
     const SFX = (() => {
       let ctx = null;
+      let musicTimer = null;
+      let musicStep = 0;
+      let musicEnabled = false;
       const init = () => {
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === 'suspended') ctx.resume();
+      };
+      // Trilha instrumental original gerada pelo navegador: energia de anime esportivo,
+      // sem reproduzir a música protegida de Blue Lock Rivals.
+      const musicNote = (freq, start, duration, type = 'triangle', volume = 0.035) => {
+        if (!ctx || !musicEnabled) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1800, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(volume, start + 0.025);
+        gain.gain.setValueAtTime(volume, start + Math.max(0.03, duration - 0.06));
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + duration + 0.02);
+      };
+      const musicLoop = () => {
+        if (!musicEnabled || !ctx) return;
+        const bpm = 112, beat = 60 / bpm, now = ctx.currentTime + 0.04;
+        const melody = [440, 523.25, 659.25, 587.33, 493.88, 587.33, 698.46, 659.25,
+                        392, 493.88, 587.33, 659.25, 440, 523.25, 659.25, 783.99];
+        const bass = [110, 110, 130.81, 130.81, 98, 98, 146.83, 146.83];
+        const step = musicStep % 16;
+        musicNote(melody[step], now, beat * 0.82, 'sawtooth', 0.022);
+        if (step % 2 === 0) musicNote(bass[(step / 2) % bass.length], now, beat * 1.65, 'triangle', 0.045);
+        if (step % 4 === 0) {
+          musicNote(65.4, now, 0.12, 'sine', 0.055);
+          musicNote(180, now + 0.01, 0.08, 'square', 0.012);
+        }
+        musicStep++;
+        musicTimer = setTimeout(musicLoop, beat * 1000);
+      };
+      const startMusic = () => {
+        try {
+          init();
+          if (musicEnabled) return;
+          musicEnabled = true;
+          musicStep = 0;
+          musicLoop();
+        } catch (e) {}
+      };
+      const stopMusic = () => {
+        musicEnabled = false;
+        if (musicTimer) clearTimeout(musicTimer);
+        musicTimer = null;
       };
 
       const playTone = (freq, type, duration, vol = 0.15, slideTo = null) => {
@@ -842,7 +893,10 @@
           playTone(180, 'sawtooth', 0.45, 0.22, 760);
           setTimeout(() => playTone(980, 'square', 0.35, 0.18, 490), 150);
         },
-        spin: () => playTone(520, 'square', 0.06, 0.1, 780)
+        spin: () => playTone(520, 'square', 0.06, 0.1, 780),
+        startMusic,
+        stopMusic,
+        isMusicPlaying: () => musicEnabled
       };
     })();
 
@@ -890,10 +944,10 @@
         id: 'sae', name: 'SAE ITOSHI', number: '10', rarity: 'WORLD CLASS',
         color: '#f43f5e', aura: '#fb7185', hairBase: '#881337', hairMid: '#be123c', hairLight: '#fda4af',
         hairStyle: 'sae', eyeColor: '#0d9488', skin: '#fde6d2', skinShade: '#eab89b',
-        speed: 176, power: 1.34, s1: 'MAGIC TURN', s2: 'BEAUTIFUL SHOT',
-        awkS1: 'FIBONACCI NUTMEG', awkType1: 'awk_omni_dribble',
-        awkS2: 'ZERO ANGLE CURVE', awkType2: 'awk_curve_bomb',
-        arch: 'curve', desc: 'World Class: Drible cirúrgico [1] e trivela perfeita no ângulo [2].'
+        speed: 176, power: 1.30, s1: 'MAGIC TURN', s2: 'PERFECT PASS',
+        awkS1: 'HEEL FLICK', awkType1: 'awk_omni_dribble',
+        awkS2: "YOU'LL NEVER SURPASS ME", awkType2: 'awk_curve_bomb',
+        arch: 'dribble', desc: 'World Class: Controle técnico, passe perfeito, visão de campo e finalização especial no despertar.'
       },
       lorenzo: {
         id: 'lorenzo', name: 'DON LORENZO', number: '02', rarity: 'WORLD CLASS',
@@ -1161,7 +1215,7 @@
         color: '#94a3b8', aura: '#0ea5e9', hairBase: '#172554', hairMid: '#1e40af', hairLight: '#3b82f6',
         hairStyle: 'isagi', eyeColor: '#2563eb', skin: '#fde6d2', skinShade: '#eab89b',
         speed: 156, power: 1.06, s1: 'DIRECT SHOT', s2: 'METAVISION',
-        awkS1: 'DIRECT SHOT', awkType1: 'awk_direct_shot',
+        awkS1: 'FLOW DIRECT VOLLEY', awkType1: 'awk_air_volley',
         awkS2: 'EGOIST STRIKE', awkType2: 'awk_mega_shot',
         arch: 'volley', desc: 'Rare: Voleio Direto letal [1] e leitura espacial de campo [2].'
       },
@@ -2160,6 +2214,33 @@
       const st = u.style;
       const ang = aimAngleFromUser(u);
 
+      if (st.id === 'sae') {
+        if (state.ball.owner !== u) {
+          showBanner('SAE PRECISA ESTAR COM A BOLA PARA PASSAR!', '#f59e0b');
+          return;
+        }
+        const teammates = state.players.filter(p => p.team === 'blue' && p !== u);
+        if (!teammates.length) {
+          showBanner('NENHUM COMPANHEIRO DISPONÍVEL!', '#f59e0b');
+          return;
+        }
+        const target = teammates
+          .map(p => ({ p, score: Math.hypot(p.x - u.x, p.y - u.y) +
+            (Math.cos(ang) * (p.x - u.x) + Math.sin(ang) * (p.y - u.y) < 0 ? 260 : 0) }))
+          .sort((a, b) => a.score - b.score)[0].p;
+        const passAng = Math.atan2(target.y - u.y, target.x - u.x);
+        state.ball.owner = null;
+        state.ball.vx = Math.cos(passAng) * 500;
+        state.ball.vy = Math.sin(passAng) * 500;
+        state.ball.vz = 95;
+        state.ball.curve = 0;
+        u.kickTimer = 0.22;
+        SFX.pass();
+        spawnParticles(u.x, u.y, st.aura, 18);
+        showBanner('PERFECT PASS!', st.color);
+        addUserAwk(u, 16);
+        return;
+      }
       if (st.arch === 'vision' || st.id === 'kaiser' || st.id === 'nel_isagi') {
         u.flow = Math.min(100, u.flow + 38);
         addUserAwk(u, 22);
@@ -2198,7 +2279,7 @@
         showBanner('BOLA MUITO LONGE!', '#f87171');
         return;
       }
-      if ((skillType === 'awk_air_volley' || skillType === 'awk_direct_shot' || skillType === 'awk_curve_bomb' || skillType === 'awk_mega_shot') &&
+      if ((skillType === 'awk_air_volley' || skillType === 'awk_curve_bomb' || skillType === 'awk_mega_shot') &&
           b.owner !== u && Math.hypot(b.x - u.x, b.y - u.y) >= 95) {
         u.cd[cdKey] = 0.8;
         showBanner('APROXIME-SE DA BOLA!', '#f87171');
@@ -2320,25 +2401,6 @@
           b.owner = u;
           b.z = 0;
           spawnParticles(u.x, u.y, anim.color, 34);
-        }
-
-      } else if (anim.type === 'awk_direct_shot') {
-        // Isagi Yoichi: grounded Direct Shot — quick first-time strike without a bicycle kick.
-        b.owner = null;
-        if (p < 0.42) {
-          b.x = u.x + u.dir * 20;
-          b.y = u.y + 12;
-          b.z = 3 + Math.sin((p / 0.42) * Math.PI) * 5;
-          u.vx = Math.cos(anim.ang) * 95;
-          u.vy = Math.sin(anim.ang) * 95;
-        } else if (!anim.impactDone) {
-          anim.impactDone = true;
-          state.shake = 16;
-          b.superTrailColor = anim.color;
-          b.superTrailTimer = 0.9;
-          shootBall(1.72, anim.ang, 0, true, anim.skillName, true);
-          spawnParticles(u.x + u.dir * 18, u.y + 8, '#ffffff', 30);
-          spawnParticles(u.x, u.y, anim.color, 24);
         }
 
       } else if (anim.type === 'awk_air_volley') {
@@ -2980,7 +3042,6 @@
           if (p.isUser && anim) {
             posePhase = Math.min(1, anim.timer / anim.duration);
             if (anim.type === 'awk_air_volley') pose = 'bicycle';
-            else if (anim.type === 'awk_direct_shot') pose = 'power_windup';
             else if (anim.type === 'awk_omni_dribble') pose = 'spin';
             else if (anim.type === 'awk_warp') pose = 'dash';
             else if (anim.type === 'awk_mega_shot' || anim.type === 'awk_curve_bomb') pose = 'power_windup';
@@ -3143,46 +3204,6 @@
           }
           ctx.closePath();
           ctx.stroke();
-        }
-
-      } else if (anim.type === 'awk_direct_shot') {
-        if (!foreground) {
-          // Isagi's direct-shot target line and short grounded charge ring.
-          ctx.save();
-          ctx.translate(u.x, u.y + 8);
-          ctx.rotate(anim.ang);
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 3;
-          ctx.setLineDash([9, 7]);
-          ctx.beginPath();
-          ctx.moveTo(12, 0);
-          ctx.lineTo(150 + p * 100, 0);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.strokeStyle = anim.color;
-          ctx.lineWidth = 5;
-          ctx.beginPath();
-          ctx.arc(0, 0, 22 + p * 26, -0.65, 0.65);
-          ctx.stroke();
-          ctx.restore();
-        } else if (p >= 0.40) {
-          ctx.save();
-          ctx.translate(u.x, u.y + 8);
-          ctx.rotate(anim.ang);
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 7;
-          ctx.beginPath();
-          ctx.moveTo(18, 0);
-          ctx.lineTo(260 + p * 160, 0);
-          ctx.stroke();
-          ctx.strokeStyle = anim.color;
-          ctx.lineWidth = 13;
-          ctx.globalAlpha = 0.65;
-          ctx.beginPath();
-          ctx.moveTo(18, 0);
-          ctx.lineTo(220 + p * 130, 0);
-          ctx.stroke();
-          ctx.restore();
         }
 
       } else if (anim.type === 'awk_air_volley') {
@@ -3896,6 +3917,7 @@
 
     function exitToLobby() {
       inMatch = false;
+      SFX.stopMusic();
       state.awkAnim = null;
       document.getElementById('hud').style.display = 'none';
       document.getElementById('training-controls').style.display = 'none';
@@ -3985,6 +4007,7 @@
     });
 
     document.getElementById('btn-play').addEventListener('click', () => {
+      SFX.startMusic();
       state.mode = 'match';
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
@@ -3999,6 +4022,7 @@
     });
 
     document.getElementById('btn-training').addEventListener('click', () => {
+      SFX.startMusic();
       state.mode = 'training';
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
@@ -4022,6 +4046,9 @@
 
     window.addEventListener('keydown', e => {
       keys[e.code] = true;
+      if (e.code === 'KeyM') {
+        if (SFX.isMusicPlaying()) SFX.stopMusic(); else SFX.startMusic();
+      }
       if (!inMatch) return;
       if (e.code === 'Space') { e.preventDefault(); useFlick(); }
       if (e.code === 'KeyQ') useAnkleBreaker();
