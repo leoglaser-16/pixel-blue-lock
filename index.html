@@ -1115,9 +1115,8 @@
       };
     })();
 
-    // A música começa no primeiro toque/clique do usuário (regra de autoplay do navegador).
-    document.addEventListener('pointerdown', () => SFX.startMusic(), { once: true, passive: true });
-    document.addEventListener('keydown', () => SFX.startMusic(), { once: true });
+    // A música de fundo toca no lobby. Ao entrar em partida/treino, ela para;
+    // ao voltar ao lobby, é retomada. O navegador libera o áudio após interação.
 
     // =========================================================================
     // 2. COMPLETE BLUE LOCK RIVALS STYLES DATABASE (35 CHARACTERS + AWK SKILLS)
@@ -2326,7 +2325,7 @@
       document.getElementById('training-controls').style.display = 'none';
       state.scoreBlue = 0; state.scoreRed = 0; state.timeLeft = 180;
       createPlayers(); resetPositions('blue'); inMatch = true;
-      SFX.startMusic(); SFX.whistle();
+      SFX.stopMusic(); SFX.whistle();
       showBanner(online.role === 'host' ? 'SALA ONLINE // VOCÊ É AZUL' : 'CONECTADO // VOCÊ É VERMELHO', '#38bdf8');
     }
     function onlineSend(data) { if (online.conn && online.conn.open) online.conn.send(data); }
@@ -2854,8 +2853,7 @@
       if (!u) return;
       if (state.awakeningPending || state.cutInTimer > 0) return;
       if (u.awakened) {
-        showBanner('DESPERTAR JÁ ESTÁ ATIVO!', '#38bdf8');
-        return;
+        return; // Não exibe aviso nem interrompe o jogador ao pressionar G novamente.
       }
       if (state.mode !== 'training' && u.awk < 100) {
         showBanner('DESPERTAR PRECISA DE 100% — ATUAL: ' + Math.floor(u.awk) + '%', '#f59e0b');
@@ -4386,14 +4384,11 @@
       document.getElementById('hud').style.display = 'none';
       document.getElementById('training-controls').style.display = 'none';
       document.getElementById('lobby-screen').style.display = 'flex';
+      SFX.startMusic();
       updateLobbyUI();
     }
 
-    // Inicia a trilha na primeira interação permitida pelo navegador.
-    // O evento é executado após um gesto real do jogador, evitando bloqueio de autoplay.
-    document.addEventListener('pointerdown', () => {
-      if (!SFX.isMusicPlaying()) SFX.startMusic();
-    }, { once: true, passive: true });
+    // A trilha de fundo é retomada somente no lobby.
 
     // =========================================================================
     // 10. EVENTS & MAIN LOOP
@@ -4483,7 +4478,7 @@
     });
 
     function startMatch(format) {
-      SFX.startMusic();
+      SFX.stopMusic();
       state.mode = 'match';
       state.matchFormat = format;
       document.getElementById('lobby-screen').style.display = 'none';
@@ -4522,9 +4517,12 @@
     document.getElementById('online-join').addEventListener('click', onlineJoinRoom);
     document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.setProperty('display','none','important'); });
     document.getElementById('btn-play').addEventListener('click', () => startMatch('5v5'));
+    document.addEventListener('pointerdown', () => {
+      if (!inMatch && document.getElementById('lobby-screen').style.display !== 'none' && !SFX.isMusicPlaying()) SFX.startMusic();
+    }, { once: true });
 
     document.getElementById('btn-training').addEventListener('click', () => {
-      SFX.startMusic();
+      SFX.stopMusic();
       state.mode = 'training';
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
