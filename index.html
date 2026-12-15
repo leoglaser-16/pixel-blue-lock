@@ -830,11 +830,17 @@
     // =========================================================================
     const SFX = (() => {
       let ctx = null;
+      let musicBus = null;
       let musicTimer = null;
       let musicStep = 0;
       let musicEnabled = false;
       const init = () => {
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (!musicBus) {
+          musicBus = ctx.createGain();
+          musicBus.gain.value = 0;
+          musicBus.connect(ctx.destination);
+        }
         if (ctx.state === 'suspended') ctx.resume();
       };
       // Trilha instrumental original gerada pelo navegador: energia de anime esportivo,
@@ -852,7 +858,7 @@
         gain.gain.linearRampToValueAtTime(volume, start + 0.025);
         gain.gain.setValueAtTime(volume, start + Math.max(0.03, duration - 0.06));
         gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc.connect(filter); filter.connect(gain); gain.connect(musicBus);
         osc.start(start); osc.stop(start + duration + 0.02);
       };
       const musicLoop = () => {
@@ -904,6 +910,8 @@
           init();
           if (musicEnabled) return;
           musicEnabled = true;
+          musicBus.gain.cancelScheduledValues(ctx.currentTime);
+          musicBus.gain.setTargetAtTime(1, ctx.currentTime, 0.015);
           musicStep = 0;
           musicLoop();
         } catch (e) {}
@@ -912,6 +920,12 @@
         musicEnabled = false;
         if (musicTimer) clearTimeout(musicTimer);
         musicTimer = null;
+        // Silencia imediatamente também as notas já agendadas; não deixa a
+        // trilha do lobby continuar tocando depois de entrar no treino/partida.
+        if (musicBus && ctx) {
+          musicBus.gain.cancelScheduledValues(ctx.currentTime);
+          musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+        }
       };
 
       // Temas de despertar originais e individualizados por personagem.
@@ -4547,7 +4561,15 @@
     window.addEventListener('keydown', e => {
       keys[e.code] = true;
       if (e.code === 'KeyM') {
-        if (SFX.isMusicPlaying()) SFX.stopMusic(); else SFX.startMusic();
+        // A tecla M só controla a trilha do lobby. Em partida/treino,
+        // mantém a música de fundo desligada; a trilha de despertar é independente.
+        if (inMatch) {
+          SFX.stopMusic();
+        } else if (SFX.isMusicPlaying()) {
+          SFX.stopMusic();
+        } else {
+          SFX.startMusic();
+        }
       }
       if (!inMatch) return;
       if (e.code === 'Space') { e.preventDefault(); if(online.role==='guest') onlineSend({type:'action',action:'flick'}); else useFlick(); }
