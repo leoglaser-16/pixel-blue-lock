@@ -914,71 +914,144 @@
         musicTimer = null;
       };
 
-      // Tema de despertar original: riff de guitarra elétrica + bateria rock.
-      // É acionado somente durante a animação de despertar, sem copiar a faixa de BLR.
-      const playAwakeningTheme = () => {
+      // Temas de despertar originais e individualizados por personagem.
+      // A inspiração é a variedade/intensidade de trilhas de jogos de futebol anime;
+      // nenhuma melodia ou gravação de Blue Lock Rivals é reproduzida.
+      const playAwakeningTheme = (characterId = 'isagi') => {
         try {
           init();
-          const bpm = 116;
-          const beat = 60 / bpm;
-          const start = ctx.currentTime + 0.08;
-          const riff = [220, 293.66, 349.23, 293.66, 196, 261.63, 329.63, 392, 220, 293.66, 349.23, 440, 392, 349.23, 293.66, 440];
+          const presets = {
+            nel_chigiri: { bpm: 156, root: 196, scale: [0, 7, 10, 14, 12, 10, 7, 5], style: 'bright' },
+            chigiri:     { bpm: 150, root: 196, scale: [0, 7, 10, 14, 12, 7, 5, 3], style: 'bright' },
+            isagi:       { bpm: 142, root: 164.81, scale: [0, 3, 7, 10, 14, 12, 10, 7], style: 'precise' },
+            nel_isagi:   { bpm: 148, root: 164.81, scale: [0, 7, 10, 12, 15, 12, 10, 7], style: 'precise' },
+            kaiser:      { bpm: 160, root: 146.83, scale: [0, 3, 7, 10, 15, 14, 10, 7], style: 'industrial' },
+            rin:         { bpm: 132, root: 138.59, scale: [0, 3, 5, 10, 12, 10, 8, 5], style: 'dark' },
+            nel_rin:     { bpm: 136, root: 138.59, scale: [0, 3, 7, 10, 13, 12, 10, 3], style: 'dark' },
+            shidou:      { bpm: 168, root: 155.56, scale: [0, 7, 10, 15, 14, 10, 17, 12], style: 'chaos' },
+            nel_shidou:  { bpm: 172, root: 155.56, scale: [0, 7, 12, 15, 10, 17, 14, 7], style: 'chaos' },
+            bachira:     { bpm: 146, root: 174.61, scale: [0, 3, 7, 10, 14, 10, 7, 5], style: 'groove' },
+            nel_bachira: { bpm: 152, root: 174.61, scale: [0, 5, 7, 12, 10, 7, 14, 12], style: 'groove' },
+            king:        { bpm: 128, root: 130.81, scale: [0, 3, 7, 8, 10, 7, 5, 3], style: 'heavy' },
+            nel_king:    { bpm: 134, root: 130.81, scale: [0, 7, 8, 10, 15, 10, 8, 3], style: 'heavy' },
+            nagi:        { bpm: 118, root: 185, scale: [0, 7, 12, 14, 12, 7, 5, 2], style: 'dream' },
+            nel_nagi:    { bpm: 122, root: 185, scale: [0, 7, 12, 15, 14, 12, 7, 5], style: 'dream' },
+            sae:         { bpm: 144, root: 164.81, scale: [0, 4, 7, 11, 14, 11, 9, 7], style: 'slick' },
+            lorenzo:     { bpm: 138, root: 146.83, scale: [0, 5, 7, 12, 10, 7, 5, 3], style: 'funk' },
+            reo:         { bpm: 140, root: 174.61, scale: [0, 4, 7, 11, 12, 11, 7, 4], style: 'slick' },
+            nel_reo:     { bpm: 146, root: 174.61, scale: [0, 7, 11, 14, 12, 11, 7, 4], style: 'slick' },
+            kunigami:    { bpm: 126, root: 123.47, scale: [0, 7, 10, 12, 15, 12, 10, 7], style: 'heavy' },
+            loki:        { bpm: 176, root: 207.65, scale: [0, 7, 12, 14, 19, 14, 12, 7], style: 'bright' },
+            lavinho:     { bpm: 132, root: 164.81, scale: [0, 3, 7, 10, 12, 10, 7, 5], style: 'groove' },
+            snuffy:      { bpm: 124, root: 146.83, scale: [0, 5, 7, 10, 12, 10, 7, 5], style: 'funk' },
+            aiku:        { bpm: 130, root: 146.83, scale: [0, 3, 7, 10, 12, 10, 8, 5], style: 'heavy' },
+            nel_aiku:    { bpm: 136, root: 146.83, scale: [0, 5, 7, 10, 14, 10, 7, 3], style: 'heavy' },
+            hiori:       { bpm: 134, root: 174.61, scale: [0, 4, 7, 11, 14, 11, 7, 4], style: 'dream' },
+            yukimiya:    { bpm: 148, root: 185, scale: [0, 7, 10, 14, 17, 14, 10, 7], style: 'bright' },
+            karasu:      { bpm: 138, root: 155.56, scale: [0, 3, 7, 10, 13, 10, 7, 3], style: 'funk' },
+            zantetsu:    { bpm: 162, root: 196, scale: [0, 7, 10, 12, 14, 12, 10, 7], style: 'industrial' },
+            ness:        { bpm: 142, root: 185, scale: [0, 4, 7, 11, 12, 11, 7, 4], style: 'dream' },
+            charles:     { bpm: 150, root: 174.61, scale: [0, 5, 7, 12, 14, 12, 7, 5], style: 'groove' },
+            niko:        { bpm: 128, root: 138.59, scale: [0, 3, 7, 10, 12, 10, 7, 3], style: 'dark' },
+            kiyora:      { bpm: 144, root: 164.81, scale: [0, 7, 10, 14, 12, 10, 7, 5], style: 'precise' },
+            sendou:      { bpm: 148, root: 174.61, scale: [0, 5, 7, 10, 14, 12, 10, 7], style: 'bright' },
+            otoya:       { bpm: 154, root: 164.81, scale: [0, 7, 10, 12, 14, 10, 7, 5], style: 'groove' },
+            bunny:       { bpm: 140, root: 185, scale: [0, 4, 7, 11, 14, 11, 9, 7], style: 'slick' },
+            nel_bunny:   { bpm: 146, root: 185, scale: [0, 7, 11, 14, 16, 14, 11, 7], style: 'slick' },
+            kurona:      { bpm: 158, root: 196, scale: [0, 5, 7, 12, 14, 12, 10, 7], style: 'bright' },
+            raichi:      { bpm: 154, root: 146.83, scale: [0, 7, 10, 12, 15, 12, 10, 7], style: 'heavy' },
+            gagamaru:    { bpm: 126, root: 164.81, scale: [0, 5, 7, 12, 10, 7, 5, 3], style: 'funk' },
+            igaguri:     { bpm: 138, root: 155.56, scale: [0, 3, 7, 10, 12, 10, 7, 5], style: 'chaos' }
+          };
+          const preset = presets[characterId] || (() => {
+            const keys = Object.keys(presets);
+            let hash = 0;
+            for (let i = 0; i < String(characterId).length; i++) hash = (hash * 31 + String(characterId).charCodeAt(i)) >>> 0;
+            const base = presets[keys[hash % keys.length]];
+            return { ...base, root: base.root * Math.pow(2, ((hash % 5) - 2) / 12), bpm: base.bpm + (hash % 9) - 4 };
+          })();
+          const beat = 60 / preset.bpm;
+          const start = ctx.currentTime + 0.07;
+          const style = preset.style;
+          const scale = preset.scale;
+          const guitarWave = style === 'dream' ? 'triangle' : (style === 'industrial' || style === 'heavy' ? 'sawtooth' : 'square');
+          const leadGain = style === 'dream' ? 0.035 : 0.052;
 
-          // Guitarra: duas camadas levemente desafinadas, ataque rápido e sustain curto.
-          riff.forEach((freq, i) => {
-            const t = start + i * beat * 0.5;
+          const guitarNote = (freq, t, duration, accent = 1) => {
             [1, 2].forEach((layer) => {
               const osc = ctx.createOscillator();
               const filter = ctx.createBiquadFilter();
               const gain = ctx.createGain();
-              osc.type = layer === 1 ? 'sawtooth' : 'triangle';
+              osc.type = layer === 1 ? guitarWave : 'triangle';
               osc.frequency.setValueAtTime(freq * (layer === 1 ? 1 : 2), t);
-              if (layer === 1) osc.detune.setValueAtTime(-7, t);
+              if (style === 'chaos') osc.detune.setValueAtTime(layer === 1 ? -13 : 9, t);
+              else osc.detune.setValueAtTime(layer === 1 ? -5 : 4, t);
               filter.type = 'lowpass';
-              filter.frequency.setValueAtTime(layer === 1 ? 2200 : 3200, t);
+              filter.frequency.setValueAtTime(style === 'dream' ? 1500 : 3000, t);
               gain.gain.setValueAtTime(0.0001, t);
-              gain.gain.linearRampToValueAtTime(layer === 1 ? 0.055 : 0.022, t + 0.012);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t + beat * 0.43);
+              gain.gain.linearRampToValueAtTime(leadGain * accent / layer, t + 0.012);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
               osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-              osc.start(t); osc.stop(t + beat * 0.46);
+              osc.start(t); osc.stop(t + duration + 0.015);
             });
-          });
-
-          // Bateria sintetizada: bumbo grave, caixa ruidosa e chimbal em contratempo.
-          const kick = (t) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(125, t);
-            osc.frequency.exponentialRampToValueAtTime(42, t + 0.16);
-            gain.gain.setValueAtTime(0.22, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(t); osc.stop(t + 0.2);
           };
-          const noiseHit = (t, duration, volume, highpass) => {
+          const bassNote = (freq, t, duration) => {
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const gain = ctx.createGain();
+            osc.type = style === 'funk' ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(freq, t);
+            filter.type = 'lowpass'; filter.frequency.setValueAtTime(420, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.045, t + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+            osc.start(t); osc.stop(t + duration + 0.02);
+          };
+          const kick = (t, power = 1) => {
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(145, t);
+            osc.frequency.exponentialRampToValueAtTime(38, t + 0.17);
+            gain.gain.setValueAtTime(0.24 * power, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+            osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + 0.21);
+          };
+          const drumNoise = (t, duration, volume, cutoff, type = 'highpass') => {
             const length = Math.max(1, Math.floor(ctx.sampleRate * duration));
             const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
             const data = buffer.getChannelData(0);
-            for (let j = 0; j < length; j++) data[j] = Math.random() * 2 - 1;
-            const src = ctx.createBufferSource();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
-            src.buffer = buffer;
-            filter.type = 'highpass'; filter.frequency.setValueAtTime(highpass, t);
-            gain.gain.setValueAtTime(volume, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-            src.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
-            src.start(t); src.stop(t + duration);
+            for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+            const src = ctx.createBufferSource(); const filter = ctx.createBiquadFilter(); const gain = ctx.createGain();
+            src.buffer = buffer; filter.type = type; filter.frequency.setValueAtTime(cutoff, t);
+            gain.gain.setValueAtTime(volume, t); gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start(t); src.stop(t + duration);
           };
-          for (let bar = 0; bar < 2; bar++) {
-            const base = start + bar * beat * 4;
-            kick(base); kick(base + beat * 2);
-            noiseHit(base + beat, 0.19, 0.095, 1400);
-            noiseHit(base + beat * 3, 0.19, 0.095, 1400);
-            for (let h = 0; h < 8; h++) noiseHit(base + h * beat * 0.5, 0.035, 0.018, 7000);
+
+          // Quatro compassos: riff, baixo e bateria mudam conforme a identidade do jogador.
+          const rhythm = style === 'heavy' ? [0, 1.5, 2] : style === 'dream' ? [0, 2] : [0, 1.5, 2.5];
+          for (let bar = 0; bar < 4; bar++) {
+            const barStart = start + bar * beat * 4;
+            for (let step = 0; step < 8; step++) {
+              const noteIndex = (step + bar * (style === 'chaos' ? 3 : 1)) % scale.length;
+              const noteTime = barStart + step * beat * 0.5;
+              if (style !== 'dream' || step % 2 === 0) {
+                guitarNote(preset.root * Math.pow(2, scale[noteIndex] / 12), noteTime, beat * (style === 'dream' ? 0.72 : 0.34), step % 4 === 0 ? 1.25 : 0.82);
+              }
+            }
+            bassNote(preset.root / 2, barStart, beat * 1.65);
+            bassNote(preset.root * (style === 'dark' ? 0.75 : 0.667), barStart + beat * 2, beat * 1.25);
+            rhythm.forEach((b) => kick(barStart + beat * b, b === 0 ? 1.15 : 0.85));
+            drumNoise(barStart + beat, 0.16, style === 'heavy' ? 0.14 : 0.095, 1300);
+            drumNoise(barStart + beat * 3, 0.16, 0.095, 1300);
+            for (let h = 0; h < 8; h++) {
+              const hatTime = barStart + h * beat * 0.5;
+              drumNoise(hatTime, 0.025, style === 'industrial' ? 0.035 : 0.018, 7200);
+            }
+            if (style === 'industrial' || style === 'chaos') {
+              drumNoise(barStart + beat * 2.75, 0.11, 0.07, 900, 'bandpass');
+            }
           }
-        } catch (e) {}
+        } catch (e) { console.warn('Falha ao tocar tema de despertar:', e); }
       };
 
       const playTone = (freq, type, duration, vol = 0.15, slideTo = null) => {
@@ -2803,7 +2876,8 @@
       state.cutInSub = `[3] ${u.style.awkS1}   |   [4] ${u.style.awkS2}`;
       state.cutInSkillType = 'awakening';
       SFX.awaken();
-      SFX.playAwakeningTheme();
+      // Trilha de guitarra + bateria aplicada a qualquer personagem selecionado.
+      SFX.playAwakeningTheme(u.style.id);
       spawnParticles(u.x, u.y, u.style.color, 30);
     }
 
