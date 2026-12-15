@@ -834,6 +834,11 @@
       let musicTimer = null;
       let musicStep = 0;
       let musicEnabled = false;
+      let gameplayAudioMode = false;
+      const setGameplayAudioMode = (active) => {
+        gameplayAudioMode = !!active;
+        if (gameplayAudioMode) stopMusic();
+      };
       const init = () => {
         if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
         if (!musicBus) {
@@ -862,7 +867,7 @@
         osc.start(start); osc.stop(start + duration + 0.02);
       };
       const musicLoop = () => {
-        if (!musicEnabled || !ctx) return;
+        if (!musicEnabled || !ctx || gameplayAudioMode) return;
         // Trilha original de futebol/anime: eletrônica, rápida e intensa.
         // Não utiliza áudio extraído de Blue Lock Rivals.
         const bpm = 138, beat = 60 / bpm, now = ctx.currentTime + 0.035;
@@ -907,6 +912,7 @@
       };
       const startMusic = () => {
         try {
+          if (gameplayAudioMode) return;
           init();
           if (musicEnabled) return;
           musicEnabled = true;
@@ -924,7 +930,7 @@
         // trilha do lobby continuar tocando depois de entrar no treino/partida.
         if (musicBus && ctx) {
           musicBus.gain.cancelScheduledValues(ctx.currentTime);
-          musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.008);
+          musicBus.gain.setValueAtTime(0, ctx.currentTime);
         }
       };
 
@@ -1125,7 +1131,8 @@
         spin: () => playTone(520, 'square', 0.06, 0.1, 780),
         startMusic,
         stopMusic,
-        isMusicPlaying: () => musicEnabled
+        setGameplayAudioMode,
+        isMusicPlaying: () => musicEnabled && !gameplayAudioMode
       };
     })();
 
@@ -2296,6 +2303,7 @@
     }
 
     function showBanner(text, color = '#fde047') {
+      if (/despertar.*j[aá]\s*est[aá]\s*ativ[oa]|j[aá]\s*est[aá]\s*despertad[oa]/i.test(String(text))) return;
       const el = document.getElementById('banner-msg');
       el.textContent = text;
       el.style.color = color;
@@ -4393,6 +4401,7 @@
 
     function exitToLobby() {
       inMatch = false;
+      SFX.setGameplayAudioMode(false);
       SFX.stopMusic();
       state.awkAnim = null;
       document.getElementById('hud').style.display = 'none';
@@ -4492,6 +4501,7 @@
     });
 
     function startMatch(format) {
+      SFX.setGameplayAudioMode(true);
       SFX.stopMusic();
       state.mode = 'match';
       state.matchFormat = format;
@@ -4536,6 +4546,7 @@
     }, { once: true });
 
     document.getElementById('btn-training').addEventListener('click', () => {
+      SFX.setGameplayAudioMode(true);
       SFX.stopMusic();
       state.mode = 'training';
       document.getElementById('lobby-screen').style.display = 'none';
@@ -4563,7 +4574,7 @@
       if (e.code === 'KeyM') {
         // A tecla M só controla a trilha do lobby. Em partida/treino,
         // mantém a música de fundo desligada; a trilha de despertar é independente.
-        if (inMatch) {
+        if (inMatch || state.mode === 'match' || state.mode === 'training') {
           SFX.stopMusic();
         } else if (SFX.isMusicPlaying()) {
           SFX.stopMusic();
