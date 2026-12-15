@@ -2072,10 +2072,12 @@
         style: st, flowStyle: fl,
         x: position.x, y: position.y, vx: 0, vy: 0, dir: 1,
         walkFrame: 0, kickTimer: 0, stunTimer: 0, aiActionTimer: 0,
+        // No treino, a barra começa cheia para permitir despertar quando o jogador quiser,
+        // mas o estado de despertar começa DESLIGADO. A tecla G inicia a animação.
         awk: isTraining ? 100 : 0,
         flow: isTraining ? 100 : 0,
-        awakened: isTraining,
-        flowActive: isTraining,
+        awakened: false,
+        flowActive: false,
         homeX: 780, homeY: 420,
         cd: { s1: 0, s2: 0, s3: 0, s4: 0, q: 0, spc: 0, e: 0 }
       };
@@ -2341,6 +2343,8 @@
       online.peer = null; online.conn = null; online.role = 'offline'; online.room = ''; online.remoteKeys = {};
     }
     function onlineStartMatch() {
+      SFX.setGameplayAudioMode(true);
+      SFX.stopMusic();
       state.mode = 'match'; state.matchFormat = '1v1';
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
@@ -4401,6 +4405,7 @@
 
     function exitToLobby() {
       inMatch = false;
+      state.mode = 'lobby';
       SFX.setGameplayAudioMode(false);
       SFX.stopMusic();
       state.awkAnim = null;
@@ -4541,9 +4546,14 @@
     document.getElementById('online-join').addEventListener('click', onlineJoinRoom);
     document.getElementById('online-cancel').addEventListener('click', () => { onlineDisconnect(); document.getElementById('online-panel').style.setProperty('display','none','important'); });
     document.getElementById('btn-play').addEventListener('click', () => startMatch('5v5'));
+    // O áudio do lobby é iniciado somente no lobby; nunca em eventos globais de clique.
+    // Isso evita que um clique de entrada no treino/partida religue a trilha do lobby.
     document.addEventListener('pointerdown', () => {
-      if (!inMatch && document.getElementById('lobby-screen').style.display !== 'none' && !SFX.isMusicPlaying()) SFX.startMusic();
-    }, { once: true });
+      const lobbyVisible = document.getElementById('lobby-screen').style.display !== 'none';
+      if (!inMatch && state.mode !== 'training' && state.mode !== 'match' && lobbyVisible && !SFX.isMusicPlaying()) {
+        SFX.startMusic();
+      }
+    });
 
     document.getElementById('btn-training').addEventListener('click', () => {
       SFX.setGameplayAudioMode(true);
@@ -4574,7 +4584,7 @@
       if (e.code === 'KeyM') {
         // A tecla M só controla a trilha do lobby. Em partida/treino,
         // mantém a música de fundo desligada; a trilha de despertar é independente.
-        if (inMatch || state.mode === 'match' || state.mode === 'training') {
+        if (inMatch || state.mode === 'match' || state.mode === 'training' || document.getElementById('lobby-screen').style.display === 'none') {
           SFX.stopMusic();
         } else if (SFX.isMusicPlaying()) {
           SFX.stopMusic();
