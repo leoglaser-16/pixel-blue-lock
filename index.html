@@ -1148,7 +1148,7 @@
         color: '#fbbf24', aura: '#38bdf8', hairBase: '#18181b', hairMid: '#27272a', hairLight: '#52525b',
         hairStyle: 'short', eyeColor: '#18181b', skin: '#8d5524', skinShade: '#6b3e19',
         speed: 205, power: 1.38, s1: 'VELOCIDADE DIVINA ARRANCADA', s2: 'DISTORÇÃO CHUTE',
-        awkS1: 'VELOCIDADE DIVINA TELEPORTE', awkType1: 'awk_warp',
+        awkS1: 'VELOCIDADE DIVINA CORRIDA SUPERSÔNICA', awkType1: 'awk_speed_run',
         awkS2: 'VELOCIDADE DA LUZ IMPACTO', awkType2: 'awk_mega_shot',
         arch: 'speed', desc: 'Master Class: Velocidade absurda em campo [1] e finalização supersônica [2].'
       },
@@ -1463,7 +1463,7 @@
         color: '#94a3b8', aura: '#fb7185', hairBase: '#9f1239', hairMid: '#e11d48', hairLight: '#fda4af',
         hairStyle: 'chigiri', eyeColor: '#e11d48', skin: '#ffedd5', skinShade: '#fed7aa',
         speed: 182, power: 1.03, s1: 'ACCELERATE', s2: '44° PANTHER',
-        awkS1: 'CHAIN BREAKER DISPARADA', awkType1: 'awk_warp',
+        awkS1: 'CHAIN BREAKER CORRIDA VERMELHA', awkType1: 'awk_speed_run',
         awkS2: 'CRIMSON CURVA', awkType2: 'awk_curve_bomb',
         arch: 'speed', desc: 'Rare: Arrancada veloz pela ponta [1] e chute cruzado [2].'
       },
@@ -2038,6 +2038,7 @@
       afterimages: [],
       skillVFX: [],
       awkAnim: null, // Active Blue Lock Rivals [3] or [4] in-field sequence
+      speedRun: null, // Sustained sprint used by Chigiri and Loki
       ball: {
         x: WORLD.centerX, y: WORLD.centerY, z: 0,
         vx: 0, vy: 0, vz: 0,
@@ -2266,6 +2267,7 @@
     function resetPositions(kickoffTeam = 'blue') {
       const b = state.ball;
       state.awkAnim = null;
+      state.speedRun = null;
       b.superTrailTimer = 0;
       b.superTrailColor = null;
 
@@ -2350,6 +2352,9 @@
       document.getElementById('hud').style.display = 'flex';
       document.getElementById('training-controls').style.display = 'none';
       state.scoreBlue = 0; state.scoreRed = 0; state.timeLeft = 180;
+      state.awakeningPending = false;
+      state.cutInTimer = 0;
+      state.awkAnim = null;
       createPlayers(); resetPositions('blue'); inMatch = true;
       SFX.stopMusic(); SFX.whistle();
       showBanner(online.role === 'host' ? 'SALA ONLINE // VOCÊ É AZUL' : 'CONECTADO // VOCÊ É VERMELHO', '#38bdf8');
@@ -2592,11 +2597,19 @@
           showBanner(st.s1 + '!', st.color);
         }
       } else if (st.arch === 'speed') {
-        u.vx = Math.cos(ang) * 510;
-        u.vy = Math.sin(ang) * 510;
-        SFX.dribble();
-        spawnParticles(u.x, u.y, st.color, 18);
-        showBanner(st.s1 + '!', st.color);
+        if (st.id === 'chigiri' || st.id === 'nel_chigiri' || st.id === 'loki') {
+          state.speedRun = { timer: 1.15, ang, speed: st.id === 'loki' ? 690 : 650, trailTimer: 0 };
+          u.dir = Math.cos(ang) >= 0 ? 1 : -1;
+          SFX.dribble();
+          spawnParticles(u.x, u.y, st.aura || st.color, 22);
+          showBanner(st.s1 + ' — CORRIDA!', st.color);
+        } else {
+          u.vx = Math.cos(ang) * 510;
+          u.vy = Math.sin(ang) * 510;
+          SFX.dribble();
+          spawnParticles(u.x, u.y, st.color, 18);
+          showBanner(st.s1 + '!', st.color);
+        }
       } else if (st.arch === 'trap') {
         if (Math.hypot(b.x - u.x, b.y - u.y) < 105) {
           b.owner = u;
@@ -2716,9 +2729,10 @@
       let targetX = startX;
       let targetY = startY;
 
-      if (skillType === 'awk_warp') {
-        targetX = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, startX + Math.cos(ang) * 165));
-        targetY = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, startY + Math.sin(ang) * 165));
+      if (skillType === 'awk_warp' || skillType === 'awk_speed_run') {
+        const runDistance = skillType === 'awk_speed_run' ? (st.id === 'loki' ? 330 : 295) : 165;
+        targetX = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, startX + Math.cos(ang) * runDistance));
+        targetY = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, startY + Math.sin(ang) * runDistance));
       } else if (skillType === 'awk_omni_dribble') {
         targetX = Math.max(WORLD.pitchL + 20, Math.min(WORLD.pitchR - 20, startX + Math.cos(ang) * 115));
         targetY = Math.max(WORLD.pitchT + 20, Math.min(WORLD.pitchB - 20, startY + Math.sin(ang) * 115));
@@ -2736,7 +2750,7 @@
         ballStartX: b.x,
         ballStartY: b.y,
         timer: 0,
-        duration: 0.62,
+        duration: skillType === 'awk_speed_run' ? 1.28 : 0.62,
         impactDone: false
       };
     }
@@ -2754,7 +2768,25 @@
       u.vx = 0;
       u.vy = 0;
 
-      if (anim.type === 'awk_warp') {
+      if (anim.type === 'awk_speed_run') {
+        // Sustained high-speed sprint: continuous movement, visible running cycle and trail.
+        const runEase = p; // Linear progression keeps the run visibly continuous.
+        u.x = anim.startX + (anim.targetX - anim.startX) * runEase;
+        u.y = anim.startY + (anim.targetY - anim.startY) * runEase;
+        u.walkFrame += dt * 72;
+        if (Math.random() < 0.92) {
+          state.afterimages.push({ x: u.x, y: u.y, dir: u.dir, color: anim.color, life: 0.30 });
+        }
+        if (b.owner === u) {
+          b.x = u.x + u.dir * 12;
+          b.y = u.y + 16;
+        }
+        if (p >= 0.78 && !anim.impactDone) {
+          anim.impactDone = true;
+          state.shake = 8;
+          spawnParticles(u.x, u.y, anim.color, 26);
+        }
+      } else if (anim.type === 'awk_warp') {
         // Multi-step lightning teleport with afterimage clones
         u.x = anim.startX + (anim.targetX - anim.startX) * p;
         u.y = anim.startY + (anim.targetY - anim.startY) * p;
@@ -2999,11 +3031,22 @@
       });
 
       if (state.mode === 'training') {
-        u.awk = 100;
+        // Treino: G pode ser usado infinitamente, mas cada despertar tem duração normal.
+        // Enquanto o despertar está ativo, a barra diminui; ao terminar, recarrega
+        // automaticamente para 100%, permitindo apertar G novamente.
         u.flow = 100;
-        u.awakened = true;
-        u.flowActive = true;
+        if (u.awakened) {
+          u.awk = Math.max(0, u.awk - simDt * 5.2);
+          if (u.awk <= 0) {
+            u.awakened = false;
+            u.awk = 100;
+            showBanner('DESPERTAR ENCERRADO — G DISPONÍVEL NOVAMENTE!', '#38bdf8');
+          }
+        } else {
+          u.awk = 100;
+        }
       } else {
+        // Partidas: despertar começa bloqueado e depende de carregar 100%.
         u.flow = Math.min(100, u.flow + simDt * 3.2);
         if (u.awakened) {
           u.awk -= simDt * 5.2;
@@ -3037,6 +3080,22 @@
         } else {
           u.vx *= Math.pow(0.05, simDt);
           u.vy *= Math.pow(0.05, simDt);
+        }
+      }
+
+      if (state.speedRun && !state.awkAnim) {
+        state.speedRun.timer -= dt;
+        if (state.speedRun.timer > 0) {
+          u.vx = Math.cos(state.speedRun.ang) * state.speedRun.speed;
+          u.vy = Math.sin(state.speedRun.ang) * state.speedRun.speed;
+          u.dir = Math.cos(state.speedRun.ang) >= 0 ? 1 : -1;
+          state.speedRun.trailTimer -= dt;
+          if (state.speedRun.trailTimer <= 0) {
+            state.speedRun.trailTimer = 0.055;
+            state.afterimages.push({ x: u.x, y: u.y, dir: u.dir, color: u.style.aura || u.style.color, life: 0.24 });
+          }
+        } else {
+          state.speedRun = null;
         }
       }
 
@@ -3487,6 +3546,7 @@
             }
             else if (anim.type === 'awk_omni_dribble') pose = 'spin';
             else if (anim.type === 'awk_warp') pose = 'dash';
+            else if (anim.type === 'awk_speed_run') pose = 'normal';
             else if (anim.type === 'awk_mega_shot' || anim.type === 'awk_curve_bomb') pose = 'power_windup';
           }
 
@@ -4564,6 +4624,9 @@
       document.getElementById('training-controls').style.display = 'flex';
       state.scoreBlue = 0;
       state.scoreRed = 0;
+      state.awakeningPending = false;
+      state.cutInTimer = 0;
+      state.awkAnim = null;
       createPlayers();
       resetPositions('blue');
       inMatch = true;
