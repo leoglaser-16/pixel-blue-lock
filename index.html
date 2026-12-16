@@ -398,6 +398,20 @@
       max-height: 90px;
     }
 
+    #career-panel{display:none;position:fixed;inset:0;z-index:1000000;background:rgba(2,6,23,.97);color:#e0f2fe;align-items:center;justify-content:center;padding:18px;font-family:'Press Start 2P',monospace;overflow:auto}
+    .career-card{width:min(900px,96vw);max-height:94vh;overflow:auto;background:#0b1730;border:3px solid #38bdf8;padding:18px;box-shadow:0 0 35px #0284c766}
+    .career-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    .career-field{display:flex;flex-direction:column;gap:7px;font-size:8px}
+    .career-field input,.career-field select{font:inherit;font-size:10px;padding:10px;background:#020617;color:#fff;border:2px solid #2563eb;min-width:0}
+    .career-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+    #career-offers{display:none;position:fixed;inset:0;z-index:1000001;background:rgba(2,6,23,.97);color:#e0f2fe;align-items:center;justify-content:center;padding:18px;font-family:'Press Start 2P',monospace;overflow:auto}
+    .career-offer-card{width:min(950px,96vw);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#102448,#071225);border:3px solid #facc15;padding:20px;box-shadow:0 0 40px #eab30855;text-align:center}
+    .career-offer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+    .career-offer{border:2px solid #38bdf8;background:#081326;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:space-between;min-height:130px}
+    .career-offer button{width:100%;white-space:normal}
+    .career-progress{font-size:9px;color:#fde68a;line-height:1.8;margin:12px auto;max-width:760px}
+    @media(max-width:650px){.career-grid{grid-template-columns:1fr}.career-offer-list{grid-template-columns:1fr}}
+
     /* ROSTER SELECTOR (RIGHT PANEL) */
     .roster-grid {
       display: grid;
@@ -793,6 +807,7 @@
             </select>
           </div>
 
+          <button type="button" class="btn btn-training" id="btn-career" style="width:100%;margin-top:8px">★ MODO CARREIRA</button>
           <div id="online-panel" style="display:none;margin:14px auto;padding:14px;max-width:420px;background:#071326;border:1px solid #38bdf8;border-radius:12px;text-align:center;color:#e0f2fe;">
             <div style="font-weight:900;letter-spacing:2px;margin-bottom:10px">⚡ PARTIDA ONLINE 1v1</div>
             <button type="button" class="btn btn-play" id="online-create" style="margin:4px">CRIAR SALA</button>
@@ -823,6 +838,36 @@
     </div>
   </div>
 
+  <div id="career-panel" role="dialog" aria-modal="true" aria-label="Criar jogador do modo carreira">
+    <div class="career-card">
+      <div style="text-align:center;color:#38bdf8;font-size:15px;margin-bottom:8px">★ MODO CARREIRA ★</div>
+      <div style="text-align:center;font-size:8px;color:#bfdbfe">CRIE SEU JOGADOR E ESCOLHA SEU CAMINHO NO FUTEBOL</div>
+      <div class="career-grid">
+        <label class="career-field">NOME DO JOGADOR<input id="career-name" maxlength="18" value="EGOIST"></label>
+        <label class="career-field">TIME INICIAL<select id="career-team"><option>Bastard München</option><option>Manshine City</option><option>FC Barcha</option><option>Ubers</option><option>Paris X Gen (PXG)</option><option>Re Al</option><option>Arsenaly</option><option>Berserk Dortmund</option><option>Chicorid</option><option>Chelblue</option><option>AC Milanoia</option><option>Interias Milanoia</option><option>Ajajax</option><option>Manshine United</option><option>Napolim</option><option>FC Portimion</option></select></label>
+        <label class="career-field">ESTILO<select id="career-style"></select></label>
+        <label class="career-field">FLOW<select id="career-flow"></select></label>
+        <label class="career-field">POSIÇÃO<select id="career-position"><option value="striker">CF — Centroavante</option><option value="rightWing">RW — Ponta direita</option><option value="leftWing">LW — Ponta esquerda</option><option value="defender">ZG — Zagueiro</option><option value="gk">GK — Goleiro</option></select></label>
+        <label class="career-field">DIFICULDADE<select id="career-difficulty"><option value="easy">FÁCIL</option><option value="normal" selected>NORMAL</option><option value="hard">DIFÍCIL</option><option value="egoist">EGOÍSTA</option></select></label>
+        <label class="career-field">COR DO CABELO<input id="career-hair" type="color" value="#20202a"></label>
+        <label class="career-field">COR DA PELE<input id="career-skin" type="color" value="#d99a72"></label>
+        <label class="career-field">PENTEADO<select id="career-hair-style"><option value="spiky">Espetado</option><option value="sae">Sae / liso</option><option value="reo">Reo</option><option value="lorenzo">Lorenzo</option><option value="dreads">Tranças</option><option value="aiku">Aiku</option><option value="shaggy">Desfiado</option></select></label>
+        <label class="career-field">COR DA ROUPA<input id="career-kit" type="color" value="#2563eb"></label>
+        <label class="career-field">COR DA AURA<input id="career-aura" type="color" value="#38bdf8"></label>
+      </div>
+      <div id="career-info" style="font-size:8px;line-height:1.8;color:#fde68a;text-align:center">Personalize cabelo, pele, uniforme, aura, penteado, posição e dificuldade antes de iniciar.</div>
+      <div class="career-actions"><button class="btn btn-play" id="career-start">INICIAR CARREIRA</button><button class="btn" id="career-cancel" style="background:#334155;color:white">VOLTAR AO LOBBY</button></div>
+    </div>
+  </div>
+  <div id="career-offers" role="dialog" aria-modal="true" aria-label="Ofertas de clubes">
+    <div class="career-offer-card">
+      <div style="color:#facc15;font-size:16px;margin-bottom:12px">★ TELÃO DE OFERTAS ★</div>
+      <div style="font-size:9px;line-height:1.9;color:#bfdbfe">A LIGA NEO EGOÍSTA TERMINOU! OS CLUBES ANALISARAM SEU DESEMPENHO.</div>
+      <div id="career-offer-summary" class="career-progress"></div>
+      <div id="career-offer-list" class="career-offer-list"></div>
+      <div style="font-size:8px;color:#94a3b8;line-height:1.8">Escolha uma proposta. Você sairá da Liga Neo Egoísta e passará a jogar pelo clube escolhido.</div>
+    </div>
+  </div>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script>
     // =========================================================================
@@ -1608,7 +1653,8 @@
         flow = false,
         isGK = false,
         pose = 'normal', // 'normal' | 'bicycle' | 'spin' | 'dash' | 'power_windup'
-        posePhase = 0
+        posePhase = 0,
+        jerseyNumber = null
       } = opts;
 
       ctx.save();
@@ -1778,6 +1824,9 @@
       ctx.fillRect(3, -3, 3, 3);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(4, -2, 1, 1);
+      if (jerseyNumber !== null && jerseyNumber !== undefined) {
+        ctx.save(); ctx.scale(dir, 1); ctx.fillStyle = '#ffffff'; ctx.font = 'bold 6px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(jerseyNumber), 0, 0); ctx.restore();
+      }
 
       ctx.fillStyle = outline;
       ctx.fillRect(-13, -5, 4, 11);
@@ -2085,7 +2134,8 @@
     }
 
     function createPlayers() {
-      const st = STYLES[currentStyleKey];
+      let st = STYLES[currentStyleKey];
+      if (['careerLeague','careerClub'].includes(state.mode)) st = {...st,name:(careerProfile.name||'EGOIST').toUpperCase(),hairBase:careerProfile.hair||st.hairBase,color:careerProfile.kit||st.color,aura:careerProfile.aura||st.aura};
       if (state.mode === 'training') {
         state.players = [makeUserPlayer(st)];
         return;
@@ -3005,7 +3055,7 @@
         state.ball.superTrailTimer -= dt;
       }
 
-      if (state.mode === 'match' && !isSlowMo) {
+      if (['match','careerLeague','careerClub'].includes(state.mode) && !isSlowMo) {
         state.timeLeft -= dt;
         if (state.timeLeft <= 0) {
           state.timeLeft = 0;
@@ -3017,10 +3067,17 @@
             luckyFlowSpins += 1;
           }
           updateLobbyUI();
+          const finishedMode=state.mode;
           showBanner(won ? 'VICTORY! +2 SPINS & +2 GIRO DE FLOWS!' : 'FULL TIME! +1 SPIN & +1 GIRO DE FLOW', '#fde047');
           SFX.whistle();
-          setTimeout(() => exitToLobby(), 2200);
           inMatch = false;
+          if(finishedMode==='careerLeague'){
+            careerProgress.matchesPlayed++;
+            if(careerProgress.matchesPlayed<5) setTimeout(()=>startCareerLeagueMatch(),2200);
+            else setTimeout(()=>showCareerOffers(),2200);
+          } else if(finishedMode==='careerClub') {
+            setTimeout(()=>{showBanner(`VOCÊ JOGOU PELO ${careerProfile.team.toUpperCase()}!`,'#4ade80');setTimeout(()=>exitToLobby(),1800);},2200);
+          } else setTimeout(() => exitToLobby(), 2200);
           return;
         }
       }
@@ -3299,7 +3356,8 @@
         return;
       }
 
-      const spd = p.style.speed * 0.86;
+      const difficulty = careerDifficultySettings[careerDifficulty] || careerDifficultySettings.normal;
+      const spd = p.style.speed * 0.86 * difficulty.speed;
       const teammates = state.players.filter(m => m.team === p.team && !m.isGK);
       const enemies = state.players.filter(m => m.team !== p.team && !m.isGK);
 
@@ -3308,7 +3366,9 @@
         const closeDefender = enemies.find(e => Math.hypot(e.x - p.x, e.y - p.y) < 88);
 
         if (distToGoal < 245 && p.aiActionTimer <= 0) {
-          const aimY = WORLD.goalTop + 20 + Math.random() * (WORLD.goalBot - WORLD.goalTop - 40);
+          const spread = difficulty.shotSpread;
+          const centerAim = WORLD.centerY + (Math.random() - 0.5) * (WORLD.goalBot - WORLD.goalTop) * spread;
+          const aimY = Math.max(WORLD.goalTop + 12, Math.min(WORLD.goalBot - 12, centerAim));
           const ang = Math.atan2(aimY - p.y, enemyGoalX - p.x);
           b.owner = null;
           b.vx = Math.cos(ang) * 470 * p.style.power;
@@ -3382,7 +3442,7 @@
           ty = b.y;
           if (b.owner && b.owner.team !== p.team && Math.hypot(b.owner.x - p.x, b.owner.y - p.y) < 34 && p.aiActionTimer <= 0) {
             p.aiActionTimer = 2.2;
-            if (Math.random() < 0.45) {
+            if (Math.random() < difficulty.tackle) {
               b.owner.stunTimer = 0.9;
               b.owner = p;
               SFX.tackle();
@@ -3563,7 +3623,8 @@
             flow: p.flowActive,
             isGK: p.isGK,
             pose,
-            posePhase
+            posePhase,
+            jerseyNumber: p.isUser && ['careerLeague','careerClub'].includes(state.mode) ? careerProfile.number : (p.style && p.style.number)
           });
 
           ctx.fillStyle = p.isUser ? '#fde047' : (p.team === 'blue' ? '#93c5fd' : '#fca5a5');
@@ -4565,10 +4626,93 @@
       }
     });
 
+    const careerProfile = {name:'EGOIST',team:'Bastard München',style:'isagi',flow:'puzzle_flow',position:'striker',hair:'#20202a',skin:'#d99a72',hairStyle:'spiky',kit:'#2563eb',aura:'#38bdf8',number:9,difficulty:'normal'};
+    let careerDifficulty='normal';
+    const careerDifficultySettings={easy:{speed:0.78,shotSpread:0.34,tackle:0.25},normal:{speed:1,shotSpread:0.22,tackle:0.45},hard:{speed:1.12,shotSpread:0.12,tackle:0.62},egoist:{speed:1.25,shotSpread:0.06,tackle:0.78}};
+    function openCareerCreator(){
+      const style=document.getElementById('career-style'), flow=document.getElementById('career-flow');
+      style.innerHTML=Object.keys(STYLES).map(k=>`<option value="${k}">${STYLES[k].name}</option>`).join('');
+      flow.innerHTML=Object.keys(FLOWS).map(k=>`<option value="${k}">${FLOWS[k].name}</option>`).join('');
+      style.value=currentStyleKey; flow.value=currentFlowKey;
+      document.getElementById('career-position').value=selectedPlayerPosition;
+      document.getElementById('career-difficulty').value=careerProfile.difficulty;
+      document.getElementById('career-hair').value=careerProfile.hair;
+      document.getElementById('career-skin').value=careerProfile.skin;
+      document.getElementById('career-hair-style').value=careerProfile.hairStyle;
+      document.getElementById('career-panel').style.display='flex';
+    }
+    document.getElementById('btn-career').addEventListener('click',openCareerCreator);
+    document.getElementById('career-cancel').addEventListener('click',()=>document.getElementById('career-panel').style.display='none');
+    document.getElementById('career-start').addEventListener('click',()=>{
+      careerProfile.name=document.getElementById('career-name').value.trim()||'EGOIST';
+      careerProfile.team=document.getElementById('career-team').value;
+      careerProfile.style=document.getElementById('career-style').value;
+      careerProfile.flow=document.getElementById('career-flow').value;
+      careerProfile.position=document.getElementById('career-position').value;
+      careerProfile.positionLabel=({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[careerProfile.position]||'CF';
+      careerProfile.hair=document.getElementById('career-hair').value;
+      careerProfile.skin=document.getElementById('career-skin').value;
+      careerProfile.hairStyle=document.getElementById('career-hair-style').value;
+      careerProfile.difficulty=document.getElementById('career-difficulty').value;
+      careerDifficulty=careerProfile.difficulty;
+      careerProfile.number=1+Math.floor(Math.random()*99);
+      careerProfile.kit=document.getElementById('career-kit').value;
+      careerProfile.aura=document.getElementById('career-aura').value;
+      currentStyleKey=careerProfile.style; currentFlowKey=careerProfile.flow; selectedPlayerPosition=careerProfile.position;
+      // No modo carreira, a seleção de estilo/Flow é livre, sem exigir giros do gacha.
+      unlockedStyles.add(currentStyleKey); unlockedFlows.add(currentFlowKey);
+      updateLobbyUI();
+      document.getElementById('player-position').value=selectedPlayerPosition;
+      document.getElementById('career-panel').style.display='none';
+      careerProgress.matchesPlayed=0; careerProgress.leagueTeam=careerProfile.team; careerProgress.offers=[];
+      state.mode='careerLeague'; startCareerLeagueMatch();
+    });
+
+    const careerProgress={matchesPlayed:0,leagueTeam:'Bastard München',offers:[],selectedClub:null};
+    const careerLeagueTeams=['Bastard München','Manshine City','FC Barcha','Ubers','Paris X Gen (PXG)'];
+    const careerOutsideClubs=['Re Al','Arsenaly','Berserk Dortmund','Chicorid','Chelblue','AC Milanoia','Interias Milanoia','Ajajax','Manshine United','Napolim','FC Portimion'];
+    // Todos os clubes podem observar o jogador e enviar propostas, inclusive os cinco da Liga Neo Egoísta.
+    const careerAllOfferClubs=[...careerLeagueTeams,...careerOutsideClubs];
+    function applyCareerPlayer(){
+      const user=state.players.find(p=>p.isUser);
+      if(user){user.style={...user.style,name:careerProfile.name.toUpperCase(),hairBase:careerProfile.hair,skin:careerProfile.skin,hairStyle:careerProfile.hairStyle,color:careerProfile.kit,aura:careerProfile.aura};user.flowStyle=FLOWS[careerProfile.flow];}
+    }
+
+    function startCareerLeagueMatch(){
+      const next=careerProgress.matchesPlayed+1;
+      const opponent=careerLeagueTeams[(careerProgress.matchesPlayed+2)%careerLeagueTeams.length];
+      state.mode='careerLeague'; startMatch('5v5'); applyCareerPlayer();
+      showBanner(`APRESENTAÇÃO // ${careerProfile.name.toUpperCase()} #${careerProfile.number} // ${careerProfile.positionLabel} // ${careerProgress.leagueTeam.toUpperCase()} // ${careerDifficulty.toUpperCase()} | ${next}/5 VS ${opponent.toUpperCase()}`,'#fde047');
+    }
+    function showCareerOffers(){
+      // Gera propostas de clubes da própria Liga Neo Egoísta e de clubes externos.
+      // O clube atual não oferece contrato ao próprio jogador.
+      const eligibleClubs=careerAllOfferClubs.filter(club=>club!==careerProgress.leagueTeam);
+      const shuffled=[...eligibleClubs].sort(()=>Math.random()-.5);
+      careerProgress.offers=shuffled.slice(0,5);
+      document.getElementById('career-offer-summary').textContent=`${careerProfile.name.toUpperCase()} // ${careerProgress.matchesPlayed} PARTIDAS CONCLUÍDAS // CLUBE DA LIGA: ${careerProgress.leagueTeam.toUpperCase()}`;
+      const list=document.getElementById('career-offer-list'); list.innerHTML='';
+      careerProgress.offers.forEach((club,index)=>{
+        const card=document.createElement('div'); card.className='career-offer';
+        const name=document.createElement('div'); name.textContent=club; name.style.cssText='font-size:10px;color:#facc15;line-height:1.8';
+        const offer=document.createElement('div'); offer.textContent=`OFERTA ${index+1}`; offer.style.cssText='font-size:8px;color:#93c5fd';
+        const btn=document.createElement('button'); btn.className='btn btn-play'; btn.textContent='ACEITAR OFERTA';
+        btn.addEventListener('click',()=>acceptCareerOffer(club));
+        card.append(name,offer,btn); list.appendChild(card);
+      });
+      document.getElementById('career-offers').style.display='flex';
+    }
+    function acceptCareerOffer(club){
+      careerProgress.selectedClub=club; careerProfile.team=club;
+      document.getElementById('career-offers').style.display='none';
+      state.mode='careerClub'; startMatch('5v5'); applyCareerPlayer();
+      showBanner(`APRESENTAÇÃO // ${careerProfile.name.toUpperCase()} #${careerProfile.number} // ${careerProfile.positionLabel} // ${club.toUpperCase()}`,'#4ade80');
+    }
+
     function startMatch(format) {
       SFX.setGameplayAudioMode(true);
       SFX.stopMusic();
-      state.mode = 'match';
+      if (!['careerLeague','careerClub'].includes(state.mode)) state.mode = 'match';
       state.matchFormat = format;
       document.getElementById('lobby-screen').style.display = 'none';
       document.getElementById('hud').style.display = 'flex';
@@ -4579,7 +4723,8 @@
       resetPositions('blue');
       inMatch = true;
       SFX.whistle();
-      showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
+      if (['careerLeague','careerClub'].includes(state.mode)) showBanner(`${careerProfile.team.toUpperCase()} // ${careerProfile.name.toUpperCase()}`, '#fde047');
+      else showBanner(`${format} KICK OFF!! POSIÇÃO: ${({striker:'CF',rightWing:'RW',leftWing:'LW',defender:'ZG',gk:'GK'})[selectedPlayerPosition]}`, '#38bdf8');
     }
 
     // O botão 1v1 abre um modal online independente do layout do lobby.
