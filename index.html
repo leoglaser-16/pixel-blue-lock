@@ -267,8 +267,10 @@
 
     .match-mode-buttons {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
+      width: 100%;
+      margin-top: 8px;
     }
 
     .btn {
@@ -807,7 +809,6 @@
             </select>
           </div>
 
-          <button type="button" class="btn btn-training" id="btn-career" style="width:100%;margin-top:8px">★ MODO CARREIRA</button>
           <div id="online-panel" style="display:none;margin:14px auto;padding:14px;max-width:420px;background:#071326;border:1px solid #38bdf8;border-radius:12px;text-align:center;color:#e0f2fe;">
             <div style="font-weight:900;letter-spacing:2px;margin-bottom:10px">⚡ PARTIDA ONLINE 1v1</div>
             <button type="button" class="btn btn-play" id="online-create" style="margin:4px">CRIAR SALA</button>
@@ -822,6 +823,7 @@
             <button type="button" class="btn btn-play" id="btn-play-1v1" onclick="openOnlinePanel(event)">PARTIDA 1v1</button>
             <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
             <button class="btn btn-training" id="btn-training">MODO TREINO</button>
+            <button type="button" class="btn btn-training" id="btn-career">★ MODO CARREIRA</button>
           </div>
         </div>
 
