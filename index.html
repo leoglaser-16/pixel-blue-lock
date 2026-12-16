@@ -267,10 +267,25 @@
 
     .match-mode-buttons {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 7px;
       width: 100%;
       margin-top: 8px;
+    }
+    /* Botão de carreira separado para permanecer visível mesmo em telas baixas. */
+    .career-launch-button {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      width: 100%;
+      min-height: 34px;
+      margin-top: 9px;
+      background: linear-gradient(90deg,#f59e0b,#facc15) !important;
+      color: #111827 !important;
+      border: 3px solid #78350f !important;
+      font-weight: 900;
+      z-index: 25;
     }
 
     .btn {
@@ -823,8 +838,8 @@
             <button type="button" class="btn btn-play" id="btn-play-1v1" onclick="openOnlinePanel(event)">PARTIDA 1v1</button>
             <button class="btn btn-play" id="btn-play">PARTIDA 5v5</button>
             <button class="btn btn-training" id="btn-training">MODO TREINO</button>
-            <button type="button" class="btn btn-training" id="btn-career">★ MODO CARREIRA</button>
           </div>
+          <button type="button" class="btn career-launch-button" id="btn-career" onclick="openCareerCreator()">★ MODO CARREIRA ★</button>
         </div>
 
         <!-- RIGHT: UNLOCKED STYLES / FLOWS ROSTER -->
